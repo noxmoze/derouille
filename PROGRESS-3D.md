@@ -13,7 +13,7 @@ Ruling: Le test historique review-visual exigeait du SVG pour le nordic. Il test
 
 Final review: deux findings importants. Les tests de conservation de l’auto au changement de côté et de visibilité du poster après resynchronisation du mode réduit ont échoué avant correction puis passé après correction. Aucun mineur reporté.
 
-Task 3: mesures et six captures de séance livrées dans evidence/3d. Premier rendu logiciel 1,45–3,28 s, moyenne 9,6 images/s sur douze échantillons de 5 s. Estimation de poids testée RED à 18,65 Mo puis GREEN sous 15 Mo après réduction des seuls angles de repli. npm test final : 43 tests unitaires, 24 cas SVG et 36 cas 3D, console 0. Le lot format 3 est vérifié sur 26 clips. Le cadrage des accessoires cachés a été corrigé après un test RED (mur invisible encore compté à 2,4 m). La batterie de revue finale est lancée sur le HTML définitif.
+Task 3: mesures et six captures de séance livrées dans evidence/3d. Premier rendu logiciel 1,45–3,28 s, moyenne 9,6 images/s sur douze échantillons de 5 s. Estimation de poids testée RED à 18,65 Mo puis GREEN sous 15 Mo après réduction des seuls angles de repli. npm test final : 43 tests unitaires, 24 cas SVG et 36 cas 3D, console 0. Le lot format 3 est vérifié sur 26 clips. Le cadrage des accessoires cachés a été corrigé après un test RED (mur invisible encore compté à 2,4 m). La batterie de revue finale est terminée sur le HTML définitif : 180 PASS, 0 FAIL.
 
 Ruling: les anciennes assertions exigeant du SVG sur un exercice désormais 3D vérifient son affiche ou son vrai modèle. Le budget historique de 1,5 Mo est remplacé par le budget approuvé de 15 Mo. Les autres contrôles sont conservés.
 

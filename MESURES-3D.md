@@ -51,6 +51,8 @@ Estimation extrapolée : **environ 14,87 Mo pour les 134 exercices**, sous le pl
 
 `npm test` inclut les tests unitaires, les parcours existants, les cas SVG et 36 cas 3D (6 exercices × 3 tailles × 2 thèmes), file:// hors ligne, avec contrôle de la console, du réseau, des côtés, des ombres, du tapis, de la caméra, du pas à pas, du ralenti, du recentrage, des replis et de la copie autonome. La batterie historique `revue/lancer-tout.sh` complète les sondes de données, l’accessibilité et les parcours.
 
+Résultats finaux réels : npm test, 43 tests unitaires / 0 échec, 24 cas SVG et 36 cas 3D. Batterie revue : 180 PASS / 0 FAIL. Console 0 et réseau 0. Sonde du lot suivant : 26 clips PASS.
+
 Les assertions historiques de géométrie SVG ont été remplacées par une vérification d’image fixe ou de vraie scène 3D pour les exercices migrés. Aucun faux SVG caché n’a été ajouté pour faire passer les tests. L’ancien seuil de 1,5 Mo du test de revue est remplacé par le budget de 15 Mo validé pour la 3D. La batterie finale est archivée dans `npm-test-final.log` et `revue-final.log` avec les résultats bruts. Firefox et WebKit sont absents de cet environnement et ne sont pas déclarés testés.
 
 ## Reconstruire un autre lot
