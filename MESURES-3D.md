@@ -12,26 +12,26 @@ Une ouverture froide par exercice et thème dans un contexte vierge. Délai du c
 
 | Exercice | Thème | Premier rendu 3D froid | Images/s en séance |
 |---|---|---:|---:|
-| squat-poids-du-corps | light | 1307 ms | 15.1 |
-| etirement-flechisseurs-hanche | light | 1351 ms | 14.1 |
-| nordic-hamstring-assiste | light | 1593 ms | 14.3 |
-| bird-dog | light | 1907 ms | 10.0 |
-| planche-laterale | light | 1328 ms | 12.3 |
-| rotation-thoracique-quatre-pattes | light | 2277 ms | 9.7 |
-| squat-poids-du-corps | dark | 1380 ms | 12.9 |
-| etirement-flechisseurs-hanche | dark | 1403 ms | 13.0 |
-| nordic-hamstring-assiste | dark | 1271 ms | 13.1 |
-| bird-dog | dark | 1369 ms | 13.9 |
-| planche-laterale | dark | 1405 ms | 9.9 |
-| rotation-thoracique-quatre-pattes | dark | 1971 ms | 13.7 |
+| squat-poids-du-corps | light | 2604 ms | 10.7 |
+| etirement-flechisseurs-hanche | light | 1811 ms | 11.9 |
+| nordic-hamstring-assiste | light | 1527 ms | 12.3 |
+| bird-dog | light | 1527 ms | 11.5 |
+| planche-laterale | light | 1446 ms | 7.6 |
+| rotation-thoracique-quatre-pattes | light | 2382 ms | 8.9 |
+| squat-poids-du-corps | dark | 2016 ms | 11.2 |
+| etirement-flechisseurs-hanche | dark | 1565 ms | 11.2 |
+| nordic-hamstring-assiste | dark | 1605 ms | 7.5 |
+| bird-dog | dark | 1726 ms | 8.4 |
+| planche-laterale | dark | 3118 ms | 7.1 |
+| rotation-thoracique-quatre-pattes | dark | 3285 ms | 7.4 |
 
-Premier rendu 3D : 1.27 à 2.28 s, médiane 1.39 s. Fluidité moyenne des douze échantillons : 12.7 images/s. Le seuil indicatif d’ux de 1,5 s n’est pas atteint partout en rendu logiciel. Ne pas présenter ces mesures comme une validation sur téléphone.
+Premier rendu 3D : 1.45 à 3.28 s, médiane 1.77 s. Fluidité moyenne des douze échantillons : 9.6 images/s. Le seuil indicatif d’ux de 1,5 s n’est pas atteint partout en rendu logiciel. Ne pas présenter ces mesures comme une validation sur téléphone.
 
 Le modèle conserve environ 8 142 triangles, avec des appels supplémentaires pour les ombres et le sol. Les nombres exacts par exercice sont dans `measurements.json`.
 
 ## Poids et estimation des 134 exercices
 
-HTML courant : **2,166,294 octets**, soit 2.17 Mo décimaux. Modèle : 460 908 octets. Les affiches centrales font 256 px en WebP fixe q72. Les angles supplémentaires sans WebGL font 128 px en WebP fixe q60. Deux thèmes et chaque position sont disponibles. Aucune boucle WebP.
+HTML courant : **2,166,285 octets**, soit 2.17 Mo décimaux. Modèle : 460 908 octets. Les affiches centrales font 256 px en WebP fixe q72. Les angles supplémentaires sans WebGL font 128 px en WebP fixe q60. Deux thèmes et chaque position sont disponibles. Aucune boucle WebP.
 
 Estimation extrapolée : **environ 14,87 Mo pour les 134 exercices**, sous le plafond de 15 Mo mais avec une marge limitée. Elle extrapole les 204 clips avec miroirs, les 434 positions déclarées dans les données du coach et seize accessoires de 25 Ko et 1 Ko de métadonnées chacun. Elle compte le base64, les buffers d’animation, leur JSON et la croissance du catalogue embarqué hors du GLB. La marge estimée n’est que de 134 Ko. Elle suppose une complexité et une compressibilité proches du pilote. Ce n’est pas la mesure d’un lot qui n’existe pas encore. Le build bloque tout HTML de 15 000 000 octets ou plus. Si les futurs accessoires ou clips grossissent, refaire l’estimation avant de lancer le gros lot.
 
@@ -65,7 +65,7 @@ Cette commande lit les chemins en paramètres et fabrique un seul fichier, pour 
 
 ## Compatibilité du lot suivant (format 3)
 
-Le lot livré ensuite par cao contient en réalité 18 exercices, 26 clips et 16 accessoires. GLTFLoader.parse charge son GLB de 1 086 940 octets. La sonde `tests/cao-compatibility.cjs` a rendu les 26 clips avec console 0 et réseau 0. Le moteur accepte les formats 2 et 3, lit `cao_meta` même si c’est une chaîne JSON, filtre les accessoires par clip, réinitialise les membres non orange et convertit la cible caméra Blender en `(x,z,-y)`. Les miroirs ne sont pas retournés une seconde fois. Le tapis importé remplace le tapis synthétique. Le champ `libelle_cote` est utilisé pour les diagonales. Le cadrage automatique affine la cible projetée à partir du repère converti pour conserver 75 % d’occupation.
+Le lot livré ensuite par cao contient en réalité 18 exercices, 26 clips et 16 accessoires. GLTFLoader.parse charge son GLB de 1 086 940 octets. La sonde `tests/cao-compatibility.cjs` a rendu les 26 clips avec console 0 et réseau 0. Le moteur accepte les formats 2 et 3, lit `cao_meta` même si c’est une chaîne JSON, filtre les accessoires par clip, réinitialise les membres non orange et convertit la cible caméra Blender en `(x,z,-y)`. Les miroirs ne sont pas retournés une seconde fois. Le tapis importé remplace le tapis synthétique. Le cadrage exclut aussi les descendants des accessoires cachés (Group glTF), avec un test sur toute l’union des images. Ce défaut a été reproduit avant correction puis corrigé par traverseVisible. Le champ `libelle_cote` est utilisé pour les diagonales. Le cadrage automatique affine la cible projetée à partir du repère converti pour conserver 75 % d’occupation.
 
 Cette vérification de compatibilité ne branche pas le nouveau lot dans le HTML livré. L’intégration du lot et sa publication d’essai restent dans la carte suivante. Pour refaire la sonde :
 

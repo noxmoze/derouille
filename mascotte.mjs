@@ -88,8 +88,8 @@ function bounds(model,mixer,animation,key,baseAz,elev,cameraAnchor,fov) {
   const v=new THREE.Vector3();
   for(const t of times){
     mixer.setTime(Math.min(t,animation.duration-1e-5));model.updateMatrixWorld(true);
-    model.traverse(o=>{
-      if(!o.isMesh||!o.visible)return;
+    model.traverseVisible(o=>{
+      if(!o.isMesh)return;
       for(let i=0;i<o.geometry.attributes.position.count;i++){
         o.getVertexPosition(i,v);v.applyMatrix4(o.matrixWorld);union.expandByPoint(v);
         for(const view of views){

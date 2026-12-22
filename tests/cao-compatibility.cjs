@@ -27,10 +27,15 @@ const {readCatalog}=require('../mascotte-data.cjs');
     const accessories=Object.values(m.data.metadata.accessoires).map(a=>{const o=p.model.getObjectByName(a.noeud);return {name:a.noeud,visible:o?.visible};});
     const colors={};p.model.traverse(o=>{if(o.isMesh)for(const mat of Array.isArray(o.material)?o.material:[o.material])if(m.data.metadata.materiaux_membres.includes(mat.name))colors[mat.name]='#'+mat.color.getHexString();});
     p.setTheme('dark');const mat=p.model.getObjectByName('acc_tapis');
-    const result={accessories,colors,baseAz:p.baseAz,anchor:p.cameraAnchor?.toArray(),fov:p.camera.fov,syntheticMat:p.mat.visible,darkMat:mat?.material?.color?.getHexString(),label:m.workingSide(key),expectedLabel:meta.libelle_cote.replace('Côté qui travaille : ','')};
+    const times=new Set([0,...Array.from({length:Math.ceil(meta.duree_s*m.data.metadata.fps)},(_,i)=>i/m.data.metadata.fps)]);
+    const visibleMin=[Infinity,Infinity,Infinity],visibleMax=[-Infinity,-Infinity,-Infinity],v=p.camera.position.clone();
+    const anim=(await m.source()).animations.find(a=>a.name===key);for(const track of anim.tracks)for(const t of track.times)times.add(t);times.add(anim.duration);
+    for(const time of times){p.seek(time);p.model.traverseVisible(o=>{if(o.isMesh)for(let i=0;i<o.geometry.attributes.position.count;i++){o.getVertexPosition(i,v);v.applyMatrix4(o.matrixWorld);v.toArray().forEach((value,i)=>{visibleMin[i]=Math.min(visibleMin[i],value);visibleMax[i]=Math.max(visibleMax[i],value);});}});}
+    const result={union:[p.union.min.toArray(),p.union.max.toArray()],visibleUnion:[visibleMin,visibleMax],accessories,colors,baseAz:p.baseAz,anchor:p.cameraAnchor?.toArray(),fov:p.camera.fov,syntheticMat:p.mat.visible,darkMat:mat?.material?.color?.getHexString(),label:m.workingSide(key),expectedLabel:meta.libelle_cote.replace('Côté qui travaille : ','')};
     p.dispose();return result;
    },key);
    const meta=data.metadata.clips[key],cam=meta.camera_conseillee;
+   for(let end=0;end<2;end++)for(let axis=0;axis<3;axis++)assert.ok(Math.abs(result.union[end][axis]-result.visibleUnion[end][axis])<1e-5,`${key} cadrage ignore les descendants d’accessoires cachés : ${JSON.stringify(result)}`);
    for(const a of result.accessories)assert.equal(a.visible,meta.accessoires.includes(a.name),`${key} ${a.name}`);
    for(const [name,color] of Object.entries(result.colors))assert.equal(color.toLowerCase(),(meta.materiaux_orange.includes(name)?data.metadata.orange.a:data.metadata.couleur_corps).toLowerCase(),key+' '+name);
    assert.deepEqual(result.anchor,[cam.target[0],cam.target[2],-cam.target[1]],key+' Blender → glTF');
