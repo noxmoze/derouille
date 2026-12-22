@@ -8,7 +8,7 @@ const results = [];
 const check = (n, ok, d = "") => { results.push({ name: n, ok: !!ok, detail: d }); console.log((ok ? "PASS " : "FAIL ") + n + (d ? " — " + d : "")); };
 const seed = (o) => `if(!localStorage.getItem("__s")){localStorage.setItem("__s","1");localStorage.setItem("routine:v2",JSON.stringify(${JSON.stringify(o)}))}`;
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({args:["--enable-unsafe-swiftshader"]});
   for (const [vpName, vp] of [["375", { width: 375, height: 812 }], ["1280", { width: 1280, height: 800 }]]) {
     for (const scheme of ["light", "dark"]) {
       const ctx = await browser.newContext({ viewport: vp, offline: true, colorScheme: scheme });

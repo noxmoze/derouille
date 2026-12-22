@@ -40,7 +40,9 @@ const inline=code=>code.replace(/<\/script/gi,'<\\/script');
       for(const time of m.frameTimes(c,e)){
        p.seek(time);const angles=[];
        for(const angle of [-Math.PI/3,0,Math.PI/3]){
-        p.rotate(angle);p.render();angles.push(p.renderer.domElement.toDataURL('image/webp',.72));
+        // Keep the central poster crisp. Extra orbit stills are only the no-WebGL fallback.
+        p.resize(angle===0?256:128);
+        p.rotate(angle);p.render();angles.push(p.renderer.domElement.toDataURL('image/webp',angle===0?.72:.60));
        }
        result[theme].push(angles);
       }

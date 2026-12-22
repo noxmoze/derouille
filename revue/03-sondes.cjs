@@ -28,7 +28,7 @@ async function open(browser, init, opts = {}) {
 const clickA = (page, action, extra = "") => page.locator(`[data-action="${action}"]${extra}`).first().click();
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({args:["--enable-unsafe-swiftshader"]});
 
   // 1. Séance : textes affichés tout au long d'un exercice unilatéral à 2 séries + fin de séance
   {

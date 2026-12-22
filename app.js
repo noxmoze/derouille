@@ -390,7 +390,7 @@ function dumbbell(c,k){ // haltère vu de profil, tenu par la main c ; poignée 
     const i=Math.max(0,Math.min(frames.length-1,opts.frame??(thumb?frames.length-1:0))),next=frames[nextFrameIndex(i,frames.length)],side=sideValue(opts.side),view=`Vue de ${e.pose.vue==='dessus'?'dessus':e.pose.vue==='face'?'face':'profil'}`;
     let vb='0 0 400 300';if(thumb&&!e.id.includes('swiss-ball')){const k=frames[0].scene?.s||1,all=frames.flatMap(f=>f.points),xs=all.map(p=>p[0]),ys=all.map(p=>p[1]),w0=Math.max(...xs)-Math.min(...xs)+40*k,h0=270-Math.min(...ys)+16*k,w=Math.max(w0,h0*4/3),h=w*3/4;vb=`${figNum(200-w/2)} ${figNum(270-h)} ${figNum(w)} ${figNum(h)}`;}
     const label=`${e.nom}. ${e.pose.positions.map(p=>p.nom).join(', puis ')}.${side?' '+(activeLimb(e,frames)?.limb==='leg'?'Jambe':'Bras')+' '+(side==='gauche'?'gauche':'droit')+' qui travaille.':''} ${view}.`;
-    const mascot=window.Mascotte?.art(e,{...opts,level:state.profile.level},i,thumb?'':figureControls(e,opts,i));
+    const mascot=globalThis.Mascotte?.art(e,{...opts,level:state.profile.level},i,thumb?'':figureControls(e,opts,i));
     if(mascot!=null)return mascot;
     const svg=`<svg class="figure-svg" viewBox="${vb}" preserveAspectRatio="xMidYMax meet" role="img" aria-label="${esc(label)}" data-pose="${esc(id)}" data-mode="${opts.mode}" data-side="${side||''}"${auto?' data-animate="true"':''}><g class="figure-scene">${figureScene(e,frames,frames[i],next,opts)}</g></svg>`;
     if(thumb)return svg;
@@ -420,7 +420,7 @@ function dumbbell(c,k){ // haltère vu de profil, tenu par la main c ; poignée 
   }
   function animate() {
     cancelAnimationFrame(poseRAF);figureObserver?.disconnect();
-    window.Mascotte?.sync({paused:!!session?.paused});
+    globalThis.Mascotte?.sync({paused:!!session?.paused});
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(reduced||document.hidden||session?.paused)return;
     const svgs=[...document.querySelectorAll('svg[data-animate]')].filter(s=>s.getClientRects().length&&(!modal.open||modal.contains(s)));
@@ -918,7 +918,7 @@ function dumbbell(c,k){ // haltère vu de profil, tenu par la main c ; poignée 
         if(action==='figure-side')choice.side=el.dataset.side;
         else {choice.frame=el.dataset.frame==='auto'?undefined:+el.dataset.frame;choice.animate=el.dataset.frame==='auto';}
         figureChoices.set(key,choice);
-        const opts={mode:player.dataset.mode,side:player.dataset.side,animate:!!player.querySelector('[data-animate]'),...choice};
+        const opts={mode:player.dataset.mode,side:player.dataset.side,animate:player.dataset.auto==='true',...choice};
         const host=player.parentElement;player.outerHTML=art(player.dataset.figure,opts);animate();
         host.querySelector(`[data-action="${action}"][${action==='figure-side'?'data-side':'data-frame'}="${action==='figure-side'?el.dataset.side:el.dataset.frame}"]`)?.focus({preventScroll:true});
         break;

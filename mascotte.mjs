@@ -44,6 +44,8 @@ function still(key,t,frame=0,angle=0) {
   return poses?.[frame]?.[angle+1] || poses?.[0]?.[1] || '';
 }
 function workingSide(key) {
+  const label=data.metadata.clips[key]?.libelle_cote;
+  if(label)return label.replace(/^Côté qui travaille : /,'');
   const work=data.metadata.clips[key]?.travail || [];
   const sides=new Set(work.map(x=>x.endsWith('_G')?'gauche':x.endsWith('_D')?'droit':null).filter(Boolean));
   return sides.size===1 ? [...sides][0] : 'les deux';
@@ -69,11 +71,11 @@ function art(e,opts,index,controls) {
   return `<div class="figure-player mascotte-player" data-figure="${escape(e.id)}" data-mode="${opts.mode}" data-side="${opts.side||''}" data-key="${key}" data-frame="${index}" data-auto="${auto}" data-speed="${pref.speed||1}" data-cycle="${tempo(e,opts.level)}"><div class="mascotte-stage" tabindex="0" data-pose="${e.id}" data-mode="${opts.mode}" data-side="${opts.side||''}" role="group" aria-label="${escape(e.nom)} en 3D. Glisser horizontalement ou utiliser les flèches pour tourner."><img class="mascotte-poster" src="${still(key,t,index)}" alt="${escape(e.pose.positions[index].nom)}" width="360" height="360"><span class="figure-pose"><b>${index+1}</b> <span>${escape(e.pose.positions[index].nom)}</span></span></div><p class="mascotte-side">Côté qui travaille : ${workingSide(key)}</p><div class="mascotte-tools"><button type="button" data-mascotte="slow" aria-pressed="${pref.speed===0.5}">Ralenti ×0,5</button><button type="button" data-mascotte="reset">Recentrer la vue</button></div>${controls}<p class="mascotte-fallback small muted" hidden>Positions fixes. Glisse pour changer de point de vue.</p></div>`;
 }
 const fitCache=new Map();
-function bounds(model,mixer,animation,key,baseAz,elev) {
+function bounds(model,mixer,animation,key,baseAz,elev,cameraAnchor,fov) {
   const action=mixer.clipAction(animation);action.play();
   if(fitCache.has(key))return fitCache.get(key);
   const union=new THREE.Box3(),times=new Set([0,animation.duration]);
-  const tan=Math.tan(THREE.MathUtils.degToRad(38/2))*.75;
+  const tan=Math.tan(THREE.MathUtils.degToRad(fov/2))*.75;
   const views=Array.from({length:13},(_,i)=>{
     const angle=baseAz+(i-6)*Math.PI/18;
     const camera=new THREE.PerspectiveCamera();
@@ -97,7 +99,7 @@ function bounds(model,mixer,animation,key,baseAz,elev) {
       }
     });
   }
-  const center=union.getCenter(new THREE.Vector3());
+  const center=cameraAnchor || union.getCenter(new THREE.Vector3());
   const targets=[],distances=views.map(view=>{
     const v=center.clone().applyMatrix3(view.rotation),s=view.support;
     v.x=(s[0]-s[1])*tan/2;v.y=(s[2]-s[3])*tan/2;
@@ -129,12 +131,15 @@ async function createScene(host,key,{width=360,pixelRatio=1,selectedTheme=theme(
   const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(38,1,.01,200);
   const model=clone(gltf.scene),materials=[];
   const meta=data.metadata.clips[key],c=clips.get(meta.exercice),orange=meta.materiaux_orange||[];
+  const accessories=Object.values(data.metadata.accessoires||{});
+  for(const a of accessories){const o=model.getObjectByName(a.noeud);if(o)o.visible=(meta.accessoires||[]).includes(a.noeud);}
   model.traverse(o=>{
     if(o.isMesh){
       o.castShadow=true;
       o.material=Array.isArray(o.material)?o.material.map(m=>m.clone()):o.material.clone();
       for(const m of Array.isArray(o.material)?o.material:[o.material]){
         if(orange.includes(m.name))m.color.set(data.metadata.orange.a);
+        else if(data.metadata.materiaux_membres?.includes(m.name))m.color.set(data.metadata.couleur_corps);
         materials.push(m);
       }
     }
@@ -143,7 +148,9 @@ async function createScene(host,key,{width=360,pixelRatio=1,selectedTheme=theme(
   const mixer=new THREE.AnimationMixer(model),animation=THREE.AnimationClip.findByName(gltf.animations,key);
   const floorExercise=/^(a_genoux|quatre_pattes|allonge|assis)/.test(data.exercises[meta.exercice].pose.posture_base);
   const cam=meta.camera_conseillee||c.cam||{},baseAz=THREE.MathUtils.degToRad(cam.azim??-60),elev=THREE.MathUtils.degToRad(cam.elev??(floorExercise?28:20));
-  const fit=bounds(model,mixer,animation,key,baseAz,elev),union=fit.union,target=union.getCenter(new THREE.Vector3());
+  const cameraAnchor=cam.target ? new THREE.Vector3(cam.target[0],cam.target[2],-cam.target[1]) : null;
+  camera.fov=cam.fov??38;camera.updateProjectionMatrix();
+  const fit=bounds(model,mixer,animation,key,baseAz,elev,cameraAnchor,camera.fov),union=fit.union,target=union.getCenter(new THREE.Vector3());
   const hemi=new THREE.HemisphereLight(0xffffff,0x69717a,2.4);scene.add(hemi);
   const light=new THREE.DirectionalLight(0xffffff,2.4);light.position.set(-2,4,3);light.castShadow=true;
   light.shadow.mapSize.set(1024,1024);Object.assign(light.shadow.camera,{left:-2,right:2,top:2,bottom:-2,near:.1,far:12});
@@ -154,10 +161,10 @@ async function createScene(host,key,{width=360,pixelRatio=1,selectedTheme=theme(
   const shadow=new THREE.Mesh(new THREE.PlaneGeometry(8,8),new THREE.ShadowMaterial({transparent:true,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}));
   shadow.rotation.x=-Math.PI/2;shadow.position.y=0;shadow.receiveShadow=true;shadow.name='contact-shadow';scene.add(shadow);
   const grid=new THREE.GridHelper(8,32,0x7d8b8d,0xadb5b1);grid.position.y=-.002;grid.material.transparent=true;grid.material.opacity=.12;scene.add(grid);
-  const mat=roundedMat();mat.position.x=target.x;mat.position.z=target.z;mat.visible=/^(a_genoux|quatre_pattes|allonge|assis)/.test(data.exercises[meta.exercice].pose.posture_base);scene.add(mat);
+  const mat=roundedMat();mat.position.x=target.x;mat.position.z=target.z;mat.visible=!accessories.some(a=>a.noeud==='acc_tapis')&&floorExercise;scene.add(mat);
   ground.visible=floor;
   let offset=0,disposed=false;
-  const p={renderer,scene,camera,model,mixer,union,meta,key,frames:0,time:0,readyMs:0,baseAz,elev,target,mat,grid,light,fill,shadow,offset:0};
+  const p={renderer,scene,camera,model,mixer,union,meta,key,frames:0,time:0,readyMs:0,baseAz,elev,target,cameraAnchor,mat,grid,light,fill,shadow,offset:0};
   function updateCamera(){
     const az=baseAz+offset;
     const direction=new THREE.Vector3(Math.sin(az)*Math.cos(elev),Math.sin(elev),Math.cos(az)*Math.cos(elev));
@@ -171,6 +178,7 @@ async function createScene(host,key,{width=360,pixelRatio=1,selectedTheme=theme(
   p.setTheme=t=>{
     const colors=themes[t];scene.background=new THREE.Color(colors.background);scene.fog=new THREE.Fog(colors.background,6,14);
     ground.material.color.set(colors.floor);mat.material.color.set(colors.mat);shadow.material.opacity=colors.shadow;
+    for(const a of accessories){const o=model.getObjectByName(a.noeud);if(o)o.traverse(n=>{if(n.isMesh)for(const m of Array.isArray(n.material)?n.material:[n.material])m.color.set(t==='dark'&&a.couleur_sombre?a.couleur_sombre:a.couleur);});}
   };
   p.rotate=value=>{offset=THREE.MathUtils.clamp(value,-Math.PI/3,Math.PI/3);p.offset=offset;updateCamera();};
   p.seek=time=>{p.time=time;mixer.setTime(Math.min(time,animation.duration-1e-5));model.updateMatrixWorld(true);};
@@ -214,7 +222,7 @@ function sync(options={}) {
   for(const el of document.querySelectorAll('.mascotte-player')){
     if(!el.getClientRects().length||(document.querySelector('dialog[open]')&&!el.closest('dialog')))continue;
     if(!players.get(el)?.renderer)showStill(el);
-    if(rm.matches){disposePlayer(el,players.get(el));el.dataset.ready='poster';}
+    if(rm.matches){disposePlayer(el,players.get(el));showStill(el);el.dataset.ready='poster';}
     else mount(el);
   }
   startLoop();

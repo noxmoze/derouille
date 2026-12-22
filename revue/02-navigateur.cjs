@@ -28,14 +28,28 @@ const clickA = (page, action, extra = "") => page.locator(`[data-action="${actio
 const state = (page) => page.evaluate(() => window.RoutineApp.state);
 // Comparer toute la géométrie corporelle : un seul path peut être un accessoire
 // fixe. Refuser une scène vide évite un faux succès null === null en mode réduit.
-const figureGeometry = (page, container) => page.locator(`${container} svg.figure-svg .figure-scene`).first().evaluate((scene) => {
-  const paths = [...scene.querySelectorAll("path")].map((p) => p.getAttribute("d"));
-  if (!paths.length || paths.some((d) => !d || /NaN|undefined|Infinity/.test(d))) throw new Error("Géométrie SVG absente ou invalide");
-  return JSON.stringify(paths);
-});
+const figureGeometry = async (page, container) => {
+  const player=page.locator(`${container} .mascotte-player`).first();
+  if(await player.count()) {
+    await page.waitForFunction(container=>!!document.querySelector(`${container} .mascotte-player[data-ready]`),container);
+    if(await player.locator('canvas').count())return player.evaluate(el=>{
+      const p=Mascotte.players.get(el);
+      if(!p?.renderer||p.renderer.info.render.triangles===0)throw new Error('Scène 3D vide');
+      return JSON.stringify({key:p.key,time:p.time});
+    });
+    const img=player.locator('.mascotte-poster');await img.evaluate(img=>img.decode());
+    if(!await img.isVisible())throw new Error('Affiche 3D invisible');
+    return img.getAttribute('src');
+  }
+  return page.locator(`${container} svg.figure-svg .figure-scene`).first().evaluate(scene=>{
+    const paths=[...scene.querySelectorAll('path')].map(p=>p.getAttribute('d'));
+    if(!paths.length||paths.some(d=>!d||/NaN|undefined|Infinity/.test(d)))throw new Error('Géométrie SVG absente ou invalide');
+    return JSON.stringify(paths);
+  });
+};
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({args:["--enable-unsafe-swiftshader"]});
   info("Chromium " + browser.version());
   const mem = {};
 
@@ -87,7 +101,7 @@ const figureGeometry = (page, container) => page.locator(`${container} svg.figur
     const prop = await page.evaluate(() => window.RoutineApp.proposal);
     await clickA(page, "start");
     await page.waitForSelector("#session");
-    check(`[${sizeName}] séance : un exercice par écran, silhouette SVG animée présente`, await page.locator("#session svg.figure-svg").count() === 1);
+    check(`[${sizeName}] séance : un exercice par écran, figure animée SVG ou 3D présente`, await page.locator("#session svg.figure-svg, #session .mascotte-player").count() === 1);
     await figureGeometry(page, "#session");
     await page.clock.runFor(1000);
     await page.screenshot({ path: path.join(OUT, `seance-${sizeName}.png`) });
@@ -377,7 +391,7 @@ const figureGeometry = (page, container) => page.locator(`${container} svg.figur
     const nav6 = await o.page.evaluate(() => { const n = performance.getEntriesByType("navigation")[0]; return Math.round(n.domContentLoadedEventEnd - n.startTime); });
     info(`CPU ralenti ×6 (≈ téléphone d'entrée de gamme) : bibliothèque ${t} ms ; rechargement DOMContentLoaded ${nav6} ms`);
     check("[performance] ouverture de la bibliothèque < 1,5 s à CPU ×6", t < 1500, t + " ms");
-    check("[performance] taille du fichier < 1,5 Mo", fs.statSync(FILE).size < 1.5e6, fs.statSync(FILE).size + " octets");
+    check("[performance] taille du fichier < 15 Mo (budget 3D)", fs.statSync(FILE).size < 15e6, fs.statSync(FILE).size + " octets");
     await o.ctx.close();
   }
 

@@ -9,6 +9,11 @@ test('catalogue réel : six exercices et dix clips format 2',()=>{
  const c=read(...paths,exercises); assert.equal(c.metadata.format,2);assert.equal(c.clips.length,6);assert.equal(c.animations.length,10);
  assert.equal(c.metadata.clips['bird-dog--miroir'].cote,'miroir');
 });
+test('estimation conservatrice du lot 134 exercices sous 15 Mo',()=>{
+ const {execFileSync}=require('node:child_process');
+ const size=JSON.parse(execFileSync(process.execPath,['tests/estimate-size.cjs'],{encoding:'utf8'}));
+ assert.ok(size.estimated134Bytes<15000000,`projection mesurée : ${size.estimated134Bytes} octets`);
+});
 test('refuse un identifiant sans exercice',()=>assert.throws(()=>read(...paths,[]),/exercice inconnu/));
 test('refuse un GLB avec URI externe',()=>{
  const {validateDocument}=require('../mascotte-data.cjs');

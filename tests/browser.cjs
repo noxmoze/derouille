@@ -248,14 +248,13 @@ const url = "file://" + path.resolve("Routine.html");
   await rp.locator('[data-action="nav"][data-page="library"]').click();
   await rp.locator("#exerciseSearch").fill("squat");
   await rp.locator('[data-action="detail"][data-id="squat-poids-du-corps"]').click();
-  const scene = rp.locator("dialog .art svg.figure-svg .figure-scene");
-  a.ok(await scene.locator("path").count(), "géométrie présente même sans animation");
-  const geometry = await scene.innerHTML();
+  const poster = rp.locator("dialog .art .mascotte-poster");
+  await poster.evaluate(img=>img.decode());
+  a.equal(await poster.isVisible(),true,"affiche présente même sans animation");
+  a.equal(await rp.locator('dialog canvas').count(),0,"mouvement réduit sans WebGL automatique");
+  const geometry = await poster.getAttribute('src');
   await rp.waitForTimeout(300);
-  a.equal(
-    await scene.innerHTML(),
-    geometry,
-  );
+  a.equal(await poster.getAttribute('src'),geometry);
   await reduced.close();
   await browser.close();
   a.deepEqual(errors, [], "zéro erreur console");

@@ -32,7 +32,7 @@ async function player(page){await page.waitForFunction(()=>document.querySelecto
      const [el,p]=[...Mascotte.players].find(([el,p])=>p?.renderer);
      return {shadows:p.renderer.shadowMap.enabled,map:p.light.shadow.mapSize.x,bias:p.light.shadow.bias,normal:p.light.shadow.normalBias,radius:p.light.shadow.radius,opacity:p.grid.material.opacity,fill:p.fill.intensity,mat:p.mat.visible,matTop:p.mat.position.y+.018,side:el.querySelector('.mascotte-side').textContent,az:p.baseAz,meta:p.meta.camera_conseillee?.azim,lights:p.scene.children.filter(c=>c.isLight).map(l=>l.intensity),fog:p.scene.fog.color.getHexString(),bg:p.scene.background.getHexString(),stage:el.querySelector('.mascotte-stage').getBoundingClientRect().width};
     });
-    assert.equal(checks.shadows,true);assert.equal(checks.map,1024);assert.equal(checks.bias,-.0005);assert.equal(checks.normal,.02);assert.equal(checks.radius,4);assert.equal(checks.opacity,.12);assert.equal(checks.fill,.8);assert.equal(checks.matTop,0);assert.equal(checks.mat,id!=='squat-poids-du-corps');assert.ok(checks.side.includes('Côté qui travaille :'));assert.equal(checks.fog,checks.bg);assert.ok(checks.stage<=560.1&&checks.stage<=height*.6+.1);assert.ok(Math.abs(checks.az*180/Math.PI-checks.meta)<.001);assert.deepEqual(checks.lights,[2.4,2.4,.8]);
+    assert.equal(checks.shadows,true);assert.equal(checks.map,1024);assert.equal(checks.bias,-.0005);assert.equal(checks.normal,.02);assert.equal(checks.radius,4);assert.equal(checks.opacity,.12);assert.equal(checks.fill,.8);assert.equal(checks.matTop,0);assert.equal(checks.mat,/^(a_genoux|quatre_pattes|allonge|assis)/.test(await page.evaluate(id=>RoutineApp.data.exercices.find(e=>e.id===id).pose.posture_base,id)));assert.ok(checks.side.includes('Côté qui travaille :'));assert.equal(checks.fog,checks.bg);assert.ok(checks.stage<=560.1&&checks.stage<=height*.6+.1);assert.ok(Math.abs(checks.az*180/Math.PI-checks.meta)<.001);assert.deepEqual(checks.lights,[2.4,2.4,.8]);
     const occupation=await page.evaluate(()=>{
      const m=Mascotte,p=[...m.players.values()].find(p=>p?.renderer),d=m.clips.get(p.meta.exercice).duree;
      const T=p.camera.position.clone(),v=T.clone();let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
@@ -40,6 +40,11 @@ async function player(page){await page.waitForFunction(()=>document.querySelecto
      p.seek(0);return Math.max(maxX-minX,maxY-minY)/2;
     });
     assert.ok(occupation>=.70&&occupation<=.80,`${id} occupation réelle union des frames : ${occupation}`);
+    if(await page.locator('dialog [data-action="figure-side"]').count()){
+     await page.locator('dialog [data-side="droit"][data-action="figure-side"]').click();await player(page);
+     assert.equal(await page.locator('dialog .mascotte-player').getAttribute('data-auto'),'true','changer de côté conserve la lecture');
+     await page.locator('dialog [data-side="gauche"][data-action="figure-side"]').click();await player(page);
+    }
     const slow=page.locator('dialog [data-mascotte="slow"]');await slow.click();assert.equal(await page.locator('dialog .mascotte-player').getAttribute('data-speed'),'0.5');await slow.click();
     await page.locator('dialog [data-frame="1"]').click();await player(page);
     assert.equal(await page.locator('dialog .mascotte-player').getAttribute('data-auto'),'false');
@@ -77,7 +82,7 @@ async function player(page){await page.waitForFunction(()=>document.querySelecto
     const first=await image.getAttribute('src');await page.locator('dialog [data-frame="1"]').click();const second=await page.locator('dialog .mascotte-poster').getAttribute('src');assert.notEqual(first,second);
     const stage=page.locator('dialog .mascotte-stage');await stage.focus();await page.keyboard.press('ArrowRight');
     if(fallback==='no-webgl'){await page.keyboard.press('ArrowRight');await page.keyboard.press('ArrowRight');await page.keyboard.press('ArrowRight');assert.notEqual(await page.locator('dialog .mascotte-poster').getAttribute('src'),second);}
-    else {await player(page);const time=await page.evaluate(()=>[...Mascotte.players.values()].find(p=>p?.renderer).time);await page.waitForTimeout(150);assert.equal(await page.evaluate(()=>[...Mascotte.players.values()].find(p=>p?.renderer).time),time);}
+    else {await player(page);const time=await page.evaluate(()=>[...Mascotte.players.values()].find(p=>p?.renderer).time);await page.waitForTimeout(150);assert.equal(await page.evaluate(()=>[...Mascotte.players.values()].find(p=>p?.renderer).time),time);await page.evaluate(()=>Mascotte.sync());assert.equal(await page.locator('dialog .mascotte-poster').isVisible(),true,'resynchroniser en mouvement réduit restaure l’affiche');}
     await page.screenshot({path:`evidence/3d/repli-${fallback}.png`,fullPage:true});
     await context.close();console.log('PASS repli',fallback,'pas à pas et rotation manuelle');
    }

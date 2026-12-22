@@ -6,7 +6,7 @@ function validateDocument(document) {
   }
 }
 function validateCatalog(catalog, exercises) {
-  if (catalog.metadata.format !== 2) throw new Error('format extras non supporté (2 requis)');
+  if (![2, 3].includes(catalog.metadata.format)) throw new Error('format extras non supporté (2 ou 3 requis)');
   const ids = new Set(exercises.map(e => e.id));
   const names = new Set(catalog.animations);
   for (const clip of catalog.clips) {
