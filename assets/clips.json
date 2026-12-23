@@ -1,5 +1,5 @@
 {
- "format": 1,
+ "format": 3,
  "clips": [
   {
    "id": "squat-poids-du-corps",
@@ -127,7 +127,7 @@
      "t": 0.0
     },
     {
-     "t": 0.38,
+     "t": 0.45,
      "hips": [
       0,
       0.3,
@@ -160,44 +160,6 @@
        0
       ]
      }
-    },
-    {
-     "t": 0.52,
-     "hips": [
-      0,
-      0.3,
-      -0.445
-     ],
-     "rot": {
-      "Hips": [
-       30,
-       0,
-       0
-      ],
-      "Spine": [
-       6,
-       0,
-       0
-      ],
-      "Chest": [
-       4,
-       0,
-       0
-      ],
-      "Neck": [
-       -15,
-       0,
-       0
-      ],
-      "Head": [
-       -15,
-       0,
-       0
-      ]
-     }
-    },
-    {
-     "t": 0.9
     },
     {
      "t": 1.0
@@ -220,7 +182,22 @@
      "z": 0.0,
      "fixe": true
     }
-   ]
+   ],
+   "nom": "Squat au poids du corps",
+   "type": "renforcement",
+   "posture": "debout",
+   "pic": [
+    0.45
+   ],
+   "tempo": {
+    "duree_serie_s": 32,
+    "repetitions": 8,
+    "pauses": [
+     0,
+     0.45
+    ],
+    "pause_s": 0.4
+   }
   },
   {
    "id": "etirement-flechisseurs-hanche",
@@ -545,7 +522,19 @@
      "z": 0.0,
      "fixe": true
     }
-   ]
+   ],
+   "nom": "Fléchisseurs de hanche, genou au sol",
+   "type": "étirement",
+   "posture": "a_genoux",
+   "pic": [
+    0.55
+   ],
+   "tempo": {
+    "pauses": [
+     0
+    ],
+    "pause_s": 0.4
+   }
   },
   {
    "id": "nordic-hamstring-assiste",
@@ -711,8 +700,8 @@
       ],
       "Head": [
        0,
-       -0.6428,
-       0.766
+       -0.4695,
+       0.8829
       ],
       "UpperLeg_L": [
        0,
@@ -789,8 +778,8 @@
       ],
       "Head": [
        0,
-       -0.9659,
-       0.2588
+       -0.6428,
+       0.766
       ],
       "UpperLeg_L": [
        0,
@@ -867,8 +856,8 @@
       ],
       "Head": [
        0,
-       -0.9659,
-       0.2588
+       -0.6428,
+       0.766
       ],
       "UpperLeg_L": [
        0,
@@ -945,8 +934,8 @@
       ],
       "Head": [
        0,
-       -0.8988,
-       0.4384
+       -0.4848,
+       0.8746
       ],
       "UpperLeg_L": [
        0,
@@ -1023,8 +1012,8 @@
       ],
       "Head": [
        0,
-       -0.834,
-       0.552
+       -0.4695,
+       0.8829
       ],
       "UpperLeg_L": [
        0,
@@ -1101,8 +1090,8 @@
       ],
       "Head": [
        0,
-       -0.701,
-       0.713
+       -0.4695,
+       0.8829
       ],
       "UpperLeg_L": [
        0,
@@ -1297,7 +1286,21 @@
      "fixe": true,
      "tol": 0.02
     }
-   ]
+   ],
+   "nom": "Nordic assisté (ischios)",
+   "type": "renforcement",
+   "posture": "a_genoux",
+   "pic": [
+    0.67
+   ],
+   "tempo": {
+    "duree_serie_s": 16,
+    "repetitions": 4,
+    "pauses": [
+     0
+    ],
+    "pause_s": 0.4
+   }
   },
   {
    "id": "bird-dog",
@@ -1351,8 +1354,8 @@
      ],
      "Head": [
       0,
-      -1,
-      0.1
+      -0.6729,
+      0.7398
      ],
      "UpperLeg_L": [
       0,
@@ -1439,47 +1442,7 @@
      "t": 0.0
     },
     {
-     "t": 0.3,
-     "aim": {
-      "UpperLeg_L": [
-       0,
-       1,
-       0.03
-      ],
-      "LowerLeg_L": [
-       0,
-       1,
-       0.03
-      ],
-      "Foot_L": [
-       0,
-       1,
-       0.0
-      ],
-      "Toe_L": [
-       0,
-       1,
-       0.08
-      ]
-     },
-     "ik": {
-      "Hand_R": {
-       "to": [
-        -0.19,
-        -0.93,
-        0.6
-       ],
-       "rot": [
-        -90,
-        0,
-        0
-       ],
-       "sol": 0
-      }
-     }
-    },
-    {
-     "t": 0.7,
+     "t": 0.5,
      "aim": {
       "UpperLeg_L": [
        0,
@@ -1571,7 +1534,23 @@
      ],
      "tol": 0.02
     }
-   ]
+   ],
+   "nom": "Bird dog",
+   "type": "gainage",
+   "regle_orange": "leves",
+   "posture": "quatre_pattes",
+   "pic": [
+    0.5
+   ],
+   "tempo": {
+    "duree_serie_s": 56,
+    "repetitions": 7,
+    "pauses": [
+     0,
+     0.5
+    ],
+    "pause_s": 0.4
+   }
   },
   {
    "id": "planche-laterale",
@@ -1579,7 +1558,8 @@
    "fps": 12,
    "unilateral": true,
    "travail": [
-    "bras_G"
+    "bras_G",
+    "jambe_G"
    ],
    "cam": {
     "azim": -28,
@@ -1892,7 +1872,20 @@
      "fixe": true,
      "tol": 0.02
     }
-   ]
+   ],
+   "nom": "Planche latérale",
+   "type": "gainage",
+   "regle_orange": "appui",
+   "posture": "allonge_cote",
+   "pic": [
+    0.55
+   ],
+   "tempo": {
+    "pauses": [
+     0
+    ],
+    "pause_s": 0.4
+   }
   },
   {
    "id": "rotation-thoracique-quatre-pattes",
@@ -2038,32 +2031,7 @@
      "t": 0.0
     },
     {
-     "t": 0.42,
-     "rot": {
-      "Spine": [
-       0,
-       0,
-       -22
-      ],
-      "Chest": [
-       0,
-       0,
-       -38
-      ],
-      "Neck": [
-       0,
-       0,
-       -8
-      ],
-      "Head": [
-       0,
-       0,
-       -10
-      ]
-     }
-    },
-    {
-     "t": 0.58,
+     "t": 0.5,
      "rot": {
       "Spine": [
        0,
@@ -2113,6 +2081,2673 @@
      "z": 0.0,
      "fixe": true,
      "tol": 0.02
+    }
+   ],
+   "nom": "Rotation thoracique à quatre pattes",
+   "type": "mobilité",
+   "posture": "quatre_pattes",
+   "pic": [
+    0.5
+   ],
+   "tempo": {
+    "duree_serie_s": 36,
+    "repetitions": 6,
+    "pauses": [
+     0,
+     0.5
+    ],
+    "pause_s": 0.4
+   }
+  },
+  {
+   "id": "etirement-quadriceps-debout",
+   "nom": "Étirement des quadriceps, debout",
+   "type": "étirement",
+   "posture": "debout",
+   "unilateral": true,
+   "travail": [
+    "jambe_D"
+   ],
+   "duree": 6.0,
+   "pic": [
+    0.5
+   ],
+   "tempo": {
+    "pauses": [
+     0,
+     0.5
+    ],
+    "pause_s": 0.4
+   },
+   "cam": {
+    "azim": -62,
+    "elev": 14,
+    "dist": 4.0,
+    "target": [
+     0,
+     0,
+     0.9
+    ]
+   },
+   "base": {
+    "hips": [
+     0,
+     0,
+     0
+    ],
+    "rot": {
+     "Hips": [
+      0,
+      0,
+      0
+     ],
+     "Spine": [
+      0,
+      0,
+      0
+     ],
+     "Chest": [
+      0,
+      0,
+      0
+     ],
+     "Neck": [
+      0,
+      0,
+      0
+     ],
+     "Head": [
+      0,
+      0,
+      0
+     ]
+    },
+    "aim": {
+     "UpperArm_L": [
+      0.04,
+      -1,
+      0
+     ],
+     "LowerArm_L": [
+      0.04,
+      -1,
+      0
+     ],
+     "Hand_L": [
+      0.04,
+      -1,
+      0
+     ],
+     "UpperArm_R": [
+      -0.04,
+      -1,
+      0
+     ],
+     "LowerArm_R": [
+      -0.04,
+      -1,
+      0
+     ],
+     "Hand_R": [
+      -0.04,
+      -1,
+      0
+     ]
+    },
+    "ik": {
+     "Foot_L": {
+      "to": [
+       0.095,
+       0.0,
+       0.098
+      ],
+      "pole": [
+       0.15,
+       -1,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0.0
+      ]
+     },
+     "Foot_R": {
+      "to": [
+       -0.095,
+       0.0,
+       0.098
+      ],
+      "pole": [
+       -0.15,
+       -1,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       -0.0
+      ]
+     },
+     "Hand_R": {
+      "to": [
+       -0.2,
+       0.0,
+       0.935
+      ],
+      "pole": [
+       -0.5,
+       0.5,
+       0.0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "keys": [
+    {
+     "t": 0.0
+    },
+    {
+     "t": 0.5,
+     "aim": {
+      "UpperArm_L": [
+       0.85,
+       -0.2,
+       -0.5
+      ],
+      "LowerArm_L": [
+       0.85,
+       -0.2,
+       -0.5
+      ],
+      "Hand_L": [
+       0.85,
+       -0.2,
+       -0.5
+      ]
+     },
+     "ik": {
+      "Foot_R": {
+       "to": [
+        -0.095,
+        0.2164,
+        0.9038
+       ],
+       "pole": [
+        0,
+        -0.25,
+        -1
+       ],
+       "rot": [
+        140,
+        0,
+        0
+       ]
+      },
+      "Hand_R": {
+       "to": [
+        -0.1056,
+        0.1837,
+        0.9831
+       ],
+       "pole": [
+        -0.5,
+        0.5,
+        0.3
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ]
+      }
+     },
+     "hips": [
+      0.03,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1.0
+    }
+   ],
+   "contacts": [
+    {
+     "parts": [
+      "Foot_L",
+      "Toe_L"
+     ],
+     "z": 0.0,
+     "fixe": true,
+     "plages": [
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "parts": [
+      "Foot_R",
+      "Toe_R"
+     ],
+     "z": 0.0,
+     "fixe": true,
+     "tol": 0.02,
+     "plages": [
+      [
+       0,
+       0.0
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    {
+     "parts": [
+      "Hand_R"
+     ],
+     "sur_part": "Foot_R",
+     "plages": [
+      [
+       0.5,
+       0.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "balancier-jambe-avant-arriere",
+   "nom": "Balancier de jambe avant-arrière (main au mur)",
+   "type": "mobilité",
+   "posture": "debout",
+   "unilateral": true,
+   "travail": [
+    "jambe_D"
+   ],
+   "duree": 6.0,
+   "pic": [
+    0.3,
+    0.7
+   ],
+   "tempo": {
+    "duree_serie_s": 60,
+    "repetitions": 10,
+    "pauses": [
+     0.3,
+     0.7
+    ],
+    "pause_s": 0.4
+   },
+   "cam": {
+    "azim": -62,
+    "elev": 14,
+    "dist": 4.5,
+    "target": [
+     0,
+     0,
+     0.9
+    ]
+   },
+   "accessoires": {
+    "mur": {
+     "pos": [
+      0.55,
+      0,
+      0
+     ],
+     "rot_z": -90
+    }
+   },
+   "base": {
+    "hips": [
+     0.0,
+     0,
+     0
+    ],
+    "rot": {
+     "Hips": [
+      0,
+      0,
+      0
+     ],
+     "Spine": [
+      0,
+      0,
+      0
+     ],
+     "Chest": [
+      0,
+      0,
+      0
+     ],
+     "Neck": [
+      0,
+      0,
+      0
+     ],
+     "Head": [
+      0,
+      0,
+      0
+     ],
+     "UpperLeg_R": [
+      -15,
+      0,
+      0
+     ],
+     "LowerLeg_R": [
+      20,
+      0,
+      0
+     ]
+    },
+    "aim": {
+     "UpperArm_R": [
+      -0.05,
+      -0.15,
+      -1
+     ],
+     "LowerArm_R": [
+      -0.05,
+      -0.15,
+      -1
+     ],
+     "Hand_R": [
+      -0.05,
+      -0.15,
+      -1
+     ],
+     "Foot_R": [
+      0,
+      -1,
+      0.25
+     ],
+     "Toe_R": [
+      0,
+      -1,
+      0.25
+     ]
+    },
+    "ik": {
+     "Foot_L": {
+      "to": [
+       0.095,
+       0.0,
+       0.098
+      ],
+      "pole": [
+       0.15,
+       -1,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0.0
+      ]
+     },
+     "Hand_L": {
+      "to": [
+       0.495,
+       -0.08,
+       1.2
+      ],
+      "pole": [
+       0.0,
+       0.5,
+       -1.0
+      ],
+      "rot": [
+       180,
+       0,
+       180
+      ]
+     }
+    }
+   },
+   "keys": [
+    {
+     "t": 0.0
+    },
+    {
+     "t": 0.3,
+     "rot": {
+      "UpperLeg_R": [
+       -65,
+       0,
+       0
+      ],
+      "Spine": [
+       -3,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 0.7,
+     "rot": {
+      "UpperLeg_R": [
+       18,
+       0,
+       0
+      ],
+      "LowerLeg_R": [
+       38,
+       0,
+       0
+      ],
+      "Spine": [
+       2,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 1.0
+    }
+   ],
+   "contacts": [
+    {
+     "parts": [
+      "Foot_L",
+      "Toe_L"
+     ],
+     "z": 0.0,
+     "fixe": true
+    },
+    {
+     "parts": [
+      "Hand_L"
+     ],
+     "sur": "mur.face",
+     "tol": 0.012
+    }
+   ]
+  },
+  {
+   "id": "rouleau-haut-du-dos",
+   "nom": "Rouleau sur le haut du dos",
+   "type": "automassage",
+   "posture": "allonge_dos",
+   "unilateral": false,
+   "travail": [
+    "jambe_G",
+    "jambe_D"
+   ],
+   "duree": 5.0,
+   "pic": [
+    0.5
+   ],
+   "tempo": {
+    "pauses": [
+     0,
+     0.5
+    ],
+    "pause_s": 0.4
+   },
+   "cam": {
+    "azim": -65,
+    "elev": 27,
+    "dist": 3.9,
+    "target": [
+     0,
+     0,
+     0.35
+    ]
+   },
+   "accessoires": {
+    "rouleau": {
+     "pos": [
+      0,
+      0.29,
+      0
+     ]
+    }
+   },
+   "base": {
+    "anchor": {
+     "bone": "Hips",
+     "point": "head",
+     "to": [
+      0,
+      0,
+      0.252
+     ]
+    },
+    "aim": {
+     "Hips": [
+      0,
+      1,
+      0.08
+     ],
+     "Spine": [
+      0,
+      1,
+      0.08
+     ],
+     "Chest": [
+      0,
+      1,
+      0.08
+     ],
+     "Neck": [
+      0,
+      1,
+      0.08
+     ],
+     "Head": [
+      0,
+      0.9,
+      0.44
+     ],
+     "UpperArm_L": [
+      0.6,
+      0.5,
+      0.1
+     ],
+     "LowerArm_L": [
+      0.6,
+      0.5,
+      0.1
+     ],
+     "Hand_L": [
+      0.6,
+      0.5,
+      0.1
+     ],
+     "UpperArm_R": [
+      -0.6,
+      0.5,
+      0.1
+     ],
+     "LowerArm_R": [
+      -0.6,
+      0.5,
+      0.1
+     ],
+     "Hand_R": [
+      -0.6,
+      0.5,
+      0.1
+     ]
+    },
+    "ik": {
+     "Foot_L": {
+      "to": [
+       0.15,
+       -0.42,
+       0.098
+      ],
+      "pole": [
+       0.15,
+       -1,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0.0
+      ]
+     },
+     "Foot_R": {
+      "to": [
+       -0.15,
+       -0.42,
+       0.098
+      ],
+      "pole": [
+       -0.15,
+       -1,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       -0.0
+      ]
+     }
+    }
+   },
+   "keys": [
+    {
+     "t": 0.0
+    },
+    {
+     "t": 0.5,
+     "aim": {
+      "Chest": [
+       0,
+       1,
+       0.14
+      ],
+      "Neck": [
+       0,
+       1,
+       0.15
+      ]
+     },
+     "anchor": {
+      "bone": "Hips",
+      "point": "head",
+      "to": [
+       0,
+       -0.035,
+       0.252
+      ]
+     }
+    },
+    {
+     "t": 1.0
+    }
+   ],
+   "contacts": [
+    {
+     "parts": [
+      "Foot_L",
+      "Toe_L"
+     ],
+     "z": 0.0,
+     "fixe": true
+    },
+    {
+     "parts": [
+      "Foot_R",
+      "Toe_R"
+     ],
+     "z": 0.0,
+     "fixe": true
+    },
+    {
+     "parts": [
+      "Chest"
+     ],
+     "sur": "rouleau.surface"
+    }
+   ]
+  },
+  {
+   "id": "chaise-contre-mur",
+   "nom": "Chaise contre le mur",
+   "type": "renforcement",
+   "posture": "debout",
+   "unilateral": false,
+   "travail": [
+    "jambe_G",
+    "jambe_D"
+   ],
+   "duree": 5.0,
+   "pic": [
+    0.5
+   ],
+   "tempo": {
+    "pauses": [
+     0,
+     0.5
+    ],
+    "pause_s": 0.4
+   },
+   "cam": {
+    "azim": -60,
+    "elev": 18,
+    "dist": 4.2,
+    "target": [
+     0,
+     -0.3,
+     0.7
+    ]
+   },
+   "accessoires": {
+    "mur": {
+     "pos": [
+      0,
+      0.1305,
+      0
+     ]
+    }
+   },
+   "base": {
+    "hips": [
+     0,
+     0.0,
+     -0.4
+    ],
+    "rot": {
+     "Hips": [
+      0,
+      0,
+      0
+     ],
+     "Spine": [
+      0,
+      0,
+      0
+     ],
+     "Chest": [
+      0,
+      0,
+      0
+     ],
+     "Neck": [
+      0,
+      0,
+      0
+     ],
+     "Head": [
+      0,
+      0,
+      0
+     ]
+    },
+    "aim": {
+     "UpperArm_L": [
+      0.06,
+      0,
+      -1
+     ],
+     "LowerArm_L": [
+      0.06,
+      0,
+      -1
+     ],
+     "Hand_L": [
+      0.06,
+      0,
+      -1
+     ],
+     "UpperArm_R": [
+      -0.06,
+      0,
+      -1
+     ],
+     "LowerArm_R": [
+      -0.06,
+      0,
+      -1
+     ],
+     "Hand_R": [
+      -0.06,
+      0,
+      -1
+     ],
+     "Neck": [
+      0,
+      -0.55,
+      1
+     ],
+     "Head": [
+      0,
+      -0.55,
+      1
+     ]
+    },
+    "ik": {
+     "Foot_L": {
+      "to": [
+       0.16,
+       -0.5,
+       0.098
+      ],
+      "pole": [
+       0.15,
+       -1,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0.0
+      ]
+     },
+     "Foot_R": {
+      "to": [
+       -0.16,
+       -0.5,
+       0.098
+      ],
+      "pole": [
+       -0.15,
+       -1,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       -0.0
+      ]
+     }
+    }
+   },
+   "keys": [
+    {
+     "t": 0.0,
+     "hips": [
+      0,
+      -0.2,
+      -0.07
+     ]
+    },
+    {
+     "t": 0.5,
+     "hips": [
+      0,
+      0,
+      -0.4
+     ]
+    },
+    {
+     "t": 1.0,
+     "hips": [
+      0,
+      -0.2,
+      -0.07
+     ]
+    }
+   ],
+   "contacts": [
+    {
+     "parts": [
+      "Foot_L",
+      "Toe_L"
+     ],
+     "z": 0.0,
+     "fixe": true
+    },
+    {
+     "parts": [
+      "Foot_R",
+      "Toe_R"
+     ],
+     "z": 0.0,
+     "fixe": true
+    },
+    {
+     "parts": [
+      "Hips",
+      "Spine",
+      "Chest"
+     ],
+     "sur": "mur.face",
+     "plages": [
+      [
+       0.48,
+       0.52
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ecartement-bande-devant",
+   "nom": "Écartement de la bande devant soi",
+   "type": "renforcement",
+   "posture": "debout",
+   "unilateral": false,
+   "travail": [
+    "bras_G",
+    "bras_D"
+   ],
+   "duree": 4.0,
+   "pic": [
+    0.5
+   ],
+   "tempo": {
+    "duree_serie_s": 32,
+    "repetitions": 8,
+    "pauses": [
+     0,
+     0.5
+    ],
+    "pause_s": 0.4
+   },
+   "cam": {
+    "azim": -30,
+    "elev": 12,
+    "dist": 4.0,
+    "target": [
+     0,
+     -0.2,
+     1.0
+    ]
+   },
+   "accessoires": {
+    "bande_longue": {
+     "A": {
+      "suit": "Hand_L",
+      "off": [
+       0,
+       -0.02,
+       -0.07
+      ]
+     },
+     "B": {
+      "suit": "Hand_R",
+      "off": [
+       0,
+       -0.02,
+       -0.07
+      ]
+     }
+    }
+   },
+   "base": {
+    "hips": [
+     0,
+     0,
+     0
+    ],
+    "rot": {
+     "Hips": [
+      0,
+      0,
+      0
+     ],
+     "Spine": [
+      0,
+      0,
+      0
+     ],
+     "Chest": [
+      0,
+      0,
+      0
+     ],
+     "Neck": [
+      0,
+      0,
+      0
+     ],
+     "Head": [
+      0,
+      0,
+      0
+     ]
+    },
+    "aim": {
+     "UpperArm_L": [
+      0.12,
+      -1,
+      -0.5
+     ],
+     "LowerArm_L": [
+      0.12,
+      -1,
+      -0.5
+     ],
+     "Hand_L": [
+      0.12,
+      -1,
+      -0.5
+     ],
+     "UpperArm_R": [
+      -0.12,
+      -1,
+      -0.5
+     ],
+     "LowerArm_R": [
+      -0.12,
+      -1,
+      -0.5
+     ],
+     "Hand_R": [
+      -0.12,
+      -1,
+      -0.5
+     ]
+    },
+    "ik": {
+     "Foot_L": {
+      "to": [
+       0.095,
+       0.0,
+       0.098
+      ],
+      "pole": [
+       0.15,
+       -1,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0.0
+      ]
+     },
+     "Foot_R": {
+      "to": [
+       -0.095,
+       0.0,
+       0.098
+      ],
+      "pole": [
+       -0.15,
+       -1,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       -0.0
+      ]
+     }
+    }
+   },
+   "keys": [
+    {
+     "t": 0.0
+    },
+    {
+     "t": 0.5,
+     "aim": {
+      "UpperArm_L": [
+       1,
+       -0.12,
+       -0.5
+      ],
+      "LowerArm_L": [
+       1,
+       -0.12,
+       -0.5
+      ],
+      "Hand_L": [
+       1,
+       -0.12,
+       -0.5
+      ],
+      "UpperArm_R": [
+       -1,
+       -0.12,
+       -0.5
+      ],
+      "LowerArm_R": [
+       -1,
+       -0.12,
+       -0.5
+      ],
+      "Hand_R": [
+       -1,
+       -0.12,
+       -0.5
+      ]
+     },
+     "rot": {
+      "Chest": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 1.0
+    }
+   ],
+   "contacts": [
+    {
+     "parts": [
+      "Foot_L",
+      "Toe_L"
+     ],
+     "z": 0.0,
+     "fixe": true
+    },
+    {
+     "parts": [
+      "Foot_R",
+      "Toe_R"
+     ],
+     "z": 0.0,
+     "fixe": true
+    }
+   ]
+  },
+  {
+   "id": "sauts-cheville-pogo",
+   "nom": "Sauts de cheville (pogo)",
+   "type": "pliométrie",
+   "posture": "debout",
+   "unilateral": false,
+   "travail": [
+    "jambe_G",
+    "jambe_D"
+   ],
+   "duree": 4.0,
+   "pic": [
+    0.5
+   ],
+   "tempo": {
+    "duree_serie_s": 56,
+    "repetitions": 14,
+    "pauses": [
+     0.5
+    ],
+    "pause_s": 0.4
+   },
+   "cam": {
+    "azim": -55,
+    "elev": 15,
+    "dist": 4.2,
+    "target": [
+     0,
+     0,
+     0.95
+    ]
+   },
+   "base": {
+    "hips": [
+     0,
+     0,
+     0
+    ],
+    "rot": {
+     "Hips": [
+      0,
+      0,
+      0
+     ],
+     "Spine": [
+      0,
+      0,
+      0
+     ],
+     "Chest": [
+      0,
+      0,
+      0
+     ],
+     "Neck": [
+      0,
+      0,
+      0
+     ],
+     "Head": [
+      0,
+      0,
+      0
+     ]
+    },
+    "aim": {
+     "UpperArm_L": [
+      0.04,
+      -1,
+      0
+     ],
+     "LowerArm_L": [
+      0.04,
+      -1,
+      0
+     ],
+     "Hand_L": [
+      0.04,
+      -1,
+      0
+     ],
+     "UpperArm_R": [
+      -0.04,
+      -1,
+      0
+     ],
+     "LowerArm_R": [
+      -0.04,
+      -1,
+      0
+     ],
+     "Hand_R": [
+      -0.04,
+      -1,
+      0
+     ]
+    },
+    "ik": {
+     "Foot_L": {
+      "to": [
+       0.14,
+       0.0,
+       0.098
+      ],
+      "pole": [
+       0.15,
+       -1,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0.0
+      ]
+     },
+     "Foot_R": {
+      "to": [
+       -0.14,
+       0.0,
+       0.098
+      ],
+      "pole": [
+       -0.15,
+       -1,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       -0.0
+      ]
+     }
+    }
+   },
+   "keys": [
+    {
+     "t": 0.0
+    },
+    {
+     "t": 0.5,
+     "hips": [
+      0,
+      0,
+      0.14
+     ],
+     "ik": {
+      "Foot_L": {
+       "to": [
+        0.14,
+        0,
+        0.238
+       ],
+       "pole": [
+        0,
+        -1,
+        0
+       ],
+       "rot": [
+        -25,
+        0,
+        0
+       ]
+      },
+      "Foot_R": {
+       "to": [
+        -0.14,
+        0,
+        0.238
+       ],
+       "pole": [
+        0,
+        -1,
+        0
+       ],
+       "rot": [
+        -25,
+        0,
+        0
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.0
+    }
+   ],
+   "contacts": [
+    {
+     "parts": [
+      "Foot_L",
+      "Toe_L"
+     ],
+     "z": 0.0,
+     "plages": [
+      [
+       0,
+       0.0
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    {
+     "parts": [
+      "Foot_R",
+      "Toe_R"
+     ],
+     "z": 0.0,
+     "plages": [
+      [
+       0,
+       0.0
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "equilibre-une-jambe",
+   "nom": "Équilibre sur une jambe",
+   "type": "proprioception",
+   "posture": "debout",
+   "unilateral": true,
+   "travail": [
+    "jambe_G"
+   ],
+   "duree": 6.0,
+   "pic": [
+    0.5
+   ],
+   "tempo": {
+    "pauses": [
+     0,
+     0.5
+    ],
+    "pause_s": 0.4
+   },
+   "cam": {
+    "azim": -30,
+    "elev": 12,
+    "dist": 4.0,
+    "target": [
+     0,
+     0,
+     0.9
+    ]
+   },
+   "base": {
+    "hips": [
+     0.0,
+     0,
+     0
+    ],
+    "rot": {
+     "Hips": [
+      0,
+      0,
+      0
+     ],
+     "Spine": [
+      0,
+      0,
+      0
+     ],
+     "Chest": [
+      0,
+      0,
+      0
+     ],
+     "Neck": [
+      0,
+      0,
+      0
+     ],
+     "Head": [
+      0,
+      0,
+      0
+     ]
+    },
+    "aim": {
+     "UpperArm_L": [
+      0.04,
+      -1,
+      0
+     ],
+     "LowerArm_L": [
+      0.04,
+      -1,
+      0
+     ],
+     "Hand_L": [
+      0.04,
+      -1,
+      0
+     ],
+     "UpperArm_R": [
+      -0.04,
+      -1,
+      0
+     ],
+     "LowerArm_R": [
+      -0.04,
+      -1,
+      0
+     ],
+     "Hand_R": [
+      -0.04,
+      -1,
+      0
+     ]
+    },
+    "ik": {
+     "Foot_L": {
+      "to": [
+       0.095,
+       0.0,
+       0.098
+      ],
+      "pole": [
+       0.15,
+       -1,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0.0
+      ]
+     },
+     "Foot_R": {
+      "to": [
+       -0.095,
+       0.0,
+       0.098
+      ],
+      "pole": [
+       -0.15,
+       -1,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       -0.0
+      ]
+     }
+    }
+   },
+   "keys": [
+    {
+     "t": 0.0
+    },
+    {
+     "t": 0.5,
+     "ik": {
+      "Foot_R": {
+       "to": [
+        -0.095,
+        -0.34,
+        0.39
+       ],
+       "pole": [
+        0,
+        -1,
+        0
+       ],
+       "rot": [
+        0,
+        0,
+        0
+       ]
+      }
+     },
+     "aim": {
+      "UpperArm_L": [
+       0.62,
+       -0.12,
+       -0.78
+      ],
+      "LowerArm_L": [
+       0.62,
+       -0.12,
+       -0.78
+      ],
+      "Hand_L": [
+       0.62,
+       -0.12,
+       -0.78
+      ],
+      "UpperArm_R": [
+       -0.62,
+       -0.12,
+       -0.78
+      ],
+      "LowerArm_R": [
+       -0.62,
+       -0.12,
+       -0.78
+      ],
+      "Hand_R": [
+       -0.62,
+       -0.12,
+       -0.78
+      ]
+     },
+     "hips": [
+      0.02,
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1.0
+    }
+   ],
+   "contacts": [
+    {
+     "parts": [
+      "Foot_L",
+      "Toe_L"
+     ],
+     "z": 0.0,
+     "fixe": true
+    },
+    {
+     "parts": [
+      "Foot_R",
+      "Toe_R"
+     ],
+     "z": 0.0,
+     "fixe": true,
+     "tol": 0.02,
+     "plages": [
+      [
+       0,
+       0.0
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "souleve-de-terre-roumain",
+   "nom": "Soulevé de terre roumain (haltères)",
+   "type": "renforcement",
+   "posture": "debout",
+   "unilateral": false,
+   "travail": [
+    "jambe_G",
+    "jambe_D"
+   ],
+   "duree": 4.0,
+   "pic": [
+    0.5
+   ],
+   "tempo": {
+    "duree_serie_s": 28,
+    "repetitions": 7,
+    "pauses": [
+     0,
+     0.5
+    ],
+    "pause_s": 0.4
+   },
+   "cam": {
+    "azim": -60,
+    "elev": 16,
+    "dist": 4.0,
+    "target": [
+     0,
+     0,
+     0.9
+    ]
+   },
+   "accessoires": {
+    "haltere_G": {},
+    "haltere_D": {}
+   },
+   "base": {
+    "hips": [
+     0,
+     0,
+     0
+    ],
+    "rot": {
+     "Hips": [
+      0,
+      0,
+      0
+     ],
+     "Spine": [
+      0,
+      0,
+      0
+     ],
+     "Chest": [
+      0,
+      0,
+      0
+     ],
+     "Neck": [
+      0,
+      0,
+      0
+     ],
+     "Head": [
+      0,
+      0,
+      0
+     ]
+    },
+    "aim": {
+     "UpperArm_L": [
+      0.05,
+      -0.0,
+      -1
+     ],
+     "LowerArm_L": [
+      0.05,
+      -0.0,
+      -1
+     ],
+     "Hand_L": [
+      0.05,
+      -0.0,
+      -1
+     ],
+     "UpperArm_R": [
+      -0.05,
+      -0.0,
+      -1
+     ],
+     "LowerArm_R": [
+      -0.05,
+      -0.0,
+      -1
+     ],
+     "Hand_R": [
+      -0.05,
+      -0.0,
+      -1
+     ]
+    },
+    "ik": {
+     "Foot_L": {
+      "to": [
+       0.095,
+       0.0,
+       0.098
+      ],
+      "pole": [
+       0.15,
+       -1,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0.0
+      ]
+     },
+     "Foot_R": {
+      "to": [
+       -0.095,
+       0.0,
+       0.098
+      ],
+      "pole": [
+       -0.15,
+       -1,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       -0.0
+      ]
+     }
+    }
+   },
+   "keys": [
+    {
+     "t": 0.0
+    },
+    {
+     "t": 0.5,
+     "hips": [
+      0,
+      0.27,
+      -0.07
+     ],
+     "rot": {
+      "Hips": [
+       70,
+       0,
+       0
+      ],
+      "Neck": [
+       -25,
+       0,
+       0
+      ],
+      "Head": [
+       -10,
+       0,
+       0
+      ]
+     },
+     "aim": {
+      "UpperArm_L": [
+       0.05,
+       -0.0,
+       -1
+      ],
+      "LowerArm_L": [
+       0.05,
+       -0.0,
+       -1
+      ],
+      "Hand_L": [
+       0.05,
+       -0.0,
+       -1
+      ],
+      "UpperArm_R": [
+       -0.05,
+       -0.0,
+       -1
+      ],
+      "LowerArm_R": [
+       -0.05,
+       -0.0,
+       -1
+      ],
+      "Hand_R": [
+       -0.05,
+       -0.0,
+       -1
+      ]
+     }
+    },
+    {
+     "t": 1.0
+    }
+   ],
+   "contacts": [
+    {
+     "parts": [
+      "Foot_L",
+      "Toe_L"
+     ],
+     "z": 0.0,
+     "fixe": true
+    },
+    {
+     "parts": [
+      "Foot_R",
+      "Toe_R"
+     ],
+     "z": 0.0,
+     "fixe": true
+    }
+   ]
+  },
+  {
+   "id": "pont-fessier",
+   "nom": "Pont fessier",
+   "type": "renforcement",
+   "posture": "allonge_dos",
+   "unilateral": false,
+   "travail": [
+    "jambe_G",
+    "jambe_D"
+   ],
+   "duree": 4.0,
+   "pic": [
+    0.5
+   ],
+   "tempo": {
+    "duree_serie_s": 40,
+    "repetitions": 10,
+    "pauses": [
+     0,
+     0.5
+    ],
+    "pause_s": 0.4
+   },
+   "cam": {
+    "azim": -65,
+    "elev": 27,
+    "dist": 3.9,
+    "target": [
+     0,
+     0,
+     0.35
+    ]
+   },
+   "base": {
+    "anchor": {
+     "bone": "Hips",
+     "point": "head",
+     "to": [
+      0,
+      0,
+      0.177
+     ]
+    },
+    "aim": {
+     "Hips": [
+      0,
+      1,
+      0.04
+     ],
+     "Spine": [
+      0,
+      1,
+      0.04
+     ],
+     "Chest": [
+      0,
+      1,
+      0.04
+     ],
+     "Neck": [
+      0,
+      1,
+      0.04
+     ],
+     "Head": [
+      0,
+      1,
+      0.06
+     ],
+     "UpperArm_L": [
+      0.25,
+      0.9,
+      0
+     ],
+     "LowerArm_L": [
+      0.25,
+      0.9,
+      0
+     ],
+     "Hand_L": [
+      0.25,
+      0.9,
+      0
+     ],
+     "UpperArm_R": [
+      -0.25,
+      0.9,
+      0
+     ],
+     "LowerArm_R": [
+      -0.25,
+      0.9,
+      0
+     ],
+     "Hand_R": [
+      -0.25,
+      0.9,
+      0
+     ]
+    },
+    "ik": {
+     "Foot_L": {
+      "to": [
+       0.15,
+       -0.42,
+       0.098
+      ],
+      "pole": [
+       0.15,
+       -1,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0.0
+      ]
+     },
+     "Foot_R": {
+      "to": [
+       -0.15,
+       -0.42,
+       0.098
+      ],
+      "pole": [
+       -0.15,
+       -1,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       -0.0
+      ]
+     }
+    }
+   },
+   "keys": [
+    {
+     "t": 0.0
+    },
+    {
+     "t": 0.5,
+     "anchor": {
+      "bone": "Hips",
+      "point": "head",
+      "to": [
+       0,
+       0,
+       0.35
+      ]
+     },
+     "aim": {
+      "Hips": [
+       0,
+       1,
+       -0.5
+      ],
+      "Spine": [
+       0,
+       1,
+       -0.6
+      ],
+      "Chest": [
+       0,
+       1,
+       -0.6
+      ],
+      "Neck": [
+       0,
+       1,
+       0.5
+      ],
+      "Head": [
+       0,
+       1,
+       0.6
+      ]
+     }
+    },
+    {
+     "t": 1.0
+    }
+   ],
+   "contacts": [
+    {
+     "parts": [
+      "Foot_L",
+      "Toe_L"
+     ],
+     "z": 0.0,
+     "fixe": true
+    },
+    {
+     "parts": [
+      "Foot_R",
+      "Toe_R"
+     ],
+     "z": 0.0,
+     "fixe": true
+    },
+    {
+     "parts": [
+      "Head"
+     ],
+     "z": 0.0,
+     "tol": 0.01,
+     "plages": [
+      [
+       0,
+       0.0
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "superman-alterne",
+   "nom": "Superman alterné",
+   "type": "renforcement",
+   "posture": "allonge_ventre",
+   "unilateral": true,
+   "travail": [
+    "bras_G",
+    "jambe_D"
+   ],
+   "duree": 6.0,
+   "pic": [
+    0.5
+   ],
+   "tempo": {
+    "duree_serie_s": 42,
+    "repetitions": 7,
+    "pauses": [
+     0,
+     0.5
+    ],
+    "pause_s": 0.4
+   },
+   "cam": {
+    "azim": -65,
+    "elev": 27,
+    "dist": 3.9,
+    "target": [
+     0,
+     0,
+     0.35
+    ]
+   },
+   "base": {
+    "anchor": {
+     "bone": "Hips",
+     "point": "head",
+     "to": [
+      0,
+      0,
+      0.13
+     ]
+    },
+    "aim": {
+     "Hips": [
+      0,
+      -1,
+      0.1
+     ],
+     "Spine": [
+      0,
+      -1,
+      0.1
+     ],
+     "Chest": [
+      0,
+      -1,
+      0.1
+     ],
+     "Neck": [
+      0,
+      -0.65,
+      0.76
+     ],
+     "Head": [
+      0,
+      -0.5,
+      0.86
+     ],
+     "UpperArm_L": [
+      0.15,
+      -1,
+      -0.22
+     ],
+     "LowerArm_L": [
+      0.15,
+      -1,
+      -0.22
+     ],
+     "Hand_L": [
+      0.15,
+      -1,
+      -0.22
+     ],
+     "UpperArm_R": [
+      -0.15,
+      -1,
+      -0.22
+     ],
+     "LowerArm_R": [
+      -0.15,
+      -1,
+      -0.22
+     ],
+     "Hand_R": [
+      -0.15,
+      -1,
+      -0.22
+     ],
+     "UpperLeg_L": [
+      0,
+      1,
+      -0.06
+     ],
+     "LowerLeg_L": [
+      0,
+      1,
+      -0.06
+     ],
+     "Foot_L": [
+      0,
+      1,
+      0
+     ],
+     "Toe_L": [
+      0,
+      1,
+      0.0
+     ],
+     "UpperLeg_R": [
+      0,
+      1,
+      -0.06
+     ],
+     "LowerLeg_R": [
+      0,
+      1,
+      -0.06
+     ],
+     "Foot_R": [
+      0,
+      1,
+      0
+     ],
+     "Toe_R": [
+      0,
+      1,
+      0.0
+     ]
+    }
+   },
+   "keys": [
+    {
+     "t": 0.0
+    },
+    {
+     "t": 0.5,
+     "aim": {
+      "UpperArm_L": [
+       0.1,
+       -1,
+       0.35
+      ],
+      "LowerArm_L": [
+       0.1,
+       -1,
+       0.35
+      ],
+      "UpperLeg_R": [
+       0,
+       1,
+       0.22
+      ],
+      "LowerLeg_R": [
+       0,
+       1,
+       0.22
+      ]
+     }
+    },
+    {
+     "t": 1.0
+    }
+   ],
+   "contacts": [
+    {
+     "parts": [
+      "Hips",
+      "Spine"
+     ],
+     "z": 0.0
+    },
+    {
+     "parts": [
+      "Hand_R",
+      "LowerArm_R"
+     ],
+     "z": 0.0
+    },
+    {
+     "parts": [
+      "Foot_L",
+      "Toe_L"
+     ],
+     "z": 0.0
+    }
+   ]
+  },
+  {
+   "id": "extension-thoracique-chaise",
+   "nom": "Extension thoracique sur chaise",
+   "type": "mobilité",
+   "posture": "assis",
+   "unilateral": false,
+   "travail": [
+    "bras_G",
+    "bras_D"
+   ],
+   "duree": 3.0,
+   "pic": [
+    0.5
+   ],
+   "tempo": {
+    "duree_serie_s": 18,
+    "repetitions": 6,
+    "pauses": [
+     0,
+     0.5
+    ],
+    "pause_s": 0.4
+   },
+   "cam": {
+    "azim": -65,
+    "elev": 23,
+    "dist": 3.8,
+    "target": [
+     0,
+     0,
+     0.7
+    ]
+   },
+   "accessoires": {
+    "chaise": {
+     "pos": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "base": {
+    "anchor": {
+     "bone": "Hips",
+     "point": "head",
+     "to": [
+      0,
+      0,
+      0.5
+     ]
+    },
+    "rot": {
+     "Hips": [
+      0,
+      0,
+      0
+     ],
+     "Spine": [
+      0,
+      0,
+      0
+     ],
+     "Chest": [
+      0,
+      0,
+      0
+     ],
+     "Neck": [
+      0,
+      0,
+      0
+     ],
+     "Head": [
+      0,
+      0,
+      0
+     ]
+    },
+    "aim": {},
+    "ik": {
+     "Foot_L": {
+      "to": [
+       0.13,
+       -0.36,
+       0.098
+      ],
+      "pole": [
+       0.15,
+       -1,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0.0
+      ]
+     },
+     "Foot_R": {
+      "to": [
+       -0.13,
+       -0.36,
+       0.098
+      ],
+      "pole": [
+       -0.15,
+       -1,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       -0.0
+      ]
+     },
+     "Hand_L": {
+      "to": [
+       0.23,
+       0.11,
+       1.1
+      ],
+      "pole": [
+       1,
+       0.1,
+       0.2
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ]
+     },
+     "Hand_R": {
+      "to": [
+       -0.23,
+       0.11,
+       1.1
+      ],
+      "pole": [
+       -1,
+       0.1,
+       0.2
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "keys": [
+    {
+     "t": 0.0
+    },
+    {
+     "t": 0.5,
+     "rot": {
+      "Chest": [
+       -22,
+       0,
+       0
+      ],
+      "Neck": [
+       8,
+       0,
+       0
+      ],
+      "Head": [
+       8,
+       0,
+       0
+      ]
+     },
+     "ik": {
+      "Hand_L": {
+       "to": [
+        0.23,
+        0.24,
+        1.1
+       ]
+      },
+      "Hand_R": {
+       "to": [
+        -0.23,
+        0.24,
+        1.1
+       ]
+      }
+     }
+    },
+    {
+     "t": 1.0
+    }
+   ],
+   "contacts": [
+    {
+     "parts": [
+      "Foot_L",
+      "Toe_L"
+     ],
+     "z": 0.0,
+     "fixe": true
+    },
+    {
+     "parts": [
+      "Foot_R",
+      "Toe_R"
+     ],
+     "z": 0.0,
+     "fixe": true
+    },
+    {
+     "parts": [
+      "Hips"
+     ],
+     "sur": "chaise.assise"
+    }
+   ]
+  },
+  {
+   "id": "pont-fessier-swiss-ball",
+   "nom": "Pont fessier, pieds sur swiss ball",
+   "type": "renforcement",
+   "posture": "allonge_dos",
+   "unilateral": false,
+   "travail": [
+    "jambe_G",
+    "jambe_D"
+   ],
+   "duree": 4.0,
+   "pic": [
+    0.5
+   ],
+   "tempo": {
+    "duree_serie_s": 28,
+    "repetitions": 7,
+    "pauses": [
+     0,
+     0.5
+    ],
+    "pause_s": 0.4
+   },
+   "cam": {
+    "azim": -65,
+    "elev": 27,
+    "dist": 3.9,
+    "target": [
+     0,
+     0,
+     0.35
+    ]
+   },
+   "accessoires": {
+    "swiss_ball": {
+     "pos": [
+      0,
+      -0.7,
+      0
+     ]
+    }
+   },
+   "base": {
+    "anchor": {
+     "bone": "Hips",
+     "point": "head",
+     "to": [
+      0,
+      -0.08,
+      0.177
+     ]
+    },
+    "aim": {
+     "Hips": [
+      0,
+      1,
+      0.04
+     ],
+     "Spine": [
+      0,
+      1,
+      0.04
+     ],
+     "Chest": [
+      0,
+      1,
+      0.04
+     ],
+     "Neck": [
+      0,
+      1,
+      0.04
+     ],
+     "Head": [
+      0,
+      1,
+      0.06
+     ],
+     "UpperArm_L": [
+      0.25,
+      0.9,
+      0
+     ],
+     "LowerArm_L": [
+      0.25,
+      0.9,
+      0
+     ],
+     "Hand_L": [
+      0.25,
+      0.9,
+      0
+     ],
+     "UpperArm_R": [
+      -0.25,
+      0.9,
+      0
+     ],
+     "LowerArm_R": [
+      -0.25,
+      0.9,
+      0
+     ],
+     "Hand_R": [
+      -0.25,
+      0.9,
+      0
+     ]
+    },
+    "ik": {
+     "Foot_L": {
+      "to": [
+       0.15,
+       -0.68,
+       0.726
+      ],
+      "pole": [
+       0,
+       -1,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ]
+     },
+     "Foot_R": {
+      "to": [
+       -0.15,
+       -0.68,
+       0.726
+      ],
+      "pole": [
+       0,
+       -1,
+       0
+      ],
+      "rot": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "keys": [
+    {
+     "t": 0.0
+    },
+    {
+     "t": 0.5,
+     "anchor": {
+      "bone": "Hips",
+      "point": "head",
+      "to": [
+       0,
+       0,
+       0.35
+      ]
+     },
+     "aim": {
+      "Hips": [
+       0,
+       1,
+       -0.5
+      ],
+      "Spine": [
+       0,
+       1,
+       -0.6
+      ],
+      "Chest": [
+       0,
+       1,
+       -0.6
+      ],
+      "Neck": [
+       0,
+       1,
+       0.5
+      ],
+      "Head": [
+       0,
+       1,
+       0.6
+      ]
+     }
+    },
+    {
+     "t": 1.0
+    }
+   ],
+   "contacts": [
+    {
+     "parts": [
+      "Head"
+     ],
+     "z": 0.0,
+     "plages": [
+      [
+       0,
+       0.0
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    {
+     "parts": [
+      "Foot_L",
+      "Toe_L"
+     ],
+     "sur": "swiss_ball.surface"
+    },
+    {
+     "parts": [
+      "Foot_R",
+      "Toe_R"
+     ],
+     "sur": "swiss_ball.surface"
     }
    ]
   }

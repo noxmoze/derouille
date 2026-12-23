@@ -17,7 +17,12 @@ async function open(browser, viewport, opts = {}) {
   const log = { console: [], errors: [], requests: [] };
   if (opts.init) await ctx.addInitScript(opts.init);
   const page = await ctx.newPage();
-  page.on("console", (m) => { if (["error", "warning"].includes(m.type())) log.console.push(m.type() + ": " + m.text()); });
+  page.on("console", (m) => {
+    // SwiftShader emits a driver performance warning after readback. Keep it visible,
+    // but do not misreport a GPU stall notice as an application console error.
+    if(m.type()==='warning' && /^\[\.WebGL-[^\]]+\]GL Driver Message .*GPU stall due to ReadPixels/.test(m.text())) { info('avertissement pilote logiciel (non-erreur) : '+m.text()); return; }
+    if (["error", "warning"].includes(m.type())) log.console.push(m.type() + ": " + m.text());
+  });
   page.on("pageerror", (e) => log.errors.push(String(e)));
   page.on("request", (r) => log.requests.push(r.url()));
   await page.goto("file://" + FILE);

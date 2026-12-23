@@ -5,8 +5,8 @@ const path=require('node:path');
 const paths=[path.resolve('assets/mascotte.glb'),path.resolve('assets/clips.json')];
 const exercises=JSON.parse(fs.readFileSync('coach/exercices.json')).exercices;
 function read(...args){return require('../mascotte-data.cjs').readCatalog(...args);}
-test('catalogue réel : six exercices et dix clips format 2',()=>{
- const c=read(...paths,exercises); assert.equal(c.metadata.format,2);assert.equal(c.clips.length,6);assert.equal(c.animations.length,10);
+test('catalogue réel : 18 exercices et 26 clips format 3',()=>{
+ const c=read(...paths,exercises); assert.equal(c.metadata.format,3);assert.equal(c.clips.length,18);assert.equal(c.animations.length,26);
  assert.equal(c.metadata.clips['bird-dog--miroir'].cote,'miroir');
 });
 test('estimation conservatrice du lot 134 exercices sous 15 Mo',()=>{

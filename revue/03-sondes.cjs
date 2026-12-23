@@ -15,7 +15,9 @@ const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0
 const daysAgo = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return iso(d); };
 const hist = (date, i) => ({ id: "h" + i + date, date, seconds: 600, exerciseIds: ["bird-dog"], complete: true, name: "x" });
 async function open(browser, init, opts = {}) {
-  const ctx = await browser.newContext({ viewport: VP, offline: true, acceptDownloads: true, hasTouch: true, ...opts });
+  // Timer/signals probes advance a fake clock. Animation is covered separately by
+  // the normal-motion 3D matrix, not by thousands of artificial SwiftShader frames.
+  const ctx = await browser.newContext({ viewport: VP, offline: true, acceptDownloads: true, hasTouch: true, reducedMotion: 'reduce', ...opts });
   if (init) await ctx.addInitScript(init);
   const page = await ctx.newPage();
   const errs = [];
@@ -143,7 +145,8 @@ const clickA = (page, action, extra = "") => page.locator(`[data-action="${actio
   {
     const t = new Date();
     const dow = (t.getDay() + 6) % 7; // 0 = lundi
-    const h = [hist(daysAgo(0), 1), hist(daysAgo(1), 2), hist(daysAgo(2), 3), hist(daysAgo(4), 4), hist(daysAgo(dow + 1), 5), hist(daysAgo(dow), 7)];
+    // A Wednesday's previous Sunday is J-3. Do not let week-boundary fixtures fill the intentional streak gap.
+    const h = [hist(daysAgo(0), 1), hist(daysAgo(1), 2), hist(daysAgo(2), 3), hist(daysAgo(4), 4), hist(daysAgo(dow + 1), 5), hist(daysAgo(dow), 7)].filter(x=>x.date!==daysAgo(3));
     const { ctx, page } = await open(browser, seed({ version: 2, onboarded: true, history: h }));
     await clickA(page, "nav", '[data-page="history"]');
     const stats = (await page.locator(".stats").innerText()).replace(/\s+/g, " ");

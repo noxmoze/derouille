@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
+import {unzlibSync} from 'fflate';
 
 // One scene implementation for the application AND build-time stills.
 const data = JSON.parse(document.getElementById('mascotte-data').textContent);
@@ -20,7 +21,8 @@ function theme() {
 }
 function source() {
   return sourcePromise ||= new Promise((resolve,reject) => {
-    const bytes=Uint8Array.from(atob(data.glb), c=>c.charCodeAt(0));
+    const encoded=Uint8Array.from(atob(data.glb), c=>c.charCodeAt(0));
+    const bytes=data.glbEncoding==='zlib'?unzlibSync(encoded):encoded;
     new GLTFLoader().parse(bytes.buffer, '', resolve, reject);
   });
 }

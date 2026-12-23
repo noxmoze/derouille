@@ -1343,6 +1343,8 @@ input.sr-only {width:1px!important;min-width:0!important;height:1px!important;mi
 .figure-controls button[aria-pressed="true"] {background:var(--accent);color:var(--accent-ink)}
 .session-art {height:auto;max-height:none;aspect-ratio:auto;background:transparent;border-radius:20px;margin:18px 0}
 .session-art .figure-tile {max-height:min(52svh,420px)}
+/* Preserve the three session controls with a wrapped title and largest text. */
+@media(max-width:480px) {html[data-text="larger"] .session-art .figure-tile {max-height:min(36svh,215px)}}
 .dialog-content .art {height:auto;background:transparent}
 .exercise-card .mini-art {background:var(--fig-bg);overflow:hidden}
 .hero .art {border-radius:50%;overflow:hidden}

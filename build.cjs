@@ -59,7 +59,7 @@ const inline=code=>code.replace(/<\/script/gi,'<\\/script');
  let html=fs.readFileSync(path.join(root,'template.html'),'utf8');
  for(const [key,file] of [['STYLE','style.css'],['CORE','core.js'],['POSES','poses.js'],['APP','app.js']])html=html.replace('/*'+key+'*/',()=>inline(fs.readFileSync(path.join(root,file),'utf8')));
  for(const [key,file] of [['DATA','exercices.json'],['RULES','regles-routines.json']])html=html.replace('/*'+key+'*/',()=>json(JSON.parse(fs.readFileSync(path.join(root,'coach',file),'utf8'))));
- html=html.replace('/*THREE_LICENSE*/',()=>fs.readFileSync(path.join(root,'assets/THREE-LICENSE.txt'),'utf8'));
+ html=html.replace('/*THREE_LICENSE*/',()=>['THREE-LICENSE.txt','FFLATE-LICENSE.txt'].map(file=>file+'\n'+fs.readFileSync(path.join(root,'assets',file),'utf8')).join('\n\n'));
  html=html.replace('/*MASCOTTE_DATA*/',()=>json(catalog)).replace('/*MASCOTTE*/',()=>inline(bundle));
  const bytes=Buffer.byteLength(html);
  if(bytes>=15000000)throw new Error('HTML dépasse le plafond de 15 Mo');

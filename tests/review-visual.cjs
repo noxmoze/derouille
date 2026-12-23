@@ -127,7 +127,7 @@ const assertAccessories = (svg, id) => {
       await ap.waitForFunction(()=>document.querySelector('dialog .mascotte-player')?.dataset.ready==='webgl');
       const before=await ap.evaluate(()=>[...Mascotte.players.values()].find(p=>p?.renderer).time);
       await ap.waitForTimeout(1900);
-      const after=await ap.evaluate(()=>{const p=[...Mascotte.players.values()].find(p=>p?.renderer);return {time:p.time,mat:p.mat.visible};});
+      const after=await ap.evaluate(()=>{const p=[...Mascotte.players.values()].find(p=>p?.renderer);return {time:p.time,mat:p.mat.visible||p.model.getObjectByName('acc_tapis')?.visible===true};});
       a.notEqual(after.time,before,id+' animation 3D réelle');a.equal(after.mat,true,id+' tapis 3D visible');
       await ap.getByRole('button',{name:'Fermer la fiche',exact:true}).click();
       continue;

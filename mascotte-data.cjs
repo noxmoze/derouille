@@ -1,4 +1,5 @@
 const fs = require('node:fs');
+const {deflateSync} = require('node:zlib');
 
 function validateDocument(document) {
   for (const asset of [...(document.buffers || []), ...(document.images || [])]) {
@@ -24,7 +25,8 @@ function readCatalog(glbPath, clipsPath, exercises) {
   const extras = (document.nodes || []).find(n => n.extras?.cao_meta)?.extras.cao_meta;
   if (!extras) throw new Error('extras cao_meta manquants');
   const catalog = {
-    glb: bytes.toString('base64'),
+    glb: deflateSync(bytes,{level:9}).toString('base64'),
+    glbEncoding: 'zlib',
     metadata: typeof extras === 'string' ? JSON.parse(extras) : extras,
     clips: JSON.parse(fs.readFileSync(clipsPath, 'utf8')).clips,
     animations: document.animations.map(a => a.name),
