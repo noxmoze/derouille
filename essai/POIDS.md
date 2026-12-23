@@ -4,10 +4,10 @@
 
 Commande : `node tests/estimate-size.cjs essai/index.html`.
 
-HTML autonome : **11 067 642 octets**, soit **11,067 Mo** (Mo décimaux).
+HTML autonome : **11 068 052 octets**, soit **11,068 Mo** (Mo décimaux).
 Projection historique depuis le lot de 18 : **11 712 814 octets**.
-Le fichier final est **645 172 octets plus petit** que la projection.
-Marge réelle sous le plafond de 15 000 000 octets : **3 932 358 octets**.
+Le fichier final est **644 762 octets plus petit** que la projection.
+Marge réelle sous le plafond de 15 000 000 octets : **3 931 948 octets**.
 Le build refuse toujours un HTML de 15 000 000 octets ou plus.
 
 | Partie embarquée | Octets |
@@ -16,10 +16,10 @@ Le build refuse toujours un HTML de 15 000 000 octets ou plus.
 | Affiches centrales, deux thèmes | 3 915 392 |
 | Vues de repli, deux angles supplémentaires | 3 417 852 |
 | Syntaxe JSON des affiches | 18 993 |
-| three.js, GLTFLoader, moteur et fflate | 629 219 |
+| three.js, GLTFLoader, moteur et fflate | 629 309 |
 | Catalogue JSON hors images et GLB | 513 425 |
-| Reste de l’application, CSS, données coach, licences et balises | 518 581 |
-| **Total** | **11 067 642** |
+| Reste de l’application, CSS, données coach, licences et balises | 518 901 |
+| **Total** | **11 068 052** |
 
 Le lot contient **134 exercices, 204 clips, 434 positions avec miroirs et 19 accessoires**.
 Le GLB original fait **6 294 424 octets**.
@@ -27,7 +27,7 @@ Le flux zlib réellement embarqué fait **1 540 633 octets** avant base64.
 La décompression restitue exactement les octets du GLB de cao.
 SHA-256 GLB : `8dbde25be9c02126989633259fc210814f497a086851d0795d2258bb3c227868`.
 
-Attribution esbuild : three.js et loaders **611 307 octets**, fflate **4 194**, moteur **13 706**, enveloppe **12**.
+Attribution esbuild : three.js et loaders **611 307 octets**, fflate **4 194**, moteur **13 796**, enveloppe **12**.
 Attribution brute du GLB avant compression : animations binaires **1 937 572 octets**, animations et métadonnées JSON associées **3 832 345**, géométrie partagée et reste **524 507**.
 Ce dernier découpage est une attribution via sérialisation des tables. Ce n’est pas une ventilation du flux zlib.
 

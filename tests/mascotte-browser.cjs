@@ -46,7 +46,7 @@ async function player(page){await page.waitForFunction(()=>document.querySelecto
     });
     assert.equal(checks.shadows,true);assert.equal(checks.map,1024);assert.equal(checks.bias,-.0005);assert.equal(checks.normal,.02);assert.equal(checks.radius,4);assert.equal(checks.opacity,.12);assert.equal(checks.fill,.8);assert.equal(checks.matTop,0);assert.equal(checks.mat,false,'pas de tapis synthétique si fourni par cao');
     assert.equal(await page.evaluate(()=>{const p=[...Mascotte.players.values()].find(p=>p?.renderer);return p.model.getObjectByName('acc_tapis').visible===(p.meta.accessoires||[]).includes('acc_tapis');}),true,'tapis importé suit les extras');
-    assert.ok(checks.side.includes('Côté qui travaille :'));assert.equal(checks.fog,checks.bg);assert.ok(checks.stage<=560.1&&checks.stage<=height*.6+.1);assert.ok(Math.abs(checks.az*180/Math.PI-checks.meta)<.001);assert.deepEqual(checks.lights,[2.4,2.4,.8]);
+    assert.ok(checks.side.includes(id==='rouleau-fessiers'?'Côté massé :':'Côté qui travaille :'));assert.equal(checks.fog,checks.bg);assert.ok(checks.stage<=560.1&&checks.stage<=height*.6+.1);assert.ok(Math.abs(checks.az*180/Math.PI-checks.meta)<.001);assert.deepEqual(checks.lights,[2.4,2.4,.8]);
     assert.equal(checks.bg,colorScheme==='dark'?'222a30':'eaf1ea','thème réel du rendu');
     const interactions=smoke||exhaustive||interactionIds.has(id);
     // Normalized square framing is viewport-independent. Check every exercise
