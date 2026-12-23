@@ -3,6 +3,18 @@ const assert=require('node:assert/strict');
 const path=require('node:path');
 const fs=require('node:fs');
 const smoke=process.argv.includes('--smoke');
+// Keep the full 18-exercise interaction regression corpus from the pilot.
+// Every final exercise is still rendered in every viewport/theme combination.
+// Metadata, all baked frames and all 204 mirrors are checked separately by cao-compatibility.
+const interactionIds=new Set([
+ 'squat-poids-du-corps','etirement-flechisseurs-hanche','nordic-hamstring-assiste',
+ 'bird-dog','planche-laterale','rotation-thoracique-quatre-pattes',
+ 'etirement-quadriceps-debout','balancier-jambe-avant-arriere','rouleau-haut-du-dos',
+ 'chaise-contre-mur','ecartement-bande-devant','sauts-cheville-pogo','equilibre-une-jambe',
+ 'souleve-de-terre-roumain','pont-fessier','superman-alterne',
+ 'extension-thoracique-chaise','pont-fessier-swiss-ball'
+]);
+const exhaustive=process.argv.includes('--exhaustive');
 const url='file://'+path.resolve('Routine.html');
 const viewports=process.argv.includes('--fallback')?[]:smoke?[[375,812]]:[[375,812],[768,1024],[1280,800]];
 const cases=[];
@@ -35,6 +47,11 @@ async function player(page){await page.waitForFunction(()=>document.querySelecto
     assert.equal(checks.shadows,true);assert.equal(checks.map,1024);assert.equal(checks.bias,-.0005);assert.equal(checks.normal,.02);assert.equal(checks.radius,4);assert.equal(checks.opacity,.12);assert.equal(checks.fill,.8);assert.equal(checks.matTop,0);assert.equal(checks.mat,false,'pas de tapis synthétique si fourni par cao');
     assert.equal(await page.evaluate(()=>{const p=[...Mascotte.players.values()].find(p=>p?.renderer);return p.model.getObjectByName('acc_tapis').visible===(p.meta.accessoires||[]).includes('acc_tapis');}),true,'tapis importé suit les extras');
     assert.ok(checks.side.includes('Côté qui travaille :'));assert.equal(checks.fog,checks.bg);assert.ok(checks.stage<=560.1&&checks.stage<=height*.6+.1);assert.ok(Math.abs(checks.az*180/Math.PI-checks.meta)<.001);assert.deepEqual(checks.lights,[2.4,2.4,.8]);
+    assert.equal(checks.bg,colorScheme==='dark'?'222a30':'eaf1ea','thème réel du rendu');
+    const interactions=smoke||exhaustive||interactionIds.has(id);
+    // Normalized square framing is viewport-independent. Check every exercise
+    // over all frames once, then retain it on the pilot for all six variants.
+    if(interactions||(width===375&&colorScheme==='light')){
     const occupation=await page.evaluate(()=>{
      const m=Mascotte,p=[...m.players.values()].find(p=>p?.renderer),d=m.clips.get(p.meta.exercice).duree;
      const T=p.camera.position.clone(),v=T.clone();let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
@@ -42,6 +59,15 @@ async function player(page){await page.waitForFunction(()=>document.querySelecto
      p.seek(0);return Math.max(maxX-minX,maxY-minY)/2;
     });
     assert.ok(occupation>=.70&&occupation<=.80,`${id} occupation réelle union des frames : ${occupation}`);
+    }
+    if(!interactions){
+     assert.equal(await page.locator('dialog .figure-player svg').count(),0,'pas de SVG de substitution');
+     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+     await page.locator('[data-action="close"]').click();
+     await page.waitForFunction(()=>Mascotte.players.size===0);
+     cases.push({width,height,colorScheme,id,interactions:false});
+     console.log('PASS rendu 3D',width,colorScheme,id);continue;
+    }
     if(await page.locator('dialog [data-action="figure-side"]').count()){
      await page.locator('dialog [data-side="droit"][data-action="figure-side"]').click();await player(page);
      assert.equal(await page.locator('dialog .mascotte-player').getAttribute('data-auto'),'true','changer de côté conserve la lecture');
@@ -64,10 +90,12 @@ async function player(page){await page.waitForFunction(()=>document.querySelecto
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
     await page.locator('[data-action="close"]').click();
     await page.waitForFunction(()=>Mascotte.players.size===0);
-    cases.push({width,height,colorScheme,id});
+    cases.push({width,height,colorScheme,id,interactions:true});
+    console.log('PASS parcours 3D',width,colorScheme,id);
    }
-   // Existing SVG exercises remain interactive and complete.
-   await open(page,'fente-arriere');assert.equal(await page.locator('dialog .figure-player svg[data-pose="fente-arriere"]').count(),1);await page.locator('[data-action="close"]').click();
+   // Every coach exercise is now migrated, with no hidden SVG substitute.
+   assert.deepEqual(await page.evaluate(()=>[...Mascotte.clips.keys()].sort()),JSON.parse(fs.readFileSync('coach/exercices.json')).exercices.map(e=>e.id).sort());
+   await open(page,'fente-arriere');await player(page);assert.equal(await page.locator('dialog .figure-player svg').count(),0);await page.locator('[data-action="close"]').click();
    // Copy the actual self-contained document, not a reconstruction.
    const portable=await page.evaluate(()=>RoutineApp.portableHTML());assert.ok(portable.includes('id="mascotte-data"'));assert.ok(portable.includes('three.js'));
    await context.close();
@@ -92,8 +120,12 @@ async function player(page){await page.waitForFunction(()=>document.querySelecto
    const context=await browser.newContext({offline:true});const page=await context.newPage();
    await page.goto(url);await page.locator('[data-action="skip-onboard"]').click();await open(page,'squat-poids-du-corps');await player(page);await page.emulateMedia({reducedMotion:'reduce'});await page.waitForFunction(()=>document.querySelector('dialog .mascotte-player').dataset.ready==='poster');assert.equal(await page.locator('dialog canvas').count(),0);await context.close();
   }
+  if(!smoke&&viewports.length){
+   assert.equal(cases.length,134*viewports.length*2,'chaque exercice rendu dans chaque variante');
+   assert.equal(cases.filter(c=>c.interactions).length,(exhaustive?134:18)*viewports.length*2,'corpus de parcours complet');
+  }
   assert.deepEqual(errors,[],'0 erreur console');assert.deepEqual(network,[],'0 requête réseau');
   fs.writeFileSync('evidence/3d/cases.json',JSON.stringify(cases,null,2));
-  console.log(`PASS mascotte : ${cases.length} cas file:// hors ligne, ombres, tapis, caméra extras, thèmes, côtés, pas à pas, ralenti, recentrage, SVG et copie. Console 0 / réseau 0.`);
+  console.log(`PASS mascotte : ${cases.length} rendus file:// hors ligne dont ${cases.filter(c=>c.interactions).length} parcours complets, ombres, tapis, caméra extras, thèmes, côtés, pas à pas, ralenti, recentrage et copie. Console 0 / réseau 0.`);
  } finally {await browser.close();}
 })().catch(e=>{console.error(e);process.exit(1)});

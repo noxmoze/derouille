@@ -2,7 +2,7 @@
 const { chromium } = require("playwright"); const path = require("path");
 const FILE = path.resolve(process.argv[2] || "/root/.hermes/kanban/attachments/t_d2113b59/Routine.html");
 (async () => {
-  const b = await chromium.launch({args:["--enable-unsafe-swiftshader"]}); const ctx = await b.newContext({ viewport: { width: 375, height: 812 }, offline: true });
+  const b = await chromium.launch({args:["--enable-unsafe-swiftshader"]}); const ctx = await b.newContext({ viewport: { width: 375, height: 812 }, offline: true, reducedMotion: "reduce" });
   await ctx.addInitScript(`if(!localStorage.getItem("__s")){localStorage.setItem("__s","1");localStorage.setItem("routine:v2",JSON.stringify({version:2,onboarded:true}))}`);
   const A = await ctx.newPage(); await A.clock.install(); await A.goto("file://" + FILE); await A.waitForSelector("main > *");
   const B = await ctx.newPage(); await B.goto("file://" + FILE); await B.waitForSelector("main > *");

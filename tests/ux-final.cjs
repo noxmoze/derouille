@@ -11,7 +11,7 @@ await check('2 colonnes mobile',async()=>assert.equal(await p.locator('.library-
 await p.locator('.exercise-card').first().click();
 await check('Essayer depuis fiche',async()=>assert.equal(await p.locator('[data-action="try-exercise"]').count(),1));
 await check('Ajouter depuis fiche',async()=>assert.equal(await p.locator('[data-action="choose-routine"]').count(),1));
-await check('Trois vignettes',async()=>assert.equal(await p.locator('.pose-thumbnails svg').count(),3));
+await check('Trois vignettes',async()=>assert.equal(await p.locator('.pose-thumbnails img').count(),3));
 await p.locator('[data-action="close"]').first().click();await p.locator('[data-page="settings"]').click();
 await check('Sauvegarde simple',async()=>assert.equal(await p.getByRole('button',{name:'Sauvegarder mes données',exact:true}).count(),1));
 await check('Dernière sauvegarde',async()=>assert.match(await p.locator('main').innerText(),/Dernière sauvegarde/));
