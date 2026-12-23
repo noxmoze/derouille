@@ -1,0 +1,11 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {execFileSync}=require('node:child_process');
+test('la projection compte le JSON embarqué croissant et les 16 accessoires',()=>{
+ const result=JSON.parse(execFileSync(process.execPath,['tests/estimate-size.cjs'],{encoding:'utf8'}));
+ assert.ok(result.projectedCatalogGrowthBytes>200000,'catalogue non constant');
+ assert.equal(result.projectedAccessoryCount,16);
+ assert.ok(result.estimated134Bytes<=12000000,'au moins 3 Mo de marge');
+ assert.equal(Object.values(result.breakdown).reduce((a,b)=>a+b,0),result.htmlBytes,'répartition exacte');
+ assert.ok(result.compressionRatio>=.35,'projection prudente par rapport au lot');
+});

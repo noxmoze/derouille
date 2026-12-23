@@ -1,0 +1,8 @@
+node_modules/
+evidence/
+*.zip
+__pycache__/
+.build/
+Routine.html
+revue/sorties/
+revue/resultats-*.json

@@ -1,0 +1,2818 @@
+{
+ "schema_version": 1,
+ "genere_le": "2026-12-21",
+ "langue": "fr",
+ "avertissement_sante": "Ces exercices sont des conseils généraux, pas un avis médical. Arrête dès qu'une douleur apparaît ou augmente. Si une douleur dure, demande l'avis d'un médecin ou d'un kiné.",
+ "principes": [
+  "Toujours dans l'ordre : activation, principal, retour au calme.",
+  "Une routine simple et courte vaut mieux qu'une routine parfaite jamais faite.",
+  "Un à trois focus par routine. Plus de focus = routine plus longue.",
+  "Le matériel choisi décide des exercices. Sans matériel, utilise les alternatives.",
+  "La douleur arrête l'exercice. Le confort et la technique passent avant la charge.",
+  "L'outil ne modifie pas le plan d'un entraîneur : il s'ajoute à lui."
+ ],
+ "phases": {
+  "activation": "Réveiller : mobilité dynamique, activation musculaire, équilibre léger. Mouvements fluides, pas de maintien long.",
+  "principal": "Le travail : renforcement, gainage, proprioception, mobilité ciblée ou étirements selon l'intention.",
+  "retour_calme": "Redescendre : étirements doux, automassage, respiration. Rythme lent."
+ },
+ "repartition_par_intention": {
+  "reveil": {
+   "activation": 0.7,
+   "principal": 0.2,
+   "retour_calme": 0.1
+  },
+  "avant_effort": {
+   "activation": 0.65,
+   "principal": 0.35,
+   "retour_calme": 0.0
+  },
+  "apres_effort": {
+   "activation": 0.1,
+   "principal": 0.2,
+   "retour_calme": 0.7
+  },
+  "prevention": {
+   "activation": 0.2,
+   "principal": 0.6,
+   "retour_calme": 0.2
+  },
+  "force": {
+   "activation": 0.2,
+   "principal": 0.6,
+   "retour_calme": 0.2
+  },
+  "mobilite": {
+   "activation": 0.25,
+   "principal": 0.45,
+   "retour_calme": 0.3
+  },
+  "detente": {
+   "activation": 0.1,
+   "principal": 0.1,
+   "retour_calme": 0.8
+  }
+ },
+ "intentions": {
+  "reveil": {
+   "nom": "Réveil",
+   "types_principal": [
+    "mobilité",
+    "activation"
+   ],
+   "note": "Court et léger. Pas de pliométrie, pas d'automassage."
+  },
+  "avant_effort": {
+   "nom": "Avant l'effort",
+   "types_principal": [
+    "activation",
+    "mobilité",
+    "proprioception",
+    "pliométrie"
+   ],
+   "note": "Mouvements dynamiques, courts. Étirements statiques de plus de 30 s interdits."
+  },
+  "apres_effort": {
+   "nom": "Après l'effort",
+   "types_principal": [
+    "étirement",
+    "mobilité",
+    "automassage"
+   ],
+   "note": "Doux. Pas de pliométrie ni de renforcement intense."
+  },
+  "prevention": {
+   "nom": "Prévention",
+   "types_principal": [
+    "renforcement",
+    "proprioception",
+    "gainage",
+    "activation"
+   ],
+   "note": "Charges modérées, 2 à 3 séances par semaine, jamais sur douleur vive."
+  },
+  "force": {
+   "nom": "Force",
+   "types_principal": [
+    "renforcement",
+    "gainage",
+    "pliométrie"
+   ],
+   "note": "Séance un peu plus exigeante. À placer loin des séances clés."
+  },
+  "mobilite": {
+   "nom": "Mobilité",
+   "types_principal": [
+    "mobilité",
+    "étirement"
+   ],
+   "note": "Amplitude et confort."
+  },
+  "detente": {
+   "nom": "Détente",
+   "types_principal": [
+    "étirement",
+    "mobilité"
+   ],
+   "note": "Respiration d'abord. Rythme lent."
+  }
+ },
+ "durees": [
+  {
+   "minutes": 5,
+   "secondes": 300,
+   "series_max": 1,
+   "exercices_total": [
+    4,
+    6
+   ],
+   "phases": {
+    "activation": [
+     1,
+     2
+    ],
+    "principal": [
+     1,
+     2
+    ],
+    "retour_calme": [
+     1,
+     1
+    ]
+   },
+   "conseil": "1 série par exercice, 4 à 6 exercices. Pas de matériel compliqué."
+  },
+  {
+   "minutes": 10,
+   "secondes": 600,
+   "series_max": 2,
+   "exercices_total": [
+    6,
+    8
+   ],
+   "phases": {
+    "activation": [
+     2,
+     3
+    ],
+    "principal": [
+     2,
+     4
+    ],
+    "retour_calme": [
+     1,
+     2
+    ]
+   },
+   "conseil": "1 à 2 séries. Un à deux focus."
+  },
+  {
+   "minutes": 15,
+   "secondes": 900,
+   "series_max": 2,
+   "exercices_total": [
+    7,
+    10
+   ],
+   "phases": {
+    "activation": [
+     2,
+     3
+    ],
+    "principal": [
+     3,
+     5
+    ],
+    "retour_calme": [
+     2,
+     3
+    ]
+   },
+   "conseil": "2 séries sur les exercices principaux. Jusqu'à trois focus."
+  },
+  {
+   "minutes": 20,
+   "secondes": 1200,
+   "series_max": 3,
+   "exercices_total": [
+    9,
+    12
+   ],
+   "phases": {
+    "activation": [
+     2,
+     4
+    ],
+    "principal": [
+     4,
+     6
+    ],
+    "retour_calme": [
+     2,
+     3
+    ]
+   },
+   "conseil": "2 à 3 séries sur les exercices principaux."
+  },
+  {
+   "minutes": 30,
+   "secondes": 1800,
+   "series_max": 3,
+   "exercices_total": [
+    10,
+    16
+   ],
+   "phases": {
+    "activation": [
+     3,
+     4
+    ],
+    "principal": [
+     6,
+     9
+    ],
+    "retour_calme": [
+     3,
+     4
+    ]
+   },
+   "conseil": "3 séries sur les exercices de force. Ajoute un bloc de gainage ou d'équilibre."
+  }
+ ],
+ "niveaux": {
+  "débutant": "Moins de séries, moins de répétitions, plus de repos. Exercices niveau débutant uniquement.",
+  "intermédiaire": "Exercices débutant et intermédiaire. Séries standards.",
+  "avancé": "Tous les exercices. Une série de plus sur la force, repos plus courts."
+ },
+ "sports": {
+  "course": {
+   "zones_prioritaires": [
+    "cheville",
+    "mollet",
+    "genou",
+    "hanche",
+    "fessiers",
+    "ischios",
+    "tronc/gainage"
+   ],
+   "a_equilibrer": "Un exercice de cheville ou mollet, un de fessiers ou hanche et un de tronc dans chaque routine d'au moins 15 min.",
+   "remarque": "Renforcement sur une jambe très utile. Pliométrie : 1 fois par semaine maximum."
+  },
+  "velo": {
+   "zones_prioritaires": [
+    "hanche",
+    "bas du dos",
+    "thorax/dos",
+    "cou",
+    "quadriceps",
+    "fessiers"
+   ],
+   "a_equilibrer": "Ouvrir le devant de la hanche et le haut du dos, renforcer fessiers et dos.",
+   "remarque": "La position penchée raccourcit les fléchisseurs de hanche et enroule le haut du dos."
+  },
+  "natation": {
+   "zones_prioritaires": [
+    "épaules",
+    "thorax/dos",
+    "tronc/gainage",
+    "cou"
+   ],
+   "a_equilibrer": "Un exercice de rotation externe ou de stabilité d'épaule, un de mobilité du thorax et un de gainage.",
+   "remarque": "Pas plus de 2 exercices intenses pour l'épaule dans la même routine courte."
+  },
+  "triathlon": {
+   "zones_prioritaires": [
+    "hanche",
+    "fessiers",
+    "tronc/gainage",
+    "épaules",
+    "thorax/dos",
+    "mollet",
+    "bas du dos"
+   ],
+   "a_equilibrer": "Répartis sur la semaine : une routine épaules et thorax, une routine hanches et fessiers, une routine cheville et mollet.",
+   "remarque": "Les routines polyvalentes passent avant les routines très spécialisées quand le temps est court."
+  },
+  "general": {
+   "zones_prioritaires": [
+    "corps entier",
+    "hanche",
+    "tronc/gainage",
+    "thorax/dos"
+   ],
+   "a_equilibrer": "Un exercice de bas du corps, un de haut du corps et un de tronc.",
+   "remarque": "Pour tout sportif ou débutant."
+  }
+ },
+ "focus": [
+  {
+   "id": "cheville",
+   "nom": "Cheville",
+   "icone": "🦶",
+   "zones": [
+    "cheville"
+   ],
+   "note": "Mobilité, équilibre et stabilité de la cheville."
+  },
+  {
+   "id": "pied",
+   "nom": "Pied et voûte plantaire",
+   "icone": "🦶",
+   "zones": [
+    "pied"
+   ],
+   "note": "Petits muscles du pied et souplesse du gros orteil."
+  },
+  {
+   "id": "mollet-achille",
+   "nom": "Mollet et tendon d'Achille",
+   "icone": "🦵",
+   "zones": [
+    "mollet",
+    "cheville"
+   ],
+   "note": "Force et souplesse du mollet."
+  },
+  {
+   "id": "genou",
+   "nom": "Genou",
+   "icone": "🦵",
+   "zones": [
+    "genou",
+    "quadriceps",
+    "fessiers"
+   ],
+   "note": "Pour guider le genou : cuisses, fessiers, hanche."
+  },
+  {
+   "id": "hanches",
+   "nom": "Hanches",
+   "icone": "🦴",
+   "zones": [
+    "hanche"
+   ],
+   "note": "Mobilité et stabilité des hanches."
+  },
+  {
+   "id": "fessiers",
+   "nom": "Fessiers",
+   "icone": "🍑",
+   "zones": [
+    "fessiers"
+   ],
+   "note": "Activation et force des fessiers."
+  },
+  {
+   "id": "ischios",
+   "nom": "Arrière de cuisse",
+   "icone": "🦵",
+   "zones": [
+    "ischios"
+   ],
+   "note": "Force et souplesse des ischios."
+  },
+  {
+   "id": "quadriceps",
+   "nom": "Devant de cuisse",
+   "icone": "🦵",
+   "zones": [
+    "quadriceps"
+   ],
+   "note": "Force et souplesse du quadriceps."
+  },
+  {
+   "id": "bas-du-dos",
+   "nom": "Bas du dos",
+   "icone": "🧍",
+   "zones": [
+    "bas du dos"
+   ],
+   "note": "Mobilité douce et stabilité des lombaires."
+  },
+  {
+   "id": "tronc",
+   "nom": "Tronc et gainage",
+   "icone": "🧱",
+   "zones": [
+    "tronc/gainage"
+   ],
+   "note": "Stabilité du tronc."
+  },
+  {
+   "id": "thorax",
+   "nom": "Thorax et haut du dos",
+   "icone": "🫁",
+   "zones": [
+    "thorax/dos"
+   ],
+   "note": "Rotation, extension et ouverture du thorax."
+  },
+  {
+   "id": "epaules",
+   "nom": "Épaules",
+   "icone": "💪",
+   "zones": [
+    "épaules"
+   ],
+   "note": "Mobilité et stabilité des épaules."
+  },
+  {
+   "id": "cou",
+   "nom": "Cou et nuque",
+   "icone": "🧣",
+   "zones": [
+    "cou"
+   ],
+   "note": "Détente et force du cou."
+  },
+  {
+   "id": "corps-entier",
+   "nom": "Corps entier",
+   "icone": "🤸",
+   "zones": [
+    "corps entier"
+   ],
+   "note": "Exercices complets."
+  }
+ ],
+ "materiel_regles": [
+  "Tous les ids de `materiel` doivent être possédés.",
+  "Si un exercice a `alternative_sans_materiel`, il peut être proposé avec cette version, en l'indiquant à l'écran.",
+  "`materiel_optionnel` n'exclut jamais un exercice. Afficher « avec tapis » ou « avec haltère » seulement si l'utilisateur le possède.",
+  "Bandes élastiques : légère pour le débutant, moyenne pour l'intermédiaire, forte pour l'avancé (`resistance_bande_conseillee`).",
+  "Un exercice avec `ancrage_requis` rappelle de tester le point d'ancrage."
+ ],
+ "equilibre_zones": [
+  "Dans une routine de 15 minutes ou plus : au moins 3 zones différentes dans la phase principale, sauf routine dédiée à une seule zone (épaules, cheville, mollet, gainage).",
+  "Pas plus de 2 exercices dont la zone principale est la même, sauf si la routine est dédiée à une seule zone (jusqu'à 5 exercices).",
+  "Chaîne arrière avant chaîne avant : ajoute un exercice fessiers, ischios ou dos pour chaque exercice de quadriceps.",
+  "Épaules : un exercice de tirage (dos, arrière d'épaule) pour chaque exercice de poussée (pompes, pectoraux).",
+  "Jambes : si tu fais une jambe, fais l'autre. Les deux côtés ont la même série.",
+  "Une routine de renforcement de 15 minutes ou plus contient au moins un exercice de tronc, sauf routine dédiée à une seule zone des jambes ou des épaules.",
+  "Termine toujours par un retour au calme de 1 à 3 minutes, sauf routine « avant effort »."
+ ],
+ "a_eviter_ensemble": [
+  {
+   "id": "etirement-long-avant-effort",
+   "regle": "Pas d'étirement statique de plus de 30 s juste avant une séance de vitesse, de force ou de saut.",
+   "raison": "Un étirement statique long juste avant l'effort peut baisser un peu et brièvement la force et la puissance. Préfère la mobilité dynamique.",
+   "implementation": "Si intention = avant_effort : exclure type étirement, ou limiter à 20 s."
+  },
+  {
+   "id": "pliometrie-fatigue",
+   "regle": "Pas de pliométrie après du renforcement intense des mêmes jambes, ni sur des jambes fatiguées.",
+   "raison": "Des sauts sur des muscles fatigués augmentent le risque de blessure et dégradent la technique.",
+   "implementation": "Pliométrie en début de phase principale, jamais après un exercice d'intensité élevée sur quadriceps, mollet ou fessiers."
+  },
+  {
+   "id": "pliometrie-plafond",
+   "regle": "Une seule pliométrie en routine de 15 min ou moins. Trois maximum en 20 à 30 min. Seule exception : la routine dédiée « Pliométrie du coureur » (niveau avancé, 4 exercices).",
+   "raison": "Les tendons s'adaptent lentement. Les sauts se dosent avec prudence.",
+   "implementation": "Compter les exercices de type pliométrie, sauf routine dédiée."
+  },
+  {
+   "id": "achille-plus-sauts",
+   "regle": "Si le focus est le tendon d'Achille ou le mollet en prévention, pas de pliométrie ni de corde à sauter dans la même routine.",
+   "raison": "Le tendon a déjà un travail à faire avec les montées de mollet lentes.",
+   "implementation": "Exclure sauts-cheville-pogo, corde-a-sauter, saut-sur-step, squat-saute."
+  },
+  {
+   "id": "intensite-meme-zone",
+   "regle": "Pas deux exercices d'intensité élevée sur la même zone dans la même routine.",
+   "raison": "Éviter la surcharge d'une même zone.",
+   "implementation": "Comparer zones[0] et intensite = élevée."
+  },
+  {
+   "id": "epaules-surcharge",
+   "regle": "Hors routine dédiée aux épaules, pas plus de 2 exercices de renforcement des épaules dans une routine de 15 min ou moins.",
+   "raison": "Les épaules des nageurs sont déjà très sollicitées.",
+   "implementation": "Compter les exercices avec zone épaules et type renforcement."
+  },
+  {
+   "id": "automassage-limite",
+   "regle": "Automassage : 30 à 60 secondes par zone, 3 à 5 zones maximum. Jamais sur une zone blessée, un os ou une articulation.",
+   "raison": "Les effets sont surtout un confort à court terme. Appuyer fort n'accélère pas la guérison.",
+   "implementation": "Limiter à 5 exercices de type automassage."
+  },
+  {
+   "id": "automassage-avant-intense",
+   "regle": "Pas de pistolet de massage sur un muscle juste avant un effort de vitesse ou de force.",
+   "raison": "L'effet est mal connu et peut rendre le muscle moins réactif juste après.",
+   "implementation": "Exclure automassage si intention = avant_effort."
+  },
+  {
+   "id": "force-veille-seance-cle",
+   "regle": "Pas de séance de force exigeante (30 min, avancé) la veille d'une séance clé ou d'une compétition. Garde une routine douce.",
+   "raison": "La fatigue musculaire peut gêner la séance importante.",
+   "implementation": "Rappeler ce conseil à l'écran. Ne pas modifier le plan du coach."
+  },
+  {
+   "id": "meme-zone-deux-jours",
+   "regle": "Laisse 48 heures entre deux séances de renforcement intense sur les mêmes muscles.",
+   "raison": "La récupération musculaire demande du temps.",
+   "implementation": "Afficher un rappel selon l'historique du jour."
+  },
+  {
+   "id": "douleur",
+   "regle": "Si la zone du focus est douloureuse (plus de 3 sur 10 ou qui augmente), propose mobilité douce, respiration et avis d'un professionnel plutôt que du renforcement.",
+   "raison": "Mieux vaut ralentir que forcer sur une douleur.",
+   "implementation": "Case « j'ai mal à cet endroit » : retirer renforcement, pliométrie et étirement long pour cette zone."
+  }
+ ],
+ "frequence_conseillee": {
+  "mobilité": "Tous les jours, 5 à 10 minutes.",
+  "étirement": "3 à 5 fois par semaine, après la séance ou le soir.",
+  "renforcement": "2 à 3 fois par semaine, avec 48 h entre deux séances sur les mêmes muscles.",
+  "gainage": "3 à 4 fois par semaine, séances courtes.",
+  "proprioception": "3 à 5 fois par semaine, 5 à 10 minutes.",
+  "pliométrie": "1 fois par semaine, 2 fois au maximum, sur des jambes fraîches.",
+  "activation": "Avant chaque séance, 3 à 5 minutes.",
+  "automassage": "2 à 4 fois par semaine, selon le confort."
+ },
+ "frequence_hebdo_exemple": "Semaine type : mobilité 5 à 10 min presque tous les jours, une routine de force de 20 à 30 min, deux routines de prévention de 10 à 15 min, activation avant les séances.",
+ "formule_duree": "Durée d'un exercice (s) = séries × duree_serie_s + repos_s × (séries − 1) × (2 si unilatéral, sinon 1) + 10 (20 si unilatéral). Ces valeurs viennent de `dosage[niveau]` dans exercices.json. Durée de la routine = somme + 10 s de transition par exercice.",
+ "algorithme_composition": [
+  "1. Lis les choix de l'utilisateur : sport, matériel, focus (1 à 3), durée (5, 10, 15, 20 ou 30 min), niveau, intention (avant effort, après effort, prévention, force, mobilité, détente, réveil) et zones douloureuses éventuelles.",
+  "2. Filtre les exercices : matériel (tous les ids de `materiel` doivent être possédés, sinon utilise `alternative_sans_materiel` si elle existe), niveau (niveau de l'exercice ≤ niveau choisi), sport (le sport choisi est dans `sports`), zone douloureuse (retire renforcement, pliométrie et étirements longs de cette zone).",
+  "3. Calcule le budget : durée × 60 s, répartis selon `repartition_par_intention`. Compte 10 s de transition par exercice.",
+  "4. Note chaque exercice : +5 si la première zone est un focus choisi, +3 si une autre zone est un focus, +2 si le sport est exactement celui choisi, +1 si l'exercice figure dans une routine prête pour ce focus, −2 si l'exercice a été fait dans les 2 derniers jours (variété), −3 si une règle `a_eviter_ensemble` est déjà déclenchée.",
+  "5. Remplis chaque phase dans l'ordre activation → principal → retour_calme. En activation et en retour au calme, l'exercice doit avoir la phase dans `phases`. En phase principale, accepte seulement les types listés dans `types_principal` de l'intention (même si `phases` de l'exercice ne contient pas « principal »).",
+  "6. Respecte l'équilibre des zones et les règles à éviter (`equilibre_zones`, `a_eviter_ensemble`).",
+  "7. Ordonne à l'intérieur de chaque phase pour regrouper les postures (`pose.posture_base`) : debout, puis quatre pattes ou à genoux, puis au sol. Ça évite de se lever et de se recoucher.",
+  "8. Applique le dosage du niveau : `dosage[niveau]`. Nombre de séries : minimum entre le dosage et `series_max` de la durée. Pour les exercices unilatéraux, fais tous les côtés.",
+  "9. Calcule la durée avec la formule de `formule_duree`. Si on dépasse la durée de plus de 10 %, retire d'abord une série du dernier exercice principal, puis un exercice. Si on est en dessous de 85 %, ajoute une série ou un exercice d'un focus choisi.",
+  "10. Affiche l'avertissement santé court à chaque routine."
+ ],
+ "preuves": [
+  {
+   "sujet": "Renforcement et blessures",
+   "resume": "Une méta-analyse (Lauersen et al., British Journal of Sports Medicine, 2014) conclut que l'entraînement en force réduit nettement les blessures de sport, bien plus que les étirements seuls.",
+   "niveau": "solide"
+  },
+  {
+   "sujet": "Proprioception",
+   "resume": "L'entraînement de l'équilibre réduit le risque d'entorse de cheville, surtout après une première entorse.",
+   "niveau": "solide"
+  },
+  {
+   "sujet": "Étirements",
+   "resume": "Les étirements sont utiles pour l'amplitude et le confort. Ils ne suffisent pas à prévenir les blessures.",
+   "niveau": "solide"
+  },
+  {
+   "sujet": "Étirements avant l'effort",
+   "resume": "Un étirement statique de plus d'une minute juste avant un effort de force ou de vitesse peut baisser légèrement la performance. En dessous de 30 s, l'effet est faible.",
+   "niveau": "modéré"
+  },
+  {
+   "sujet": "Automassage et rouleau",
+   "resume": "Effet modeste et de courte durée sur l'amplitude et la sensation de fatigue. Aucune preuve que cela répare un muscle ou un tendon.",
+   "niveau": "modéré"
+  },
+  {
+   "sujet": "Tendon d'Achille",
+   "resume": "Les montées de mollet lentes et chargées font partie des approches de prévention et de rééducation les plus étudiées. En cas de douleur persistante, elles se font avec un kiné.",
+   "niveau": "solide"
+  },
+  {
+   "sujet": "Ischios et Nordic",
+   "resume": "Le Nordic hamstring réduit le risque de blessure aux ischios dans plusieurs études. Il est exigeant et provoque des courbatures.",
+   "niveau": "solide"
+  },
+  {
+   "sujet": "Dosages exacts",
+   "resume": "Les séries et répétitions proposées sont des repères courants. Les dosages optimaux varient selon la personne : zone grise.",
+   "niveau": "zone grise"
+  }
+ ],
+ "routines": [
+  {
+   "id": "reveil-5-min",
+   "nom": "Réveil 5 min",
+   "intention": "reveil",
+   "duree_minutes": 5,
+   "niveau": "débutant",
+   "sports": [
+    "general",
+    "triathlon",
+    "course",
+    "velo",
+    "natation"
+   ],
+   "focus": [
+    "corps entier",
+    "hanche",
+    "thorax/dos"
+   ],
+   "materiel_requis": [],
+   "faisable_sans_materiel": true,
+   "description": "Réveille la colonne, les hanches et les épaules sans fatiguer.",
+   "quand": "Le matin, avant le petit-déjeuner ou avant de partir.",
+   "frequence_conseillee": "Tous les jours.",
+   "duree_estimee_s": 290,
+   "duree_estimee_par_niveau_s": {
+    "débutant": 290,
+    "intermédiaire": 362,
+    "avancé": 362
+   },
+   "blocs": [
+    {
+     "phase": "activation",
+     "exercice_id": "jumping-jacks",
+     "nom": "Jumping jacks",
+     "series": 1,
+     "repetitions": null,
+     "duree_s": 20,
+     "repos_s": 30,
+     "unilateral": false,
+     "duree_estimee_s": 30
+    },
+    {
+     "phase": "activation",
+     "exercice_id": "chat-vache",
+     "nom": "Chat-vache",
+     "series": 1,
+     "repetitions": 7,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": false,
+     "duree_estimee_s": 31
+    },
+    {
+     "phase": "activation",
+     "exercice_id": "squat-to-stand",
+     "nom": "Squat to stand (touche-orteils et squat)",
+     "series": 1,
+     "repetitions": 6,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": false,
+     "duree_estimee_s": 28
+    },
+    {
+     "phase": "activation",
+     "exercice_id": "rotation-thoracique-quatre-pattes",
+     "nom": "Rotation du thorax à quatre pattes",
+     "series": 1,
+     "repetitions": 6,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": true,
+     "duree_estimee_s": 56
+    },
+    {
+     "phase": "retour_calme",
+     "exercice_id": "respiration-diaphragmatique",
+     "nom": "Respiration diaphragmatique",
+     "series": 1,
+     "repetitions": null,
+     "duree_s": 85,
+     "repos_s": 0,
+     "unilateral": false,
+     "duree_estimee_s": 95
+    }
+   ]
+  },
+  {
+   "id": "pause-bureau-5-min",
+   "nom": "Pause bureau 5 min",
+   "intention": "mobilite",
+   "duree_minutes": 5,
+   "niveau": "débutant",
+   "sports": [
+    "general",
+    "velo",
+    "natation",
+    "triathlon"
+   ],
+   "focus": [
+    "cou",
+    "thorax/dos",
+    "épaules"
+   ],
+   "materiel_requis": [
+    "chaise_mur"
+   ],
+   "faisable_sans_materiel": true,
+   "description": "Détend la nuque et le haut du dos, sans te lever de ta chaise.",
+   "quand": "Toutes les 1 à 2 heures assis, ou après le télétravail.",
+   "frequence_conseillee": "2 à 3 fois par jour de travail assis.",
+   "duree_estimee_s": 268,
+   "duree_estimee_par_niveau_s": {
+    "débutant": 268,
+    "intermédiaire": 317,
+    "avancé": 317
+   },
+   "blocs": [
+    {
+     "phase": "activation",
+     "exercice_id": "rentrer-le-menton",
+     "nom": "Rentrer le menton",
+     "series": 1,
+     "repetitions": 7,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": false,
+     "duree_estimee_s": 52
+    },
+    {
+     "phase": "activation",
+     "exercice_id": "rotation-tronc-assis",
+     "nom": "Rotation du tronc assis",
+     "series": 1,
+     "repetitions": 6,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": true,
+     "duree_estimee_s": 56
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "extension-thoracique-chaise",
+     "nom": "Extension thoracique sur chaise",
+     "series": 1,
+     "repetitions": 6,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": false,
+     "duree_estimee_s": 28
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "mobilite-cervicale-lente",
+     "nom": "Mobilité du cou lente",
+     "series": 1,
+     "repetitions": 4,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": false,
+     "duree_estimee_s": 22
+    },
+    {
+     "phase": "retour_calme",
+     "exercice_id": "etirement-trapeze-cou",
+     "nom": "Étirement du trapèze (cou)",
+     "series": 1,
+     "repetitions": null,
+     "duree_s": 20,
+     "repos_s": 20,
+     "unilateral": true,
+     "duree_estimee_s": 60
+    }
+   ]
+  },
+  {
+   "id": "avant-course-10-min",
+   "nom": "Avant la course (10 min)",
+   "intention": "avant_effort",
+   "duree_minutes": 10,
+   "niveau": "intermédiaire",
+   "sports": [
+    "course",
+    "triathlon"
+   ],
+   "focus": [
+    "hanche",
+    "mollet",
+    "cheville",
+    "fessiers"
+   ],
+   "materiel_requis": [
+    "chaise_mur"
+   ],
+   "faisable_sans_materiel": true,
+   "description": "Chauffe les chevilles, les hanches et les fessiers, puis réveille le pied et les appuis.",
+   "quand": "Juste avant de courir, 5 à 15 minutes avant le départ.",
+   "frequence_conseillee": "Avant chaque sortie course.",
+   "duree_estimee_s": 610,
+   "duree_estimee_par_niveau_s": {
+    "débutant": 464,
+    "intermédiaire": 610,
+    "avancé": 642
+   },
+   "blocs": [
+    {
+     "phase": "activation",
+     "exercice_id": "cercles-chevilles",
+     "nom": "Cercles de chevilles",
+     "series": 1,
+     "repetitions": 10,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": true,
+     "duree_estimee_s": 80
+    },
+    {
+     "phase": "activation",
+     "exercice_id": "balancier-jambe-avant-arriere",
+     "nom": "Balancier de jambe avant-arrière",
+     "series": 1,
+     "repetitions": 15,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": true,
+     "duree_estimee_s": 110
+    },
+    {
+     "phase": "activation",
+     "exercice_id": "balancier-lateral-jambe",
+     "nom": "Balancier latéral de jambe",
+     "series": 1,
+     "repetitions": 15,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": true,
+     "duree_estimee_s": 110
+    },
+    {
+     "phase": "activation",
+     "exercice_id": "pont-fessier",
+     "nom": "Pont fessier",
+     "series": 1,
+     "repetitions": 15,
+     "duree_s": null,
+     "repos_s": 30,
+     "unilateral": false,
+     "duree_estimee_s": 70
+    },
+    {
+     "phase": "activation",
+     "exercice_id": "montees-genoux-a-skip",
+     "nom": "Montées de genoux (A-skip)",
+     "series": 1,
+     "repetitions": 20,
+     "duree_s": null,
+     "repos_s": 30,
+     "unilateral": false,
+     "duree_estimee_s": 90
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "sauts-cheville-pogo",
+     "nom": "Sauts de cheville (pogo)",
+     "series": 1,
+     "repetitions": 20,
+     "duree_s": null,
+     "repos_s": 45,
+     "unilateral": false,
+     "duree_estimee_s": 90
+    }
+   ]
+  },
+  {
+   "id": "apres-course-10-min",
+   "nom": "Après la course (10 min)",
+   "intention": "apres_effort",
+   "duree_minutes": 10,
+   "niveau": "intermédiaire",
+   "sports": [
+    "course",
+    "triathlon"
+   ],
+   "focus": [
+    "mollet",
+    "quadriceps",
+    "ischios",
+    "hanche"
+   ],
+   "materiel_requis": [
+    "chaise_mur"
+   ],
+   "faisable_sans_materiel": true,
+   "description": "Étire en douceur les mollets, les cuisses et les hanches, puis respire pour redescendre.",
+   "quand": "Dans l'heure qui suit la séance, ou le soir.",
+   "frequence_conseillee": "Après les sorties longues ou intenses, 2 à 4 fois par semaine.",
+   "duree_estimee_s": 620,
+   "duree_estimee_par_niveau_s": {
+    "débutant": 620,
+    "intermédiaire": 760,
+    "avancé": 760
+   },
+   "blocs": [
+    {
+     "phase": "principal",
+     "exercice_id": "mollet-jambe-tendue",
+     "nom": "Étirement du mollet (jambe tendue)",
+     "series": 1,
+     "repetitions": null,
+     "duree_s": 30,
+     "repos_s": 25,
+     "unilateral": true,
+     "duree_estimee_s": 80
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "soleaire-genou-flechi",
+     "nom": "Étirement du mollet (genou fléchi, soléaire)",
+     "series": 1,
+     "repetitions": null,
+     "duree_s": 30,
+     "repos_s": 25,
+     "unilateral": true,
+     "duree_estimee_s": 80
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "etirement-quadriceps-debout",
+     "nom": "Étirement du quadriceps debout",
+     "series": 1,
+     "repetitions": null,
+     "duree_s": 20,
+     "repos_s": 25,
+     "unilateral": true,
+     "duree_estimee_s": 60
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "etirement-flechisseurs-hanche",
+     "nom": "Étirement des fléchisseurs de hanche (genou au sol)",
+     "series": 1,
+     "repetitions": null,
+     "duree_s": 30,
+     "repos_s": 25,
+     "unilateral": true,
+     "duree_estimee_s": 80
+    },
+    {
+     "phase": "retour_calme",
+     "exercice_id": "figure-4-fessier",
+     "nom": "Fessier en figure 4",
+     "series": 1,
+     "repetitions": null,
+     "duree_s": 30,
+     "repos_s": 25,
+     "unilateral": true,
+     "duree_estimee_s": 80
+    },
+    {
+     "phase": "retour_calme",
+     "exercice_id": "chien-tete-en-bas",
+     "nom": "Chien tête en bas",
+     "series": 2,
+     "repetitions": null,
+     "duree_s": 20,
+     "repos_s": 25,
+     "unilateral": false,
+     "duree_estimee_s": 75
+    },
+    {
+     "phase": "retour_calme",
+     "exercice_id": "respiration-diaphragmatique",
+     "nom": "Respiration diaphragmatique",
+     "series": 1,
+     "repetitions": null,
+     "duree_s": 85,
+     "repos_s": 0,
+     "unilateral": false,
+     "duree_estimee_s": 95
+    }
+   ],
+   "niveau_dosage": "débutant"
+  },
+  {
+   "id": "avant-velo-5-min",
+   "nom": "Avant le vélo (5 min)",
+   "intention": "avant_effort",
+   "duree_minutes": 5,
+   "niveau": "débutant",
+   "sports": [
+    "velo",
+    "triathlon"
+   ],
+   "focus": [
+    "hanche",
+    "bas du dos",
+    "thorax/dos"
+   ],
+   "materiel_requis": [
+    "chaise_mur"
+   ],
+   "faisable_sans_materiel": true,
+   "description": "Ouvre les hanches et le dos pour tenir la position sans raideur.",
+   "quand": "Avant de monter sur le vélo.",
+   "frequence_conseillee": "Avant chaque sortie vélo.",
+   "duree_estimee_s": 245,
+   "duree_estimee_par_niveau_s": {
+    "débutant": 245,
+    "intermédiaire": 302,
+    "avancé": 322
+   },
+   "blocs": [
+    {
+     "phase": "activation",
+     "exercice_id": "cercles-hanche-debout",
+     "nom": "Cercles de hanche debout",
+     "series": 1,
+     "repetitions": 4,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": true,
+     "duree_estimee_s": 44
+    },
+    {
+     "phase": "activation",
+     "exercice_id": "chat-vache",
+     "nom": "Chat-vache",
+     "series": 1,
+     "repetitions": 7,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": false,
+     "duree_estimee_s": 31
+    },
+    {
+     "phase": "activation",
+     "exercice_id": "squat-to-stand",
+     "nom": "Squat to stand (touche-orteils et squat)",
+     "series": 1,
+     "repetitions": 6,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": false,
+     "duree_estimee_s": 28
+    },
+    {
+     "phase": "activation",
+     "exercice_id": "pont-fessier",
+     "nom": "Pont fessier",
+     "series": 1,
+     "repetitions": 10,
+     "duree_s": null,
+     "repos_s": 45,
+     "unilateral": false,
+     "duree_estimee_s": 50
+    },
+    {
+     "phase": "activation",
+     "exercice_id": "retraction-scapulaire",
+     "nom": "Rétraction des omoplates",
+     "series": 1,
+     "repetitions": 8,
+     "duree_s": null,
+     "repos_s": 35,
+     "unilateral": false,
+     "duree_estimee_s": 42
+    }
+   ]
+  },
+  {
+   "id": "avant-natation-5-min",
+   "nom": "Avant la natation (5 min)",
+   "intention": "avant_effort",
+   "duree_minutes": 5,
+   "niveau": "débutant",
+   "sports": [
+    "natation",
+    "triathlon"
+   ],
+   "focus": [
+    "épaules",
+    "thorax/dos"
+   ],
+   "materiel_requis": [
+    "chaise_mur"
+   ],
+   "faisable_sans_materiel": true,
+   "description": "Échauffe les épaules, ouvre le haut du dos et active les omoplates avant de nager.",
+   "quand": "Au bord du bassin ou avant de partir à la piscine.",
+   "frequence_conseillee": "Avant chaque séance de natation.",
+   "duree_estimee_s": 295,
+   "duree_estimee_par_niveau_s": {
+    "débutant": 295,
+    "intermédiaire": 356,
+    "avancé": 356
+   },
+   "blocs": [
+    {
+     "phase": "activation",
+     "exercice_id": "moulinets-de-bras",
+     "nom": "Moulinets de bras",
+     "series": 1,
+     "repetitions": 7,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": false,
+     "duree_estimee_s": 38
+    },
+    {
+     "phase": "activation",
+     "exercice_id": "cercles-epaule",
+     "nom": "Cercles d'épaule contrôlés",
+     "series": 1,
+     "repetitions": 4,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": true,
+     "duree_estimee_s": 44
+    },
+    {
+     "phase": "activation",
+     "exercice_id": "retraction-scapulaire",
+     "nom": "Rétraction des omoplates",
+     "series": 1,
+     "repetitions": 8,
+     "duree_s": null,
+     "repos_s": 35,
+     "unilateral": false,
+     "duree_estimee_s": 42
+    },
+    {
+     "phase": "activation",
+     "exercice_id": "rotation-thoracique-quatre-pattes",
+     "nom": "Rotation du thorax à quatre pattes",
+     "series": 1,
+     "repetitions": 6,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": true,
+     "duree_estimee_s": 56
+    },
+    {
+     "phase": "activation",
+     "exercice_id": "position-streamline-mur",
+     "nom": "Position hydrodynamique contre le mur",
+     "series": 1,
+     "repetitions": null,
+     "duree_s": 20,
+     "repos_s": 0,
+     "unilateral": false,
+     "duree_estimee_s": 30
+    },
+    {
+     "phase": "activation",
+     "exercice_id": "battements-jambes-ventre",
+     "nom": "Battements de jambes sur le ventre",
+     "series": 1,
+     "repetitions": null,
+     "duree_s": 15,
+     "repos_s": 35,
+     "unilateral": false,
+     "duree_estimee_s": 25
+    }
+   ]
+  },
+  {
+   "id": "epaules-nageur-15-min",
+   "nom": "Épaules du nageur (15 min)",
+   "intention": "prevention",
+   "duree_minutes": 15,
+   "niveau": "intermédiaire",
+   "sports": [
+    "natation",
+    "triathlon"
+   ],
+   "focus": [
+    "épaules",
+    "thorax/dos"
+   ],
+   "materiel_requis": [
+    "bande_longue",
+    "chaise_mur"
+   ],
+   "faisable_sans_materiel": false,
+   "description": "Renforce les stabilisateurs de l'épaule, ouvre le haut du dos et étire l'avant de l'épaule.",
+   "quand": "Après la natation ou un autre jour calme.",
+   "frequence_conseillee": "2 à 3 fois par semaine.",
+   "duree_estimee_s": 819,
+   "duree_estimee_par_niveau_s": {
+    "débutant": 695,
+    "intermédiaire": 819,
+    "avancé": 943
+   },
+   "blocs": [
+    {
+     "phase": "activation",
+     "exercice_id": "cercles-epaule",
+     "nom": "Cercles d'épaule contrôlés",
+     "series": 1,
+     "repetitions": 5,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": true,
+     "duree_estimee_s": 50
+    },
+    {
+     "phase": "activation",
+     "exercice_id": "glissements-au-mur",
+     "nom": "Glissements au mur",
+     "series": 1,
+     "repetitions": 10,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": false,
+     "duree_estimee_s": 40
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "rotation-externe-epaule-coude-au-corps",
+     "nom": "Rotation externe d'épaule, coude au corps",
+     "series": 1,
+     "repetitions": 15,
+     "duree_s": null,
+     "repos_s": 30,
+     "unilateral": true,
+     "duree_estimee_s": 140
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "y-t-w-couche",
+     "nom": "Y-T-W couché",
+     "series": 2,
+     "repetitions": 8,
+     "duree_s": null,
+     "repos_s": 30,
+     "unilateral": false,
+     "duree_estimee_s": 88
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "face-pull-elastique",
+     "nom": "Face pull avec bande",
+     "series": 2,
+     "repetitions": 15,
+     "duree_s": null,
+     "repos_s": 30,
+     "unilateral": false,
+     "duree_estimee_s": 160
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "pompe-scapulaire",
+     "nom": "Pompe scapulaire",
+     "series": 2,
+     "repetitions": 12,
+     "duree_s": null,
+     "repos_s": 30,
+     "unilateral": false,
+     "duree_estimee_s": 136
+    },
+    {
+     "phase": "retour_calme",
+     "exercice_id": "pectoraux-encadrement-porte",
+     "nom": "Pectoraux dans l'encadrement de porte",
+     "series": 1,
+     "repetitions": null,
+     "duree_s": 35,
+     "repos_s": 10,
+     "unilateral": false,
+     "duree_estimee_s": 45
+    },
+    {
+     "phase": "retour_calme",
+     "exercice_id": "arriere-epaule-bras-croise",
+     "nom": "Arrière d'épaule, bras croisé",
+     "series": 1,
+     "repetitions": null,
+     "duree_s": 30,
+     "repos_s": 5,
+     "unilateral": true,
+     "duree_estimee_s": 80
+    }
+   ]
+  },
+  {
+   "id": "hanches-dos-cycliste-10-min",
+   "nom": "Hanches et dos du cycliste (10 min)",
+   "intention": "mobilite",
+   "duree_minutes": 10,
+   "niveau": "intermédiaire",
+   "sports": [
+    "velo",
+    "triathlon"
+   ],
+   "focus": [
+    "hanche",
+    "bas du dos",
+    "thorax/dos",
+    "cou"
+   ],
+   "materiel_requis": [],
+   "faisable_sans_materiel": true,
+   "description": "Défait la position penchée du vélo : devant de la hanche, bas du dos, haut du dos et nuque.",
+   "quand": "Après le vélo, le soir ou un jour de repos.",
+   "frequence_conseillee": "3 à 5 fois par semaine.",
+   "duree_estimee_s": 572,
+   "duree_estimee_par_niveau_s": {
+    "débutant": 572,
+    "intermédiaire": 674,
+    "avancé": 674
+   },
+   "blocs": [
+    {
+     "phase": "activation",
+     "exercice_id": "chat-vache",
+     "nom": "Chat-vache",
+     "series": 1,
+     "repetitions": 7,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": false,
+     "duree_estimee_s": 31
+    },
+    {
+     "phase": "activation",
+     "exercice_id": "90-90-hanches",
+     "nom": "90/90 de hanches",
+     "series": 1,
+     "repetitions": 6,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": true,
+     "duree_estimee_s": 56
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "etirement-flechisseurs-hanche",
+     "nom": "Étirement des fléchisseurs de hanche (genou au sol)",
+     "series": 2,
+     "repetitions": null,
+     "duree_s": 30,
+     "repos_s": 25,
+     "unilateral": true,
+     "duree_estimee_s": 190
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "extension-lombaire-couche",
+     "nom": "Extension du dos allongé (sphinx)",
+     "series": 1,
+     "repetitions": 7,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": false,
+     "duree_estimee_s": 31
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "livre-ouvert",
+     "nom": "Livre ouvert",
+     "series": 2,
+     "repetitions": 6,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": true,
+     "duree_estimee_s": 92
+    },
+    {
+     "phase": "retour_calme",
+     "exercice_id": "rentrer-le-menton",
+     "nom": "Rentrer le menton",
+     "series": 1,
+     "repetitions": 7,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": false,
+     "duree_estimee_s": 52
+    },
+    {
+     "phase": "retour_calme",
+     "exercice_id": "posture-de-l-enfant",
+     "nom": "Posture de l'enfant",
+     "series": 1,
+     "repetitions": null,
+     "duree_s": 40,
+     "repos_s": 0,
+     "unilateral": false,
+     "duree_estimee_s": 50
+    }
+   ],
+   "niveau_dosage": "débutant"
+  },
+  {
+   "id": "cheville-proprioception-10-min",
+   "nom": "Cheville et proprioception (10 min)",
+   "intention": "prevention",
+   "duree_minutes": 10,
+   "niveau": "intermédiaire",
+   "sports": [
+    "course",
+    "triathlon",
+    "general"
+   ],
+   "focus": [
+    "cheville",
+    "pied",
+    "genou"
+   ],
+   "materiel_requis": [
+    "bande_longue",
+    "chaise_mur"
+   ],
+   "faisable_sans_materiel": false,
+   "description": "Rend la cheville stable et mobile. Utile pour prévenir les entorses.",
+   "quand": "Avant ou après une séance, ou à la maison.",
+   "frequence_conseillee": "3 à 5 fois par semaine.",
+   "duree_estimee_s": 648,
+   "duree_estimee_par_niveau_s": {
+    "débutant": 648,
+    "intermédiaire": 796,
+    "avancé": 956
+   },
+   "blocs": [
+    {
+     "phase": "activation",
+     "exercice_id": "alphabet-cheville",
+     "nom": "Alphabet avec le pied",
+     "series": 1,
+     "repetitions": 3,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": true,
+     "duree_estimee_s": 38
+    },
+    {
+     "phase": "activation",
+     "exercice_id": "genou-au-mur",
+     "nom": "Genou au mur (flexion de cheville)",
+     "series": 1,
+     "repetitions": 7,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": true,
+     "duree_estimee_s": 62
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "equilibre-une-jambe",
+     "nom": "Équilibre sur une jambe",
+     "series": 2,
+     "repetitions": null,
+     "duree_s": 20,
+     "repos_s": 30,
+     "unilateral": true,
+     "duree_estimee_s": 160
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "marche-talons-pointes",
+     "nom": "Marche sur les talons puis sur les pointes",
+     "series": 1,
+     "repetitions": 14,
+     "duree_s": null,
+     "repos_s": 30,
+     "unilateral": false,
+     "duree_estimee_s": 66
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "etoile-equilibre",
+     "nom": "Étoile (Star Excursion)",
+     "series": 1,
+     "repetitions": 4,
+     "duree_s": null,
+     "repos_s": 45,
+     "unilateral": true,
+     "duree_estimee_s": 52
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "rotation-pied-exterieur-bande",
+     "nom": "Rotation du pied vers l'extérieur avec bande",
+     "series": 1,
+     "repetitions": 10,
+     "duree_s": null,
+     "repos_s": 45,
+     "unilateral": true,
+     "duree_estimee_s": 100
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "rotation-pied-interieur-bande",
+     "nom": "Rotation du pied vers l'intérieur avec bande",
+     "series": 1,
+     "repetitions": 10,
+     "duree_s": null,
+     "repos_s": 45,
+     "unilateral": true,
+     "duree_estimee_s": 100
+    }
+   ],
+   "niveau_dosage": "débutant"
+  },
+  {
+   "id": "gainage-triathlete-15-min",
+   "nom": "Gainage du triathlète (15 min)",
+   "intention": "force",
+   "duree_minutes": 15,
+   "niveau": "intermédiaire",
+   "sports": [
+    "triathlon",
+    "course",
+    "velo",
+    "natation"
+   ],
+   "focus": [
+    "tronc/gainage",
+    "bas du dos",
+    "fessiers"
+   ],
+   "materiel_requis": [],
+   "faisable_sans_materiel": true,
+   "description": "Un circuit de gainage pour garder un tronc stable à vélo, en course et en natation.",
+   "quand": "Un jour sans séance clé, ou après une séance facile.",
+   "frequence_conseillee": "2 à 4 fois par semaine, séances courtes.",
+   "duree_estimee_s": 970,
+   "duree_estimee_par_niveau_s": {
+    "débutant": 855,
+    "intermédiaire": 970,
+    "avancé": 1131
+   },
+   "blocs": [
+    {
+     "phase": "activation",
+     "exercice_id": "chat-vache",
+     "nom": "Chat-vache",
+     "series": 1,
+     "repetitions": 10,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": false,
+     "duree_estimee_s": 40
+    },
+    {
+     "phase": "activation",
+     "exercice_id": "bird-dog",
+     "nom": "Bird dog",
+     "series": 1,
+     "repetitions": 10,
+     "duree_s": null,
+     "repos_s": 30,
+     "unilateral": true,
+     "duree_estimee_s": 100
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "dead-bug",
+     "nom": "Dead bug",
+     "series": 2,
+     "repetitions": 10,
+     "duree_s": null,
+     "repos_s": 30,
+     "unilateral": true,
+     "duree_estimee_s": 240
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "planche-ventrale",
+     "nom": "Planche ventrale",
+     "series": 2,
+     "repetitions": null,
+     "duree_s": 35,
+     "repos_s": 30,
+     "unilateral": false,
+     "duree_estimee_s": 110
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "planche-laterale",
+     "nom": "Planche latérale",
+     "series": 2,
+     "repetitions": null,
+     "duree_s": 30,
+     "repos_s": 30,
+     "unilateral": true,
+     "duree_estimee_s": 200
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "pont-fessier-une-jambe",
+     "nom": "Pont fessier sur une jambe",
+     "series": 1,
+     "repetitions": 10,
+     "duree_s": null,
+     "repos_s": 45,
+     "unilateral": true,
+     "duree_estimee_s": 100
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "position-creuse",
+     "nom": "Position creuse (hollow hold)",
+     "series": 1,
+     "repetitions": null,
+     "duree_s": 20,
+     "repos_s": 30,
+     "unilateral": false,
+     "duree_estimee_s": 30
+    },
+    {
+     "phase": "retour_calme",
+     "exercice_id": "posture-de-l-enfant",
+     "nom": "Posture de l'enfant",
+     "series": 1,
+     "repetitions": null,
+     "duree_s": 60,
+     "repos_s": 0,
+     "unilateral": false,
+     "duree_estimee_s": 70
+    }
+   ]
+  },
+  {
+   "id": "detente-du-soir-10-min",
+   "nom": "Détente du soir (10 min)",
+   "intention": "detente",
+   "duree_minutes": 10,
+   "niveau": "débutant",
+   "sports": [
+    "general",
+    "triathlon",
+    "course",
+    "velo",
+    "natation"
+   ],
+   "focus": [
+    "corps entier",
+    "bas du dos",
+    "hanche"
+   ],
+   "materiel_requis": [
+    "chaise_mur"
+   ],
+   "faisable_sans_materiel": true,
+   "description": "Respiration, étirements doux et jambes surélevées pour relâcher le corps.",
+   "quand": "Le soir, 30 à 60 minutes avant de dormir.",
+   "frequence_conseillee": "Tous les jours si tu veux.",
+   "duree_estimee_s": 538,
+   "duree_estimee_par_niveau_s": {
+    "débutant": 538,
+    "intermédiaire": 698,
+    "avancé": 698
+   },
+   "blocs": [
+    {
+     "phase": "activation",
+     "exercice_id": "respiration-diaphragmatique",
+     "nom": "Respiration diaphragmatique",
+     "series": 1,
+     "repetitions": null,
+     "duree_s": 85,
+     "repos_s": 0,
+     "unilateral": false,
+     "duree_estimee_s": 95
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "livre-ouvert",
+     "nom": "Livre ouvert",
+     "series": 1,
+     "repetitions": 6,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": true,
+     "duree_estimee_s": 56
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "essuie-glace-couche",
+     "nom": "Essuie-glace couché",
+     "series": 1,
+     "repetitions": 7,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": true,
+     "duree_estimee_s": 62
+    },
+    {
+     "phase": "retour_calme",
+     "exercice_id": "posture-de-l-enfant",
+     "nom": "Posture de l'enfant",
+     "series": 1,
+     "repetitions": null,
+     "duree_s": 40,
+     "repos_s": 0,
+     "unilateral": false,
+     "duree_estimee_s": 50
+    },
+    {
+     "phase": "retour_calme",
+     "exercice_id": "figure-4-fessier",
+     "nom": "Fessier en figure 4",
+     "series": 1,
+     "repetitions": null,
+     "duree_s": 30,
+     "repos_s": 25,
+     "unilateral": true,
+     "duree_estimee_s": 80
+    },
+    {
+     "phase": "retour_calme",
+     "exercice_id": "jambes-au-mur",
+     "nom": "Jambes au mur",
+     "series": 1,
+     "repetitions": null,
+     "duree_s": 125,
+     "repos_s": 0,
+     "unilateral": false,
+     "duree_estimee_s": 135
+    }
+   ]
+  },
+  {
+   "id": "prevention-tendon-achille-15-min",
+   "nom": "Prévention du tendon d'Achille (15 min)",
+   "intention": "prevention",
+   "duree_minutes": 15,
+   "niveau": "intermédiaire",
+   "sports": [
+    "course",
+    "triathlon"
+   ],
+   "focus": [
+    "mollet",
+    "cheville",
+    "pied"
+   ],
+   "materiel_requis": [
+    "chaise_mur",
+    "step"
+   ],
+   "faisable_sans_materiel": false,
+   "description": "Renforce lentement mollet et pied. Si le tendon fait mal depuis plusieurs jours, parles-en à un kiné.",
+   "quand": "Un jour sans course intense, ou après une sortie facile.",
+   "frequence_conseillee": "2 à 3 fois par semaine, jamais sur douleur vive.",
+   "duree_estimee_s": 875,
+   "duree_estimee_par_niveau_s": {
+    "débutant": 696,
+    "intermédiaire": 875,
+    "avancé": 1001
+   },
+   "blocs": [
+    {
+     "phase": "activation",
+     "exercice_id": "genou-au-mur",
+     "nom": "Genou au mur (flexion de cheville)",
+     "series": 1,
+     "repetitions": 10,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": true,
+     "duree_estimee_s": 80
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "montees-pointes-jambe-tendue",
+     "nom": "Montées sur pointes (jambe tendue)",
+     "series": 1,
+     "repetitions": 15,
+     "duree_s": null,
+     "repos_s": 45,
+     "unilateral": false,
+     "duree_estimee_s": 70
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "montees-pointes-genou-flechi",
+     "nom": "Montées sur pointes (genou fléchi)",
+     "series": 2,
+     "repetitions": 15,
+     "duree_s": null,
+     "repos_s": 45,
+     "unilateral": false,
+     "duree_estimee_s": 175
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "excentrique-talon-marche",
+     "nom": "Descente lente du talon sur marche",
+     "series": 1,
+     "repetitions": 15,
+     "duree_s": null,
+     "repos_s": 60,
+     "unilateral": true,
+     "duree_estimee_s": 140
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "pied-court",
+     "nom": "Pied court",
+     "series": 1,
+     "repetitions": 10,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": true,
+     "duree_estimee_s": 140
+    },
+    {
+     "phase": "retour_calme",
+     "exercice_id": "mollet-jambe-tendue",
+     "nom": "Étirement du mollet (jambe tendue)",
+     "series": 1,
+     "repetitions": null,
+     "duree_s": 40,
+     "repos_s": 10,
+     "unilateral": true,
+     "duree_estimee_s": 100
+    },
+    {
+     "phase": "retour_calme",
+     "exercice_id": "soleaire-genou-flechi",
+     "nom": "Étirement du mollet (genou fléchi, soléaire)",
+     "series": 1,
+     "repetitions": null,
+     "duree_s": 40,
+     "repos_s": 10,
+     "unilateral": true,
+     "duree_estimee_s": 100
+    }
+   ]
+  },
+  {
+   "id": "genou-coureur-20-min",
+   "nom": "Genou du coureur (20 min)",
+   "intention": "prevention",
+   "duree_minutes": 20,
+   "niveau": "intermédiaire",
+   "sports": [
+    "course",
+    "triathlon",
+    "velo"
+   ],
+   "focus": [
+    "genou",
+    "fessiers",
+    "hanche",
+    "quadriceps"
+   ],
+   "materiel_requis": [
+    "chaise_mur",
+    "mini_bande",
+    "step"
+   ],
+   "faisable_sans_materiel": false,
+   "description": "Renforce les fessiers et les cuisses pour mieux guider le genou. Si le genou fait mal à l'effort, demande un avis.",
+   "quand": "Un jour sans course intense.",
+   "frequence_conseillee": "2 fois par semaine.",
+   "duree_estimee_s": 1293,
+   "duree_estimee_par_niveau_s": {
+    "débutant": 1112,
+    "intermédiaire": 1293,
+    "avancé": 1375
+   },
+   "blocs": [
+    {
+     "phase": "activation",
+     "exercice_id": "coquillage",
+     "nom": "Coquillage (ouverture du genou)",
+     "series": 1,
+     "repetitions": 15,
+     "duree_s": null,
+     "repos_s": 30,
+     "unilateral": true,
+     "duree_estimee_s": 140
+    },
+    {
+     "phase": "activation",
+     "exercice_id": "pont-fessier-mini-bande",
+     "nom": "Pont fessier avec mini-bande",
+     "series": 1,
+     "repetitions": 12,
+     "duree_s": null,
+     "repos_s": 30,
+     "unilateral": false,
+     "duree_estimee_s": 58
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "marche-laterale-elastique",
+     "nom": "Marche latérale avec mini-bande",
+     "series": 2,
+     "repetitions": 10,
+     "duree_s": null,
+     "repos_s": 30,
+     "unilateral": true,
+     "duree_estimee_s": 240
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "pont-fessier-une-jambe",
+     "nom": "Pont fessier sur une jambe",
+     "series": 1,
+     "repetitions": 10,
+     "duree_s": null,
+     "repos_s": 45,
+     "unilateral": true,
+     "duree_estimee_s": 100
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "descente-de-marche-controlee",
+     "nom": "Descente de marche contrôlée",
+     "series": 2,
+     "repetitions": 10,
+     "duree_s": null,
+     "repos_s": 45,
+     "unilateral": true,
+     "duree_estimee_s": 270
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "chaise-contre-mur",
+     "nom": "Chaise contre le mur",
+     "series": 2,
+     "repetitions": null,
+     "duree_s": 40,
+     "repos_s": 45,
+     "unilateral": false,
+     "duree_estimee_s": 135
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "planche-laterale",
+     "nom": "Planche latérale",
+     "series": 1,
+     "repetitions": null,
+     "duree_s": 30,
+     "repos_s": 30,
+     "unilateral": true,
+     "duree_estimee_s": 80
+    },
+    {
+     "phase": "retour_calme",
+     "exercice_id": "etirement-quadriceps-debout",
+     "nom": "Étirement du quadriceps debout",
+     "series": 1,
+     "repetitions": null,
+     "duree_s": 30,
+     "repos_s": 10,
+     "unilateral": true,
+     "duree_estimee_s": 80
+    },
+    {
+     "phase": "retour_calme",
+     "exercice_id": "figure-4-fessier",
+     "nom": "Fessier en figure 4",
+     "series": 1,
+     "repetitions": null,
+     "duree_s": 40,
+     "repos_s": 10,
+     "unilateral": true,
+     "duree_estimee_s": 100
+    }
+   ]
+  },
+  {
+   "id": "mobilite-thorax-10-min",
+   "nom": "Mobilité du thorax (10 min)",
+   "intention": "mobilite",
+   "duree_minutes": 10,
+   "niveau": "débutant",
+   "sports": [
+    "natation",
+    "velo",
+    "triathlon",
+    "general"
+   ],
+   "focus": [
+    "thorax/dos",
+    "épaules"
+   ],
+   "materiel_requis": [
+    "chaise_mur"
+   ],
+   "faisable_sans_materiel": true,
+   "description": "Rotations et ouvertures du haut du dos, avec une respiration lente.",
+   "quand": "Après une séance ou le soir.",
+   "frequence_conseillee": "Tous les jours si possible.",
+   "duree_estimee_s": 531,
+   "duree_estimee_par_niveau_s": {
+    "débutant": 531,
+    "intermédiaire": 662,
+    "avancé": 662
+   },
+   "blocs": [
+    {
+     "phase": "activation",
+     "exercice_id": "chat-vache",
+     "nom": "Chat-vache",
+     "series": 1,
+     "repetitions": 7,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": false,
+     "duree_estimee_s": 31
+    },
+    {
+     "phase": "activation",
+     "exercice_id": "rotation-thoracique-quatre-pattes",
+     "nom": "Rotation du thorax à quatre pattes",
+     "series": 2,
+     "repetitions": 6,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": true,
+     "duree_estimee_s": 92
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "livre-ouvert",
+     "nom": "Livre ouvert",
+     "series": 2,
+     "repetitions": 6,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": true,
+     "duree_estimee_s": 92
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "enfiler-aiguille",
+     "nom": "Enfiler l'aiguille",
+     "series": 2,
+     "repetitions": 6,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": true,
+     "duree_estimee_s": 92
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "glissements-au-mur",
+     "nom": "Glissements au mur",
+     "series": 1,
+     "repetitions": 7,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": false,
+     "duree_estimee_s": 31
+    },
+    {
+     "phase": "retour_calme",
+     "exercice_id": "extension-thoracique-chaise",
+     "nom": "Extension thoracique sur chaise",
+     "series": 1,
+     "repetitions": 6,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": false,
+     "duree_estimee_s": 28
+    },
+    {
+     "phase": "retour_calme",
+     "exercice_id": "respiration-diaphragmatique",
+     "nom": "Respiration diaphragmatique",
+     "series": 1,
+     "repetitions": null,
+     "duree_s": 85,
+     "repos_s": 0,
+     "unilateral": false,
+     "duree_estimee_s": 95
+    }
+   ]
+  },
+  {
+   "id": "activation-fessiers-hanches-10-min",
+   "nom": "Activation fessiers et hanches (10 min)",
+   "intention": "avant_effort",
+   "duree_minutes": 10,
+   "niveau": "intermédiaire",
+   "sports": [
+    "course",
+    "velo",
+    "triathlon"
+   ],
+   "focus": [
+    "fessiers",
+    "hanche",
+    "genou"
+   ],
+   "materiel_requis": [
+    "chaise_mur",
+    "mini_bande"
+   ],
+   "faisable_sans_materiel": false,
+   "description": "Réveille les fessiers pour mieux stabiliser le bassin.",
+   "quand": "Avant une séance de course ou de vélo.",
+   "frequence_conseillee": "Avant les séances, ou 2 à 3 fois par semaine.",
+   "duree_estimee_s": 627,
+   "duree_estimee_par_niveau_s": {
+    "débutant": 627,
+    "intermédiaire": 748,
+    "avancé": 748
+   },
+   "blocs": [
+    {
+     "phase": "activation",
+     "exercice_id": "cercles-hanche-debout",
+     "nom": "Cercles de hanche debout",
+     "series": 1,
+     "repetitions": 4,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": true,
+     "duree_estimee_s": 44
+    },
+    {
+     "phase": "activation",
+     "exercice_id": "pont-fessier-mini-bande",
+     "nom": "Pont fessier avec mini-bande",
+     "series": 2,
+     "repetitions": 8,
+     "duree_s": null,
+     "repos_s": 45,
+     "unilateral": false,
+     "duree_estimee_s": 119
+    },
+    {
+     "phase": "activation",
+     "exercice_id": "coquillage",
+     "nom": "Coquillage (ouverture du genou)",
+     "series": 1,
+     "repetitions": 10,
+     "duree_s": null,
+     "repos_s": 45,
+     "unilateral": true,
+     "duree_estimee_s": 100
+    },
+    {
+     "phase": "activation",
+     "exercice_id": "abduction-quatre-pattes",
+     "nom": "Abduction à quatre pattes",
+     "series": 2,
+     "repetitions": 8,
+     "duree_s": null,
+     "repos_s": 45,
+     "unilateral": true,
+     "duree_estimee_s": 238
+    },
+    {
+     "phase": "activation",
+     "exercice_id": "marche-du-monstre",
+     "nom": "Marche du monstre",
+     "series": 1,
+     "repetitions": 7,
+     "duree_s": null,
+     "repos_s": 45,
+     "unilateral": true,
+     "duree_estimee_s": 76
+    }
+   ],
+   "niveau_dosage": "débutant"
+  },
+  {
+   "id": "renfo-sans-materiel-20-min",
+   "nom": "Renfo sans matériel (20 min)",
+   "intention": "force",
+   "duree_minutes": 20,
+   "niveau": "intermédiaire",
+   "sports": [
+    "triathlon",
+    "course",
+    "velo",
+    "natation",
+    "general"
+   ],
+   "focus": [
+    "corps entier",
+    "fessiers",
+    "tronc/gainage"
+   ],
+   "materiel_requis": [],
+   "faisable_sans_materiel": true,
+   "description": "Un circuit complet avec ton poids du corps : jambes, fessiers, haut du corps, tronc.",
+   "quand": "Un jour calme, pas la veille d'une séance importante.",
+   "frequence_conseillee": "2 fois par semaine.",
+   "duree_estimee_s": 1275,
+   "duree_estimee_par_niveau_s": {
+    "débutant": 1102,
+    "intermédiaire": 1275,
+    "avancé": 1457
+   },
+   "blocs": [
+    {
+     "phase": "activation",
+     "exercice_id": "squat-to-stand",
+     "nom": "Squat to stand (touche-orteils et squat)",
+     "series": 1,
+     "repetitions": 8,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": false,
+     "duree_estimee_s": 34
+    },
+    {
+     "phase": "activation",
+     "exercice_id": "pont-fessier",
+     "nom": "Pont fessier",
+     "series": 1,
+     "repetitions": 15,
+     "duree_s": null,
+     "repos_s": 30,
+     "unilateral": false,
+     "duree_estimee_s": 70
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "squat-poids-du-corps",
+     "nom": "Squat au poids du corps",
+     "series": 2,
+     "repetitions": 12,
+     "duree_s": null,
+     "repos_s": 45,
+     "unilateral": false,
+     "duree_estimee_s": 151
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "fente-arriere",
+     "nom": "Fente arrière",
+     "series": 1,
+     "repetitions": 10,
+     "duree_s": null,
+     "repos_s": 45,
+     "unilateral": true,
+     "duree_estimee_s": 100
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "pont-fessier-une-jambe",
+     "nom": "Pont fessier sur une jambe",
+     "series": 1,
+     "repetitions": 10,
+     "duree_s": null,
+     "repos_s": 45,
+     "unilateral": true,
+     "duree_estimee_s": 100
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "pompes",
+     "nom": "Pompes",
+     "series": 2,
+     "repetitions": 10,
+     "duree_s": null,
+     "repos_s": 60,
+     "unilateral": false,
+     "duree_estimee_s": 150
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "superman-alterne",
+     "nom": "Superman alterné",
+     "series": 1,
+     "repetitions": 10,
+     "duree_s": null,
+     "repos_s": 30,
+     "unilateral": true,
+     "duree_estimee_s": 80
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "planche-ventrale",
+     "nom": "Planche ventrale",
+     "series": 2,
+     "repetitions": null,
+     "duree_s": 35,
+     "repos_s": 30,
+     "unilateral": false,
+     "duree_estimee_s": 110
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "planche-laterale",
+     "nom": "Planche latérale",
+     "series": 2,
+     "repetitions": null,
+     "duree_s": 30,
+     "repos_s": 30,
+     "unilateral": true,
+     "duree_estimee_s": 200
+    },
+    {
+     "phase": "retour_calme",
+     "exercice_id": "etirement-flechisseurs-hanche",
+     "nom": "Étirement des fléchisseurs de hanche (genou au sol)",
+     "series": 1,
+     "repetitions": null,
+     "duree_s": 40,
+     "repos_s": 10,
+     "unilateral": true,
+     "duree_estimee_s": 100
+    },
+    {
+     "phase": "retour_calme",
+     "exercice_id": "posture-de-l-enfant",
+     "nom": "Posture de l'enfant",
+     "series": 1,
+     "repetitions": null,
+     "duree_s": 60,
+     "repos_s": 0,
+     "unilateral": false,
+     "duree_estimee_s": 70
+    }
+   ]
+  },
+  {
+   "id": "force-triathlete-30-min",
+   "nom": "Force du triathlète (30 min)",
+   "intention": "force",
+   "duree_minutes": 30,
+   "niveau": "intermédiaire",
+   "sports": [
+    "triathlon",
+    "course",
+    "velo",
+    "natation"
+   ],
+   "focus": [
+    "corps entier",
+    "fessiers",
+    "tronc/gainage",
+    "thorax/dos"
+   ],
+   "materiel_requis": [
+    "bande_longue",
+    "chaise_mur",
+    "halteres",
+    "kettlebell",
+    "mini_bande"
+   ],
+   "faisable_sans_materiel": false,
+   "description": "Séance de force avec charge légère à moyenne : jambes, dos, poussée et gainage.",
+   "quand": "Un jour sans séance clé, en dehors de la veille d'une compétition.",
+   "frequence_conseillee": "1 à 2 fois par semaine.",
+   "duree_estimee_s": 1805,
+   "duree_estimee_par_niveau_s": {
+    "débutant": 1338,
+    "intermédiaire": 1805,
+    "avancé": 1965
+   },
+   "blocs": [
+    {
+     "phase": "activation",
+     "exercice_id": "squat-to-stand",
+     "nom": "Squat to stand (touche-orteils et squat)",
+     "series": 1,
+     "repetitions": 8,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": false,
+     "duree_estimee_s": 34
+    },
+    {
+     "phase": "activation",
+     "exercice_id": "pont-fessier-mini-bande",
+     "nom": "Pont fessier avec mini-bande",
+     "series": 1,
+     "repetitions": 12,
+     "duree_s": null,
+     "repos_s": 30,
+     "unilateral": false,
+     "duree_estimee_s": 58
+    },
+    {
+     "phase": "activation",
+     "exercice_id": "retraction-scapulaire",
+     "nom": "Rétraction des omoplates",
+     "series": 1,
+     "repetitions": 12,
+     "duree_s": null,
+     "repos_s": 20,
+     "unilateral": false,
+     "duree_estimee_s": 58
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "squat-goblet",
+     "nom": "Squat goblet",
+     "series": 3,
+     "repetitions": 10,
+     "duree_s": null,
+     "repos_s": 60,
+     "unilateral": false,
+     "duree_estimee_s": 250
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "souleve-de-terre-roumain",
+     "nom": "Soulevé de terre roumain",
+     "series": 3,
+     "repetitions": 10,
+     "duree_s": null,
+     "repos_s": 60,
+     "unilateral": false,
+     "duree_estimee_s": 250
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "rowing-haltere-un-bras",
+     "nom": "Rowing haltère à un bras",
+     "series": 1,
+     "repetitions": 10,
+     "duree_s": null,
+     "repos_s": 60,
+     "unilateral": true,
+     "duree_estimee_s": 100
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "pompes",
+     "nom": "Pompes",
+     "series": 3,
+     "repetitions": 10,
+     "duree_s": null,
+     "repos_s": 60,
+     "unilateral": false,
+     "duree_estimee_s": 250
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "pallof-press",
+     "nom": "Pallof press (anti-rotation)",
+     "series": 2,
+     "repetitions": 10,
+     "duree_s": null,
+     "repos_s": 30,
+     "unilateral": true,
+     "duree_estimee_s": 240
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "planche-laterale",
+     "nom": "Planche latérale",
+     "series": 2,
+     "repetitions": null,
+     "duree_s": 30,
+     "repos_s": 30,
+     "unilateral": true,
+     "duree_estimee_s": 200
+    },
+    {
+     "phase": "retour_calme",
+     "exercice_id": "etirement-flechisseurs-hanche",
+     "nom": "Étirement des fléchisseurs de hanche (genou au sol)",
+     "series": 1,
+     "repetitions": null,
+     "duree_s": 40,
+     "repos_s": 10,
+     "unilateral": true,
+     "duree_estimee_s": 100
+    },
+    {
+     "phase": "retour_calme",
+     "exercice_id": "pectoraux-encadrement-porte",
+     "nom": "Pectoraux dans l'encadrement de porte",
+     "series": 1,
+     "repetitions": null,
+     "duree_s": 35,
+     "repos_s": 10,
+     "unilateral": false,
+     "duree_estimee_s": 45
+    },
+    {
+     "phase": "retour_calme",
+     "exercice_id": "figure-4-fessier",
+     "nom": "Fessier en figure 4",
+     "series": 1,
+     "repetitions": null,
+     "duree_s": 40,
+     "repos_s": 10,
+     "unilateral": true,
+     "duree_estimee_s": 100
+    }
+   ]
+  },
+  {
+   "id": "pliometrie-coureur-15-min",
+   "nom": "Pliométrie du coureur (15 min)",
+   "intention": "force",
+   "duree_minutes": 15,
+   "niveau": "avancé",
+   "sports": [
+    "course",
+    "triathlon"
+   ],
+   "focus": [
+    "mollet",
+    "quadriceps",
+    "cheville"
+   ],
+   "materiel_requis": [
+    "chaise_mur",
+    "step"
+   ],
+   "faisable_sans_materiel": false,
+   "description": "Sauts courts pour la réactivité. Pour sportifs déjà solides, sans douleur au tendon ou au genou.",
+   "quand": "Sur des jambes fraîches, jamais après une séance dure.",
+   "frequence_conseillee": "1 fois par semaine au maximum.",
+   "duree_estimee_s": 910,
+   "duree_estimee_par_niveau_s": {
+    "débutant": 701,
+    "intermédiaire": 860,
+    "avancé": 910
+   },
+   "blocs": [
+    {
+     "phase": "activation",
+     "exercice_id": "cercles-chevilles",
+     "nom": "Cercles de chevilles",
+     "series": 1,
+     "repetitions": 10,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": true,
+     "duree_estimee_s": 80
+    },
+    {
+     "phase": "activation",
+     "exercice_id": "montees-genoux-a-skip",
+     "nom": "Montées de genoux (A-skip)",
+     "series": 1,
+     "repetitions": 20,
+     "duree_s": null,
+     "repos_s": 30,
+     "unilateral": false,
+     "duree_estimee_s": 90
+    },
+    {
+     "phase": "activation",
+     "exercice_id": "pont-fessier",
+     "nom": "Pont fessier",
+     "series": 1,
+     "repetitions": 20,
+     "duree_s": null,
+     "repos_s": 30,
+     "unilateral": false,
+     "duree_estimee_s": 90
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "sauts-cheville-pogo",
+     "nom": "Sauts de cheville (pogo)",
+     "series": 1,
+     "repetitions": 23,
+     "duree_s": null,
+     "repos_s": 35,
+     "unilateral": false,
+     "duree_estimee_s": 102
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "sauts-lateraux-patineur",
+     "nom": "Sauts latéraux (patineur)",
+     "series": 1,
+     "repetitions": 12,
+     "duree_s": null,
+     "repos_s": 35,
+     "unilateral": true,
+     "duree_estimee_s": 116
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "squat-saute",
+     "nom": "Squat sauté",
+     "series": 1,
+     "repetitions": 9,
+     "duree_s": null,
+     "repos_s": 50,
+     "unilateral": false,
+     "duree_estimee_s": 46
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "saut-sur-step",
+     "nom": "Saut sur step",
+     "series": 2,
+     "repetitions": 7,
+     "duree_s": null,
+     "repos_s": 50,
+     "unilateral": false,
+     "duree_estimee_s": 116
+    },
+    {
+     "phase": "retour_calme",
+     "exercice_id": "mollet-jambe-tendue",
+     "nom": "Étirement du mollet (jambe tendue)",
+     "series": 1,
+     "repetitions": null,
+     "duree_s": 40,
+     "repos_s": 10,
+     "unilateral": true,
+     "duree_estimee_s": 100
+    },
+    {
+     "phase": "retour_calme",
+     "exercice_id": "etirement-quadriceps-debout",
+     "nom": "Étirement du quadriceps debout",
+     "series": 1,
+     "repetitions": null,
+     "duree_s": 30,
+     "repos_s": 10,
+     "unilateral": true,
+     "duree_estimee_s": 80
+    }
+   ]
+  },
+  {
+   "id": "recuperation-rouleau-15-min",
+   "nom": "Récupération au rouleau (15 min)",
+   "intention": "apres_effort",
+   "duree_minutes": 15,
+   "niveau": "débutant",
+   "sports": [
+    "course",
+    "velo",
+    "triathlon"
+   ],
+   "focus": [
+    "mollet",
+    "quadriceps",
+    "ischios",
+    "fessiers",
+    "pied"
+   ],
+   "materiel_requis": [
+    "balle_massage",
+    "rouleau"
+   ],
+   "faisable_sans_materiel": false,
+   "description": "Automassage doux pour le confort. Pas de pression forte, pas sur une zone blessée.",
+   "quand": "Le soir d'une grosse séance ou le lendemain.",
+   "frequence_conseillee": "2 à 4 fois par semaine, selon ton confort.",
+   "duree_estimee_s": 895,
+   "duree_estimee_par_niveau_s": {
+    "débutant": 895,
+    "intermédiaire": 1250,
+    "avancé": 1250
+   },
+   "blocs": [
+    {
+     "phase": "principal",
+     "exercice_id": "rouleau-mollets",
+     "nom": "Rouleau sur les mollets",
+     "series": 2,
+     "repetitions": null,
+     "duree_s": 40,
+     "repos_s": 0,
+     "unilateral": true,
+     "duree_estimee_s": 180
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "rouleau-quadriceps",
+     "nom": "Rouleau sur les quadriceps",
+     "series": 2,
+     "repetitions": null,
+     "duree_s": 40,
+     "repos_s": 0,
+     "unilateral": true,
+     "duree_estimee_s": 180
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "rouleau-ischios",
+     "nom": "Rouleau sur les ischios",
+     "series": 1,
+     "repetitions": null,
+     "duree_s": 40,
+     "repos_s": 0,
+     "unilateral": true,
+     "duree_estimee_s": 100
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "rouleau-fessiers",
+     "nom": "Rouleau sur les fessiers",
+     "series": 2,
+     "repetitions": null,
+     "duree_s": 40,
+     "repos_s": 0,
+     "unilateral": true,
+     "duree_estimee_s": 180
+    },
+    {
+     "phase": "retour_calme",
+     "exercice_id": "balle-sous-le-pied",
+     "nom": "Balle sous le pied",
+     "series": 1,
+     "repetitions": null,
+     "duree_s": 40,
+     "repos_s": 0,
+     "unilateral": true,
+     "duree_estimee_s": 100
+    },
+    {
+     "phase": "retour_calme",
+     "exercice_id": "respiration-diaphragmatique",
+     "nom": "Respiration diaphragmatique",
+     "series": 1,
+     "repetitions": null,
+     "duree_s": 85,
+     "repos_s": 0,
+     "unilateral": false,
+     "duree_estimee_s": 95
+    }
+   ]
+  },
+  {
+   "id": "hanches-mobilite-coureur-10-min",
+   "nom": "Hanches souples du coureur (10 min)",
+   "intention": "mobilite",
+   "duree_minutes": 10,
+   "niveau": "intermédiaire",
+   "sports": [
+    "course",
+    "triathlon",
+    "velo"
+   ],
+   "focus": [
+    "hanche",
+    "fessiers",
+    "quadriceps"
+   ],
+   "materiel_requis": [
+    "chaise_mur"
+   ],
+   "faisable_sans_materiel": true,
+   "description": "Ouvre les hanches et assouplit les fessiers et l'avant des cuisses.",
+   "quand": "Après une séance ou un jour de repos.",
+   "frequence_conseillee": "3 à 4 fois par semaine.",
+   "duree_estimee_s": 600,
+   "duree_estimee_par_niveau_s": {
+    "débutant": 600,
+    "intermédiaire": 686,
+    "avancé": 686
+   },
+   "blocs": [
+    {
+     "phase": "activation",
+     "exercice_id": "cercles-hanche-debout",
+     "nom": "Cercles de hanche debout",
+     "series": 1,
+     "repetitions": 4,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": true,
+     "duree_estimee_s": 44
+    },
+    {
+     "phase": "activation",
+     "exercice_id": "fente-grimpeur-rotation",
+     "nom": "Fente du grimpeur avec rotation",
+     "series": 1,
+     "repetitions": 4,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": true,
+     "duree_estimee_s": 44
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "90-90-hanches",
+     "nom": "90/90 de hanches",
+     "series": 2,
+     "repetitions": 6,
+     "duree_s": null,
+     "repos_s": 0,
+     "unilateral": true,
+     "duree_estimee_s": 92
+    },
+    {
+     "phase": "principal",
+     "exercice_id": "squat-profond-tenu",
+     "nom": "Squat profond tenu",
+     "series": 1,
+     "repetitions": null,
+     "duree_s": 30,
+     "repos_s": 30,
+     "unilateral": false,
+     "duree_estimee_s": 40
+    },
+    {
+     "phase": "retour_calme",
+     "exercice_id": "etirement-flechisseurs-hanche",
+     "nom": "Étirement des fléchisseurs de hanche (genou au sol)",
+     "series": 2,
+     "repetitions": null,
+     "duree_s": 30,
+     "repos_s": 25,
+     "unilateral": true,
+     "duree_estimee_s": 190
+    },
+    {
+     "phase": "retour_calme",
+     "exercice_id": "figure-4-fessier",
+     "nom": "Fessier en figure 4",
+     "series": 1,
+     "repetitions": null,
+     "duree_s": 30,
+     "repos_s": 25,
+     "unilateral": true,
+     "duree_estimee_s": 80
+    },
+    {
+     "phase": "retour_calme",
+     "exercice_id": "adducteurs-grenouille",
+     "nom": "Adducteurs en grenouille",
+     "series": 1,
+     "repetitions": null,
+     "duree_s": 30,
+     "repos_s": 25,
+     "unilateral": false,
+     "duree_estimee_s": 40
+    }
+   ],
+   "niveau_dosage": "débutant"
+  }
+ ]
+}

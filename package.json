@@ -1,0 +1,22 @@
+{
+  "name": "routine-autonome",
+  "version": "1.0.0",
+  "description": "Routine sportive privée en un seul HTML autonome",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "npm run build && node --test tests/*.test.cjs && node tests/session-large-browser.cjs Routine.html && node tests/animation.cjs && node tests/robustness.cjs && node tests/snapshot.cjs && node tests/features.cjs && node tests/eyes.cjs && node tests/ux-final.cjs && node tests/new-features.cjs && node tests/review-visual.cjs && node tests/browser.cjs && node tests/contact.cjs && node tests/figures-renderer.cjs && node tests/figures-browser.cjs && node tests/mascotte-browser.cjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "esbuild": "0.25.10",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3"
+  },
+  "dependencies": {
+    "fflate": "0.8.4",
+    "three": "0.180.0"
+  }
+}

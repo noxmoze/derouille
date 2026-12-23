@@ -1,0 +1,6 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const {poseFrames}=require('../poses');const data=require('../coach/exercices.json');
+const ex=Array.isArray(data)?data:data.exercices;
+test('134 scènes partagent une échelle entre toutes les positions',()=>{assert.equal(ex.length,134);for(const e of ex){const f=poseFrames(e);assert.ok(f[0].scene?.s>0,e.id);for(const p of f){assert.equal(p.scene.s,f[0].scene.s);assert.ok(p.points.flat().every(Number.isFinite));}const lengths=f.map(p=>Math.hypot(p.points[0][0]-p.points[1][0],p.points[0][1]-p.points[1][1]));assert.ok(Math.max(...lengths)-Math.min(...lengths)<.001,e.id);}});
+test('le saut ne recolle pas ses pieds au sol à chaque pose',()=>{const f=poseFrames(ex.find(e=>e.id==='squat-saute'));const low=f=>Math.max(...f.points.map(p=>p[1]));assert.ok(Math.abs(low(f[0])-low(f[1]))>5);});
+test('les contours des appuis touchent le sol dans les poses debout',()=>{const f=poseFrames(ex.find(e=>e.id==='cercles-chevilles'))[0];const bottom=Math.max(...f.points.map((p,i)=>p[1]+(i===0?11:i===3?11.2:i===8||i===12?6.4:5)*f.scene.s));assert.ok(Math.abs(bottom-256)<.01);});
+test('le squat incline la tête du même côté que le genou',()=>{const f=poseFrames(ex.find(e=>e.id==='squat-poids-du-corps')).at(-1).points;assert.ok((f[0][0]-f[3][0])*(f[8][0]-f[3][0])>0);});
