@@ -9,6 +9,13 @@ const fs=require('node:fs');
  p.on('pageerror',e=>errors.push(String(e)));p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});p.on('request',r=>requests.push(r.url()));
  try{
  const response=await p.goto(url);assert.equal(response.status(),200);
+ const hash=bytes=>require('node:crypto').createHash('sha256').update(bytes).digest('hex');
+ const servedSha256=hash(await response.body());
+ assert.equal(servedSha256,hash(fs.readFileSync('essai/index.html')),'HTML servi identique au build');
+ const mainResponse=await c.request.get(new URL('../',url).href);assert.equal(mainResponse.status(),200);
+ const mainSha256=hash(await mainResponse.body());assert.equal(mainSha256,hash(fs.readFileSync('index.html')),'page principale inchangée');
+ assert.equal(await p.evaluate(()=>Mascotte.clips.size),134);
+ assert.equal(await p.evaluate(()=>Mascotte.data.animations.length),204);
  await p.locator('[data-action="skip-onboard"]').click();
  await p.locator('[data-action="start"]').click();await p.waitForSelector('#session');
  assert.ok(await p.locator('#sessionTitle').innerText());
@@ -30,7 +37,7 @@ const fs=require('node:fs');
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  fs.mkdirSync('evidence/lot',{recursive:true});await p.screenshot({path:'evidence/lot/essai-en-ligne-375.png',fullPage:true});
  assert.deepEqual(errors,[]);assert.deepEqual(requests.filter(u=>u!==url),[],'aucune sous-ressource réseau');
- fs.writeFileSync('evidence/lot/online.json',JSON.stringify({url,status:response.status(),viewport:[375,812],routineDuJour:true,rotationTactile:true,halteres:true,errors,requests},null,2));
+ fs.writeFileSync('evidence/lot/online.json',JSON.stringify({url,status:response.status(),servedSha256,mainSha256,mainUnchanged:true,exercises:134,clips:204,viewport:[375,812],routineDuJour:true,rotationTactile:true,halteres:true,errors,requests},null,2));
  console.log('PASS essai en ligne 375 px : HTTP 200, routine du jour, séance, bibliothèque, haltères, rotation tactile et recentrage. Console 0 / ressources externes 0.');
  }finally{await b.close();}
 })().catch(e=>{console.error(e);process.exit(1);});

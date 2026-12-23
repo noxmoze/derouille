@@ -134,6 +134,13 @@ async function createScene(host,key,{width=360,pixelRatio=1,selectedTheme=theme(
   const model=clone(gltf.scene),materials=[];
   const meta=data.metadata.clips[key],c=clips.get(meta.exercice),orange=meta.materiaux_orange||[];
   const accessories=Object.values(data.metadata.accessoires||{});
+  // Enlarge only the three undersized mats reported by cao. Clone the bind-pose
+  // geometry, not the skinned node or animated bone. Height and top stay intact.
+  const enlargedMat=['superman-alterne','adducteurs-grenouille'].includes(meta.exercice)
+    ? model.getObjectByName('acc_tapis') : null;
+  if(enlargedMat)enlargedMat.geometry=meta.exercice==='adducteurs-grenouille'
+    ? enlargedMat.geometry.clone().scale(2.6,1,1)
+    : enlargedMat.geometry.clone().scale(1.5,1,1.5);
   for(const a of accessories){const o=model.getObjectByName(a.noeud);if(o)o.visible=(meta.accessoires||[]).includes(a.noeud);}
   model.traverse(o=>{
     if(o.isMesh){
@@ -190,6 +197,7 @@ async function createScene(host,key,{width=360,pixelRatio=1,selectedTheme=theme(
     if(disposed)return;disposed=true;mixer.stopAllAction();mixer.uncacheRoot(model);
     model.traverse(o=>{if(o.isSkinnedMesh)o.skeleton.dispose();});
     for(const m of materials)m.dispose();
+    enlargedMat?.geometry.dispose();
     for(const o of [mat,ground,shadow,grid]){o.geometry.dispose();o.material.dispose();}
     light.shadow.dispose();renderer.dispose();renderer.forceContextLoss();canvas.remove();
   };

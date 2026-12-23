@@ -1344,7 +1344,12 @@ input.sr-only {width:1px!important;min-width:0!important;height:1px!important;mi
 .session-art {height:auto;max-height:none;aspect-ratio:auto;background:transparent;border-radius:20px;margin:18px 0}
 .session-art .figure-tile {max-height:min(52svh,420px)}
 /* Preserve the three session controls with a wrapped title and largest text. */
-@media(max-width:480px) {html[data-text="larger"] .session-art .figure-tile {max-height:min(36svh,215px)}}
+@media(max-width:480px) {
+  html[data-text="larger"] .session-art .figure-tile {max-height:min(36svh,215px)}
+  /* Keep the mascot readable. Largest text may scroll, but pause/next/quit
+     must stay reachable instead of being pushed below the viewport. */
+  html[data-text="larger"] .session-controls {position:sticky;bottom:12px;background:var(--bg);z-index:3}
+}
 .dialog-content .art {height:auto;background:transparent}
 .exercise-card .mini-art {background:var(--fig-bg);overflow:hidden}
 .hero .art {border-radius:50%;overflow:hidden}

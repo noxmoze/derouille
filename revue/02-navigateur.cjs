@@ -100,6 +100,9 @@ const figureGeometry = async (page, container) => {
     await clickA(page, "focus", '[data-id="cheville"]');
 
     // ---- 4. séance complète au clavier/clic avec horloge accélérée ----
+    // Test the timer, not thousands of software-rendered animation frames.
+    // Normal motion is covered by the complete 3D viewport/theme matrix.
+    await page.emulateMedia({reducedMotion:"reduce"});
     await page.clock.install();
     await page.reload();
     await page.waitForSelector("main > *");
@@ -140,6 +143,7 @@ const figureGeometry = async (page, container) => {
     await page.screenshot({ path: path.join(OUT, `historique-${sizeName}.png`) });
     // persistance
     await page.clock.uninstall?.().catch(() => {});
+    await page.emulateMedia({reducedMotion:"no-preference"});
     await page.reload();
     await page.waitForSelector("main > *");
     st = await state(page);

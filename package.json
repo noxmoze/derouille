@@ -7,7 +7,7 @@
   "type": "commonjs",
   "scripts": {
     "build": "node build.cjs",
-    "test": "npm run build && node --test tests/*.test.cjs && node tests/session-large-browser.cjs Routine.html && node tests/animation.cjs && node tests/robustness.cjs && node tests/snapshot.cjs && node tests/features.cjs && node tests/eyes.cjs && node tests/ux-final.cjs && node tests/new-features.cjs && node tests/review-visual.cjs && node tests/browser.cjs && node tests/contact.cjs && node tests/figures-renderer.cjs && node tests/figures-browser.cjs && node tests/mascotte-browser.cjs"
+    "test": "npm run build && node --test tests/*.test.cjs && node tests/mat-coverage.cjs && node tests/session-large-browser.cjs Routine.html && node tests/animation.cjs && node tests/robustness.cjs && node tests/snapshot.cjs && node tests/features.cjs && node tests/eyes.cjs && node tests/ux-final.cjs && node tests/new-features.cjs && node tests/review-visual.cjs && node tests/browser.cjs && node tests/contact.cjs && node tests/figures-renderer.cjs && node tests/figures-browser.cjs && node tests/mascotte-browser.cjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

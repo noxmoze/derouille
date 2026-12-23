@@ -128,7 +128,8 @@ const assertAccessories = (svg, id) => {
       const before=await ap.evaluate(()=>[...Mascotte.players.values()].find(p=>p?.renderer).time);
       await ap.waitForTimeout(1900);
       const after=await ap.evaluate(()=>{const p=[...Mascotte.players.values()].find(p=>p?.renderer);return {time:p.time,mat:p.mat.visible||p.model.getObjectByName('acc_tapis')?.visible===true};});
-      a.notEqual(after.time,before,id+' animation 3D réelle');a.equal(after.mat,true,id+' tapis 3D visible');
+      a.notEqual(after.time,before,id+' animation 3D réelle');
+      a.equal(await ap.evaluate(()=>{const p=[...Mascotte.players.values()].find(p=>p?.renderer);return Object.values(Mascotte.data.metadata.accessoires).every(a=>p.model.getObjectByName(a.noeud).visible===p.meta.accessoires.includes(a.noeud));}),true,id+' accessoires 3D conformes aux extras');
       await ap.getByRole('button',{name:'Fermer la fiche',exact:true}).click();
       continue;
     }

@@ -26,8 +26,9 @@ const breakdown={glbBase64:glbEmbeddedBytes,centralPosters,fallbackViews,posterJ
 const exercises=JSON.parse(fs.readFileSync('coach/exercices.json')).exercices;
 const totalPoses=exercises.reduce((n,e)=>n+e.pose.positions.length*(1+Number(!!e.unilateral)),0);
 const pilotPoses=data.clips.reduce((n,c)=>n+data.exercises[c.id].pose.positions.length*(1+Number(!!c.unilateral)),0);
-const projectedAccessoryCount=16;
-// The current 16 accessories are already in the fixed geometry. Add a conservative 400 KB reserve anyway.
+const projectedAccessoryCount=Object.keys(data.metadata.accessoires||{}).length;
+// Keep the historical extrapolation for partial lots. A complete lot is measured.
+const complete=data.clips.length===134&&clipCount===204;
 const projectedGLB=bytes.length-animationBytes+204*animationBytes/clipCount+projectedAccessoryCount*25000;
 const projectedCatalogGrowthBytes=Math.ceil((j(data.clips)+j(data.exercises))*(134/data.clips.length-1)+(j(data.metadata.clips)+j(data.animations))*(204/clipCount-1)+16000);
 const measuredCompressionRatio=z.deflateSync(bytes,{level:9}).length/bytes.length;
@@ -36,4 +37,5 @@ const fixedBytes=Buffer.byteLength(html)-posterBytes-glbEmbeddedBytes;
 const projectedPosterBytes=Math.ceil(posterBytes*totalPoses/pilotPoses);
 const estimated134Bytes=Math.ceil(fixedBytes+projectedCatalogGrowthBytes+4/3*projectedGLB*compressionRatio+projectedPosterBytes);
 const estimate={htmlBytes:Buffer.byteLength(html),breakdown,bundleBreakdown,glbBytes:bytes.length,glbGeometryAndOtherBytes:bytes.length-animationBytes,animationBinaryBytes,animationJSONBytes,posterBytes,clipCount,fixedBytes,totalPoses,pilotPoses,measuredCompressionRatio,compressionRatio,projectedGLBBytes:Math.ceil(projectedGLB),projectedCompressedGLBBytes:Math.ceil(projectedGLB*compressionRatio),projectedPosterBytes,projectedCatalogGrowthBytes,projectedAccessoryCount,estimated134Bytes,marginBytes:15000000-estimated134Bytes,uncompressed134Bytes:Math.ceil(fixedBytes+projectedCatalogGrowthBytes+4/3*projectedGLB+projectedPosterBytes),assumptions:'134 exercices / 204 clips, 434 positions avec miroirs. Affiches extrapolées sur les 56 positions réelles. Animations et métadonnées GLB extrapolées par clip. Géométrie partagée constante + réserve 400 Ko accessoires, bien que les 16 soient déjà présents. Ratio zlib majoré à au moins 35% (ou mesuré +25%). JSON hors GLB croissant. Ce n’est pas une garantie des animations futures.'};
+if(complete)Object.assign(estimate,{estimated134Bytes:estimate.htmlBytes,marginBytes:15000000-estimate.htmlBytes,measuredCompleteLot:true,assumptions:'Mesure exacte du lot final : 134 exercices, 204 clips, 19 accessoires. La projection historique était de 11 712 814 octets. Les champs projected* restent un scénario conservateur et ne remplacent pas cette mesure.'});
 fs.mkdirSync('evidence/3d',{recursive:true});fs.writeFileSync('evidence/3d/size-estimate.json',JSON.stringify(estimate,null,2));console.log(JSON.stringify(estimate,null,2));
