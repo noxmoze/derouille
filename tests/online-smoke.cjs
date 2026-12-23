@@ -10,7 +10,10 @@ const fs=require('node:fs');
  try{
  const response=await p.goto(url);assert.equal(response.status(),200);
  const hash=bytes=>require('node:crypto').createHash('sha256').update(bytes).digest('hex');
- const servedSha256=hash(await response.body());
+ // Read the large HTML through the HTTP client. Chromium may evict an 11 MB
+ // navigation body from its inspector cache before Response.body() is called.
+ const servedResponse=await c.request.get(url);assert.equal(servedResponse.status(),200);
+ const servedSha256=hash(await servedResponse.body());
  assert.equal(servedSha256,hash(fs.readFileSync('essai/index.html')),'HTML servi identique au build');
  const mainResponse=await c.request.get(new URL('../',url).href);assert.equal(mainResponse.status(),200);
  const mainSha256=hash(await mainResponse.body());assert.equal(mainSha256,hash(fs.readFileSync('index.html')),'page principale inchangée');
