@@ -23,7 +23,7 @@ const fs=require('node:fs');
   await open('rouleau-fessiers');
   for(const side of ['gauche','droit']){
    await page.locator(`dialog [data-action="figure-side"][data-side="${side}"]`).click();
-   assert.equal(await page.locator('dialog .mascotte-side').innerText(),'Côté massé : '+side);
+   assert.equal(await page.locator('dialog .mascotte-side').innerText(),'Côté massé : fesse '+(side==='droit'?'droite':'gauche'));
    assert.equal(await page.locator('dialog .mascotte-player').getAttribute('data-key'),'rouleau-fessiers'+(side==='droit'?'--miroir':''));
   }
   await page.locator('[data-action="try-exercise"]').click();
@@ -35,7 +35,7 @@ const fs=require('node:fs');
    assert.equal(await el.getAttribute('data-key'),'rouleau-fessiers'+(side==='droit'?'--miroir':''));
    const auto=await el.getAttribute('data-auto');
    assert.ok(['gauche','droit'].includes(side));
-   assert.equal(await page.locator('.session-art .mascotte-side').innerText(),'Côté massé : '+side);
+   assert.equal(await page.locator('.session-art .mascotte-side').innerText(),'Côté massé : fesse '+(side==='droit'?'droite':'gauche'));
    seen.add((auto==='true'?'effort':'preparation')+':'+side);
    if([...['preparation:gauche','preparation:droit','effort:gauche','effort:droit']].every(k=>seen.has(k)))break;
    await page.locator('[data-action="next-step"]').click();
@@ -43,7 +43,7 @@ const fs=require('node:fs');
   for(const key of ['preparation:gauche','preparation:droit','effort:gauche','effort:droit'])assert.ok(seen.has(key),key);
   await page.locator('[data-action="quit-session"]').click();await page.locator('[data-action="stop-session"]').click();
   await open('squat-poids-du-corps');
-  assert.equal(await page.locator('dialog .mascotte-side').innerText(),'Côté qui travaille : les deux');
+  assert.equal(await page.locator('dialog .mascotte-side').innerText(),'Côté qui travaille : Les deux jambes');
   await page.locator('[data-action="close"]').click();
   await open('rouleau-ischios');
   assert.match(await page.locator('dialog .mascotte-side').innerText(),/^Côté qui travaille : /);

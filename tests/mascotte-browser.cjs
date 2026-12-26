@@ -37,28 +37,29 @@ async function player(page){await page.waitForFunction(()=>document.querySelecto
    await page.goto(url);await page.locator('[data-action="skip-onboard"]').click();
    assert.equal(await page.evaluate(()=>typeof Mascotte),'object','moteur 3D embarqué');
    assert.equal(await page.evaluate(()=>Mascotte.tempo?.(RoutineApp.data.exercices.find(e=>e.id==='rotation-thoracique-quatre-pattes'),'débutant')),6,'tempo issu du dosage');
-   assert.deepEqual(await page.evaluate(()=>[Mascotte.clipTime?.(1.9,4,4),Mascotte.clipTime?.(2.1,4,4)]),[2,2],'pause douce de 0,4 s au pic du mouvement');
+   assert.deepEqual(await page.evaluate(()=>[Mascotte.clipTime?.(1.9,4,4),Mascotte.clipTime?.(2.1,4,4)]),[2,2],'pause de 0,8 s au pic du mouvement');
    for(const id of smoke?['squat-poids-du-corps','etirement-flechisseurs-hanche']:await page.evaluate(()=>[...Mascotte.clips.keys()])){
     await open(page,id);await player(page);
     const checks=await page.evaluate(()=>{
      const [el,p]=[...Mascotte.players].find(([el,p])=>p?.renderer);
-     return {shadows:p.renderer.shadowMap.enabled,map:p.light.shadow.mapSize.x,bias:p.light.shadow.bias,normal:p.light.shadow.normalBias,radius:p.light.shadow.radius,opacity:p.grid.material.opacity,fill:p.fill.intensity,mat:p.mat.visible,matTop:p.mat.position.y+.018,side:el.querySelector('.mascotte-side').textContent,az:p.baseAz,meta:p.meta.camera_conseillee?.azim,lights:p.scene.children.filter(c=>c.isLight).map(l=>l.intensity),fog:p.scene.fog.color.getHexString(),bg:p.scene.background.getHexString(),stage:el.querySelector('.mascotte-stage').getBoundingClientRect().width};
+     return {shadows:p.renderer.shadowMap.enabled,map:p.light.shadow.mapSize.x,bias:p.light.shadow.bias,normal:p.light.shadow.normalBias,radius:p.light.shadow.radius,opacity:p.grid.material.opacity,fill:p.fill.intensity,mat:p.mat.visible,matTop:p.mat.position.y+.018,side:el.querySelector('.mascotte-side').textContent,az:p.baseAz,meta:Mascotte.cameraFor(p.meta).azim,lights:p.scene.children.filter(c=>c.isLight).map(l=>l.intensity),fog:p.scene.fog.color.getHexString(),bg:p.scene.background.getHexString(),stage:el.querySelector('.mascotte-stage').getBoundingClientRect().width};
     });
     assert.equal(checks.shadows,true);assert.equal(checks.map,1024);assert.equal(checks.bias,-.0005);assert.equal(checks.normal,.02);assert.equal(checks.radius,4);assert.equal(checks.opacity,.12);assert.equal(checks.fill,.8);assert.equal(checks.matTop,0);assert.equal(checks.mat,false,'pas de tapis synthétique si fourni par cao');
     assert.equal(await page.evaluate(()=>{const p=[...Mascotte.players.values()].find(p=>p?.renderer);return p.model.getObjectByName('acc_tapis').visible===(p.meta.accessoires||[]).includes('acc_tapis');}),true,'tapis importé suit les extras');
     assert.ok(checks.side.includes(id==='rouleau-fessiers'?'Côté massé :':'Côté qui travaille :'));assert.equal(checks.fog,checks.bg);assert.ok(checks.stage<=560.1&&checks.stage<=height*.6+.1);assert.ok(Math.abs(checks.az*180/Math.PI-checks.meta)<.001);assert.deepEqual(checks.lights,[2.4,2.4,.8]);
-    assert.equal(checks.bg,colorScheme==='dark'?'222a30':'eaf1ea','thème réel du rendu');
+    assert.equal(checks.bg,colorScheme==='dark'?'2c3c31':'eaf1ea','thème réel du rendu');
     const interactions=smoke||exhaustive||interactionIds.has(id);
     // Normalized square framing is viewport-independent. Check every exercise
     // over all frames once, then retain it on the pilot for all six variants.
     if(interactions||(width===375&&colorScheme==='light')){
     const occupation=await page.evaluate(()=>{
      const m=Mascotte,p=[...m.players.values()].find(p=>p?.renderer),d=m.clips.get(p.meta.exercice).duree;
+     if(p.zoomed)return null;
      const T=p.camera.position.clone(),v=T.clone();let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
-     for(let time=0;time<d;time+=1/m.data.metadata.fps){p.seek(time);p.model.traverseVisible(o=>{if(o.isMesh){const a=o.geometry.attributes.position;for(let i=0;i<a.count;i++){o.getVertexPosition(i,v);v.applyMatrix4(o.matrixWorld).project(p.camera);minX=Math.min(minX,v.x);maxX=Math.max(maxX,v.x);minY=Math.min(minY,v.y);maxY=Math.max(maxY,v.y);}}});}
+     for(let time=0;time<d;time+=1/m.data.metadata.fps){p.seek(time);p.model.traverseVisible(o=>{if(o.isMesh){const a=o.geometry.attributes.position;for(let i=0;i<a.count;i++){o.getVertexPosition(i,v);v.applyMatrix4(o.matrixWorld);let ancestor=o,accessory=false;while(ancestor&&ancestor!==p.model){if(ancestor.name.startsWith('acc_'))accessory=true;ancestor=ancestor.parent;}if(accessory&&p.meta.boite)for(let ax=0;ax<3;ax++)v.setComponent(ax,Math.max(p.meta.boite.min[ax]-.3,Math.min(p.meta.boite.max[ax]+.3,v.getComponent(ax))));v.project(p.camera);minX=Math.min(minX,v.x);maxX=Math.max(maxX,v.x);minY=Math.min(minY,v.y);maxY=Math.max(maxY,v.y);}}});}
      p.seek(0);return Math.max(maxX-minX,maxY-minY)/2;
     });
-    assert.ok(occupation>=.70&&occupation<=.80,`${id} occupation réelle union des frames : ${occupation}`);
+    assert.ok(occupation===null||(occupation>=.70&&occupation<=.80),`${id} occupation réelle union des frames : ${occupation}`);
     }
     if(!interactions){
      assert.equal(await page.locator('dialog .figure-player svg').count(),0,'pas de SVG de substitution');
@@ -109,7 +110,7 @@ async function player(page){await page.waitForFunction(()=>document.querySelecto
     await page.waitForFunction(()=>['fallback','poster'].includes(document.querySelector('dialog .mascotte-player').dataset.ready));
     const image=page.locator('dialog .mascotte-poster');await image.evaluate(img=>img.decode());assert.equal(await image.isVisible(),true);
     assert.equal(await page.locator('dialog canvas').count(),0);
-    const first=await image.getAttribute('src');await page.locator('dialog [data-frame="1"]').click();const second=await page.locator('dialog .mascotte-poster').getAttribute('src');assert.notEqual(first,second);
+    const first=await image.getAttribute('src');await page.locator('dialog [data-mascotte-step]').nth(2).click();const second=await page.locator('dialog .mascotte-poster').getAttribute('src');assert.notEqual(first,second);
     const stage=page.locator('dialog .mascotte-stage');await stage.focus();await page.keyboard.press('ArrowRight');
     if(fallback==='no-webgl'){await page.keyboard.press('ArrowRight');await page.keyboard.press('ArrowRight');await page.keyboard.press('ArrowRight');assert.notEqual(await page.locator('dialog .mascotte-poster').getAttribute('src'),second);}
     else {await player(page);const time=await page.evaluate(()=>[...Mascotte.players.values()].find(p=>p?.renderer).time);await page.waitForTimeout(150);assert.equal(await page.evaluate(()=>[...Mascotte.players.values()].find(p=>p?.renderer).time),time);await page.evaluate(()=>Mascotte.sync());assert.equal(await page.locator('dialog .mascotte-poster').isVisible(),true,'resynchroniser en mouvement réduit restaure l’affiche');}

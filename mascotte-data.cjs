@@ -31,6 +31,7 @@ function readCatalog(glbPath, clipsPath, exercises) {
     clips: JSON.parse(fs.readFileSync(clipsPath, 'utf8')).clips,
     animations: document.animations.map(a => a.name),
   };
+  if(!Array.isArray(catalog.clips))catalog.clips=Object.entries(catalog.clips).filter(([key,m])=>key===m.exercice).map(([id,m])=>({id,nom:m.nom,unilateral:!!catalog.clips[id+'--miroir'],duree:m.duree_s,cam:m.camera_conseillee}));
   validateCatalog(catalog, exercises);
   return catalog;
 }

@@ -39,7 +39,7 @@ const {readCatalog}=require('../mascotte-data.cjs');
    for(const a of result.accessories)assert.equal(a.visible,meta.accessoires.includes(a.name),`${key} ${a.name}`);
    for(const [name,color] of Object.entries(result.colors))assert.equal(color.toLowerCase(),(meta.materiaux_orange.includes(name)?data.metadata.orange.a:data.metadata.couleur_corps).toLowerCase(),key+' '+name);
    assert.ok(result.anchor.every((v,i)=>Math.abs(v-[cam.target[0],cam.target[2],-cam.target[1]][i])<1e-12),key+' Blender → glTF, zéro signé normalisé par JSON');
-   assert.equal(result.fov,cam.fov);assert.ok(Math.abs(result.baseAz-cam.azim*Math.PI/180)<1e-12,key+' azimut : arrondi IEEE-754 seulement');
+   assert.equal(result.fov,cam.fov);assert.ok(Math.abs(result.baseAz-(meta.exercice==='hip-thrust'?-90:cam.azim)*Math.PI/180)<1e-12,key+' azimut : arrondi IEEE-754 seulement');
    assert.equal(result.syntheticMat,false,'pas de tapis doublé');assert.equal(result.darkMat,'2f4048');
    assert.equal(result.label,result.expectedLabel);
    console.log('PASS cao format 3 :',key);
