@@ -3,7 +3,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
 import {unzlibSync} from 'fflate';
 import {workingBones,sideLabel,stepsFor,stepAt,cameraFor,posterFrameFor} from './clarity.mjs';
-import {addClarity} from './clarity-scene.mjs';
+import {addClarity,contactStates} from './clarity-scene.mjs';
 
 // One scene implementation for the application AND build-time stills.
 const data = JSON.parse(document.getElementById('mascotte-data').textContent);
@@ -79,7 +79,8 @@ function art(e,opts,index,controls) {
 const fitCache=new Map();
 function bounds(model,mixer,animation,key,baseAz,elev,cameraAnchor,fov) {
   const action=mixer.clipAction(animation);action.play();
-  if(fitCache.has(key))return fitCache.get(key);
+  const cacheKey=[key,baseAz,elev,fov].join(':');
+  if(fitCache.has(cacheKey))return fitCache.get(cacheKey);
   const union=new THREE.Box3(),times=new Set([0,animation.duration]);
   const tan=Math.tan(THREE.MathUtils.degToRad(fov/2))*.78;
   const views=Array.from({length:13},(_,i)=>{
@@ -92,21 +93,26 @@ function bounds(model,mixer,animation,key,baseAz,elev,cameraAnchor,fov) {
   for(let t=0;t<animation.duration;t+=1/data.metadata.fps)times.add(t);
   for(const track of animation.tracks)for(const t of track.times)times.add(t);
   const v=new THREE.Vector3();
+  const include=v=>{
+    union.expandByPoint(v);
+    for(const view of views){
+      const m=view.rotation.elements,x=m[0]*v.x+m[3]*v.y+m[6]*v.z,y=m[1]*v.x+m[4]*v.y+m[7]*v.z,z=m[2]*v.x+m[5]*v.y+m[8]*v.z;
+      const s=view.support;s[0]=Math.max(s[0],x/tan+z);s[1]=Math.max(s[1],-x/tan+z);s[2]=Math.max(s[2],y/tan+z);s[3]=Math.max(s[3],-y/tan+z);
+    }
+  };
   for(const t of times){
     mixer.setTime(Math.min(t,animation.duration-1e-5));model.updateMatrixWorld(true);
     model.traverseVisible(o=>{
       if(!o.isMesh)return;
       for(let i=0;i<o.geometry.attributes.position.count;i++){
-        o.getVertexPosition(i,v);v.applyMatrix4(o.matrixWorld);union.expandByPoint(v);
-        let parent=o,accessory=false;while(parent&&parent!==model){if(parent.name.startsWith('acc_'))accessory=true;parent=parent.parent;}
-        const box=data.metadata.clips[key]?.boite;
-        if(accessory&&box)for(let axis=0;axis<3;axis++)v.setComponent(axis,THREE.MathUtils.clamp(v.getComponent(axis),box.min[axis]-.30,box.max[axis]+.30));
-        for(const view of views){
-          const m=view.rotation.elements,x=m[0]*v.x+m[3]*v.y+m[6]*v.z,y=m[1]*v.x+m[4]*v.y+m[7]*v.z,z=m[2]*v.x+m[5]*v.y+m[8]*v.z;
-          const s=view.support;s[0]=Math.max(s[0],x/tan+z);s[1]=Math.max(s[1],-x/tan+z);s[2]=Math.max(s[2],y/tan+z);s[3]=Math.max(s[3],-y/tan+z);
-        }
+        o.getVertexPosition(i,v);v.applyMatrix4(o.matrixWorld);include(v);
       }
     });
+    // Bound the entire contact ring, for floor AND camera-facing surfaces.
+    // 78% occupancy leaves at least 14px at the smallest 128px fallback.
+    for(const c of contactStates(model,data.metadata.clips[key],t/animation.duration))if(c.active)
+      for(const x of [-1,1])for(const y of [-1,1])for(const z of [-1,1])
+        include(v.copy(c.point).add(new THREE.Vector3(x,y,z).multiplyScalar(c.radius)));
   }
   const center=cameraAnchor || union.getCenter(new THREE.Vector3());
   const targets=[],distances=views.map(view=>{
@@ -116,7 +122,7 @@ function bounds(model,mixer,animation,key,baseAz,elev,cameraAnchor,fov) {
     return Math.max((s[0]+s[1])/2-v.z,(s[2]+s[3])/2-v.z);
   });
   mixer.setTime(0);
-  const result={union,distances,targets};fitCache.set(key,result);return result;
+  const result={union,distances,targets};fitCache.set(cacheKey,result);return result;
 }
 function roundedMat() {
   const w=.75,h=1.9,r=.04,s=new THREE.Shape();
@@ -190,8 +196,8 @@ async function createScene(host,key,{width=360,pixelRatio=1,selectedTheme=theme(
     // Exact projected vertices across all frames, not the oversized corners of a world AABB.
     const index=THREE.MathUtils.clamp(offset/(Math.PI/18)+6,0,12),lo=Math.floor(index),hi=Math.min(12,lo+1);
     const distance=THREE.MathUtils.lerp(fit.distances[lo],fit.distances[hi],index-lo);
-    target.copy(p.zoomAnchor||fit.targets[lo]);if(!p.zoomAnchor)target.lerp(fit.targets[hi],index-lo);
-    camera.position.copy(target).addScaledVector(direction,p.zoomDistance||distance);camera.lookAt(target);camera.updateMatrixWorld();
+    target.copy(fit.targets[lo]).lerp(fit.targets[hi],index-lo);
+    camera.position.copy(target).addScaledVector(direction,distance);camera.lookAt(target);camera.updateMatrixWorld();
   }
   p.setTheme=t=>{
     p.clarity?.setTheme(t);
@@ -206,8 +212,10 @@ async function createScene(host,key,{width=360,pixelRatio=1,selectedTheme=theme(
   p.otherView=()=>{
     p.alternative=!p.alternative;const chosen=cameraFor(meta,p.alternative);
     const az=THREE.MathUtils.degToRad(chosen.azim??cam.azim),el=THREE.MathUtils.degToRad(chosen.elev??cam.elev);
-    const anchor=chosen.target?new THREE.Vector3(chosen.target[0],chosen.target[2],-chosen.target[1]):target.clone();
-    const destination=anchor.clone().addScaledVector(new THREE.Vector3(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)),chosen.dist||camera.position.distanceTo(target));
+    const safe=bounds(model,mixer,animation,key,az,el,null,camera.fov);
+    p.seek(p.time);
+    const anchor=safe.targets[6];
+    const destination=anchor.clone().addScaledVector(new THREE.Vector3(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)),safe.distances[6]);
     cancelAnimationFrame(cameraRaf);
     const from=camera.position.clone(),oldTarget=target.clone(),started=performance.now();
     const move=now=>{if(disposed)return;const u=rm.matches||capture?1:Math.min(1,(now-started)/250);const eased=u*u*(3-2*u);target.lerpVectors(oldTarget,anchor,eased);camera.position.lerpVectors(from,destination,eased);camera.lookAt(target);camera.updateMatrixWorld();p.render();if(u<1)cameraRaf=requestAnimationFrame(move);};
@@ -225,11 +233,8 @@ async function createScene(host,key,{width=360,pixelRatio=1,selectedTheme=theme(
   p.rotate(0);p.seek(0);
   p.clarity=addClarity(p,host,animation);
   p.setTheme(selectedTheme);
-  const small=p.clarity.extent<.15&&p.clarity.extent>=.06;
-  if(meta.zoom||small){
-    const bone=model.getObjectByName(meta.zoom?.cible_os)||p.clarity.tracked;
-    if(bone){p.seek(animation.duration*.5);target.copy(bone.getWorldPosition(new THREE.Vector3()));const distance=meta.zoom?(cam.dist||camera.position.distanceTo(target))*meta.zoom.facteur_dist:.5/(2*.60*Math.tan(THREE.MathUtils.degToRad(camera.fov/2)));camera.position.copy(target).addScaledVector(new THREE.Vector3(Math.sin(baseAz)*Math.cos(elev),Math.sin(elev),Math.cos(baseAz)*Math.cos(elev)),distance);camera.lookAt(target);camera.updateMatrixWorld();p.zoomAnchor=target.clone();p.zoomDistance=distance;p.zoomed=true;p.seek(0);}
-  }
+  // A6: overview wins over extras.zoom and automatic small-motion detail.
+  // Trace, arrow and halo retain the movement cue without cropping the body.
   p.poster=()=>{
     const result=document.createElement('canvas'),src=renderer.domElement,w=src.width/renderer.getPixelRatio();result.width=result.height=w;const ctx=result.getContext('2d');ctx.drawImage(src,0,0,w,w);
     for(const el of host.querySelectorAll('.clarity-badge')){const x=parseFloat(el.style.left)+14,y=parseFloat(el.style.top)+14;ctx.beginPath();ctx.arc(x,y,13,0,Math.PI*2);ctx.fillStyle=el.style.background;ctx.fill();ctx.strokeStyle='white';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle=el.style.color;ctx.font='700 15px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(el.textContent,x,y);}
