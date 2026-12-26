@@ -54,12 +54,11 @@ async function player(page){await page.waitForFunction(()=>document.querySelecto
     if(interactions||(width===375&&colorScheme==='light')){
     const occupation=await page.evaluate(()=>{
      const m=Mascotte,p=[...m.players.values()].find(p=>p?.renderer),d=m.clips.get(p.meta.exercice).duree;
-     if(p.zoomed)return null;
      const T=p.camera.position.clone(),v=T.clone();let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
-     for(let time=0;time<d;time+=1/m.data.metadata.fps){p.seek(time);p.model.traverseVisible(o=>{if(o.isMesh){const a=o.geometry.attributes.position;for(let i=0;i<a.count;i++){o.getVertexPosition(i,v);v.applyMatrix4(o.matrixWorld);let ancestor=o,accessory=false;while(ancestor&&ancestor!==p.model){if(ancestor.name.startsWith('acc_'))accessory=true;ancestor=ancestor.parent;}if(accessory&&p.meta.boite)for(let ax=0;ax<3;ax++)v.setComponent(ax,Math.max(p.meta.boite.min[ax]-.3,Math.min(p.meta.boite.max[ax]+.3,v.getComponent(ax))));v.project(p.camera);minX=Math.min(minX,v.x);maxX=Math.max(maxX,v.x);minY=Math.min(minY,v.y);maxY=Math.max(maxY,v.y);}}});}
+     for(let time=0;time<d;time+=1/m.data.metadata.fps){p.seek(time);p.model.traverseVisible(o=>{if(o.isMesh){const a=o.geometry.attributes.position;for(let i=0;i<a.count;i++){o.getVertexPosition(i,v);v.applyMatrix4(o.matrixWorld);v.project(p.camera);minX=Math.min(minX,v.x);maxX=Math.max(maxX,v.x);minY=Math.min(minY,v.y);maxY=Math.max(maxY,v.y);}}});}
      p.seek(0);return Math.max(maxX-minX,maxY-minY)/2;
     });
-    assert.ok(occupation===null||(occupation>=.70&&occupation<=.80),`${id} occupation réelle union des frames : ${occupation}`);
+    assert.ok(occupation>0&&occupation<=.80,`${id} occupation réelle union des frames : ${occupation}`);
     }
     if(!interactions){
      assert.equal(await page.locator('dialog .figure-player svg').count(),0,'pas de SVG de substitution');

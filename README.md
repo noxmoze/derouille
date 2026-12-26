@@ -45,7 +45,7 @@ Le dépôt est public pour permettre l’accès à l’outil. Cela ne vaut pas a
 
 Les 134 exercices avec la mascotte 3D sont proposés séparément sur https://noxmoze.github.io/derouille/essai/. La page principale reste sur la version actuelle. Voir `essai/TEST-TELEPHONE.md` et `essai/POIDS.md`.
 
-La bêta « Clair en 5 secondes » ajoute les badges de côté, les appuis, le trajet et le fantôme, les étapes synchronisées et l’autre vue. Les calculs génériques couvrent les 134 exercices. Les métadonnées plus fines restent limitées au pilote de cao. Voir `docs/clarte-pilote.md`. Pour contrôler les surcouches et les libellés sans reconstruire les affiches : `node tests/clarity-scene.cjs`.
+La bêta « Clair en 5 secondes » ajoute les badges de côté, les appuis, le trajet et le fantôme, les étapes synchronisées et l’autre vue. Les calculs génériques couvrent les 134 exercices. Les métadonnées plus fines restent limitées au pilote de cao. Voir `docs/clarte-pilote.md`. Pour contrôler les surcouches et les libellés sans reconstruire les affiches : `node tests/clarity-scene.cjs`. Le cadrage A6 garantit une vue d’ensemble du corps, des accessoires et contacts sur le cycle. `node tests/framing.cjs --final` vérifie les projections réelles des 204 clips aux trois tailles et dans les affiches de repli. Aucun zoom de détail automatique ne remplace cette vue.
 
 `index.html` reste la page publiée actuelle. La construction de cette branche produit `Routine.html`, sans remplacer la page publiée.
 

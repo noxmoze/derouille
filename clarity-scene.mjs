@@ -3,6 +3,19 @@ import {clone} from 'three/addons/utils/SkeletonUtils.js';
 import {workingBones,badgeBones} from './clarity.mjs';
 const palette={light:{trace:'#D6006F',contact:'#0B6E4F',ghost:'#34506B',badge:'#1D2B25',fg:'#FFFFFF'},dark:{trace:'#FF6FB5',contact:'#7BE0B0',ghost:'#9DB4CC',badge:'#F2F6F3',fg:'#1B2420'}};
 const radius=name=>/Foot|Toe/.test(name)?.06:/Hand/.test(name)?.05:/LowerLeg/.test(name)?.08:/Hips/.test(name)?.12:/Head/.test(name)?.07:.14;
+// Shared contact placement for drawing and cycle-wide camera fitting.
+export function contactStates(model,meta,u){
+ const automatic=!Array.isArray(meta.contacts);
+ const descriptors=automatic?['Foot_L','Foot_R','Toe_L','Toe_R','Hand_L','Hand_R','LowerLeg_L','LowerLeg_R','Hips','Spine','Chest','Head'].map(os=>({os,surface:'auto'})):meta.contacts;
+ const boxes=(meta.accessoires||[]).filter(n=>n!=='acc_tapis').map(n=>model.getObjectByName(n)).filter(Boolean).map(o=>({name:o.name,box:new T.Box3().setFromObject(o,true)}));
+ return descriptors.map(d=>{
+  const b=model.getObjectByName(d.os),point=b?.getWorldPosition(new T.Vector3())||new T.Vector3();
+  let active=!!b&&(!d.plages||d.plages.some(([a,b])=>u>=a&&u<=b)),object=d.surface!=='sol'&&d.surface!=='auto';
+  if(active&&automatic){object=false;if(point.y>.04){const near=boxes.map(x=>({...x,dist:x.box.distanceToPoint(point)})).sort((a,b)=>a.dist-b.dist)[0];active=!!near&&near.dist<=.05;if(active){object=true;near.box.clampPoint(point,point);}}else point.y=.004;
+  }else if(active&&object){const box=boxes.find(x=>x.name==='acc_'+d.surface.split('.')[0]);active=!!box;if(box)box.box.clampPoint(point,point);}else point.y=.004;
+  return {d,b,point,object,active,radius:(d.surface!=='sol'&&d.surface!=='auto'?.04:(d.rayon_m||radius(d.os)))+.012};
+ });
+}
 export function addClarity(p,host,animation){
  const {model,scene,mixer,meta,camera}=p,resources=[],dom=[];
  const own=o=>{scene.add(o);resources.push(o);return o;};
@@ -74,9 +87,8 @@ export function addClarity(p,host,animation){
   const w=p.renderer.domElement.width/p.renderer.getPixelRatio();
   for(const {b,el,line} of badges){const v=b.getWorldPosition(new T.Vector3()).project(camera),x=(v.x+1)*w/2,y=(1-v.y)*w/2;let bx=T.MathUtils.clamp(x+30,6,w-34),by=T.MathUtils.clamp(y-30,6,w-34);if(bx<120&&by<40){bx=T.MathUtils.clamp(x+30,126,w-34);by=T.MathUtils.clamp(y+30,46,w-34);}el.style.left=bx+'px';el.style.top=by+'px';const dx=bx+14-x,dy=by+14-y;line.style.left=x+'px';line.style.top=y+'px';line.style.width=Math.hypot(dx,dy)+'px';line.style.transform=`rotate(${Math.atan2(dy,dx)}rad)`;}
   const boxes=props.map(o=>({name:o.name,box:new T.Box3().setFromObject(o,true)}));if(wallEdges)wallEdges.box.copy(boxes.find(x=>x.name==='acc_mur').box);
-  for(const c of contacts){let active=!!c.b&&(!c.d.plages||c.d.plages.some(([a,b])=>u>=a&&u<=b)),object=c.d.surface!=='sol'&&c.d.surface!=='auto',point=c.b?.getWorldPosition(new T.Vector3())||new T.Vector3();
-   if(active&&automatic){object=false;if(point.y>.04){const near=boxes.map(x=>({...x,dist:x.box.distanceToPoint(point)})).sort((a,b)=>a.dist-b.dist)[0];active=!!near&&near.dist<=.05;if(active){object=true;near.box.clampPoint(point,point);}}else point.y=.004;
-   }else if(active&&object){const id='acc_'+c.d.surface.split('.')[0],box=boxes.find(x=>x.name===id);active=!!box;if(box)box.box.clampPoint(point,point);}else point.y=.004;
+  const states=contactStates(model,meta,u);
+  for(const [i,c] of contacts.entries()){const {active,object,point}=states[i];
    c.alpha=reduced?(active?1:0):T.MathUtils.clamp(c.alpha+(active?1:-1)*dt/.12,0,1);
    for(const o of [c.disk,c.ring,c.white]){o.visible=c.alpha>0;o.position.copy(point);o.quaternion.copy(object?camera.quaternion:new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),-Math.PI/2));o.material.transparent=true;o.material.opacity=c.alpha*(o===c.disk?.45:1);}
   }
