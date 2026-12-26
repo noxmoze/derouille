@@ -4,6 +4,7 @@ export function workingBones(meta){
  return (meta.travail||[]).map(x=>(x.startsWith('bras_')?'Hand_':'Foot_')+(x.endsWith('_G')?'L':'R'));
 }
 export function badgeBones(meta){
+ if(meta.zone&&meta.travail_zone?.length)return workingBones({travail:meta.travail_zone});
  if(meta.zone){const os=meta.zone.os;return meta.cote_travaille==='les deux'&&/_[LR]$/.test(os)?[os,os.replace(/_[LR]$/,os.endsWith('_L')?'_R':'_L')]:[os];}
  const bones=workingBones(meta);
  return bones.length===1&&meta.suivi?.os?[meta.suivi.os]:bones;
