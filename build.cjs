@@ -12,7 +12,7 @@ const inline=code=>code.replace(/<\/script/gi,'<\\/script');
  const {values}=parseArgs({options:{glb:{type:'string',default:'assets/mascotte.glb'},clips:{type:'string',default:'assets/clips.json'},output:{type:'string',default:'Routine.html'}}});
  const data=JSON.parse(fs.readFileSync(path.join(root,'coach/exercices.json'),'utf8'));
  const catalog=readCatalog(path.resolve(values.glb),path.resolve(values.clips),data.exercices);
- catalog.exercises=Object.fromEntries(data.exercices.filter(e=>catalog.clips.some(c=>c.id===e.id)).map(e=>[e.id,{id:e.id,nom:e.nom,unilateral:e.unilateral,pose:{posture_base:e.pose.posture_base,positions:e.pose.positions.map(p=>({nom:p.nom}))}}]));
+ catalog.exercises=Object.fromEntries(data.exercices.filter(e=>catalog.clips.some(c=>c.id===e.id)).map(e=>[e.id,{id:e.id,nom:e.nom,unilateral:e.unilateral,execution:e.execution,points_cles:e.points_cles,dosage:e.dosage,pose:{posture_base:e.pose.posture_base,positions:e.pose.positions.map(p=>({nom:p.nom}))}}]));
  const bundled=await build({entryPoints:[path.join(root,'mascotte.mjs')],bundle:true,minify:true,format:'iife',write:false,legalComments:'inline'});
  const bundle=bundled.outputFiles[0].text;
  fs.mkdirSync(path.join(root,'.build'),{recursive:true});
@@ -42,7 +42,7 @@ const inline=code=>code.replace(/<\/script/gi,'<\\/script');
        for(const angle of [-Math.PI/3,0,Math.PI/3]){
         // Keep the central poster crisp. Extra orbit stills are only the no-WebGL fallback.
         p.resize(angle===0?256:128);
-        p.rotate(angle);p.render();angles.push(p.renderer.domElement.toDataURL('image/webp',angle===0?.72:.60));
+        p.rotate(angle);p.render();angles.push(p.poster().toDataURL('image/webp',angle===0?.72:.60));
        }
        result[theme].push(angles);
       }

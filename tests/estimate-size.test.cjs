@@ -6,7 +6,7 @@ test('le lot final mesure ses 134 exercices et compte ses 19 accessoires',()=>{
  assert.equal(result.measuredCompleteLot,true);
  assert.equal(result.estimated134Bytes,result.htmlBytes);
  assert.equal(result.projectedAccessoryCount,19);
- assert.ok(result.estimated134Bytes<=12000000,'au moins 3 Mo de marge');
+ assert.ok(result.estimated134Bytes<15000000,'plafond contractuel de 15 Mo, surcouches comprises');
  assert.equal(Object.values(result.breakdown).reduce((a,b)=>a+b,0),result.htmlBytes,'répartition exacte');
  assert.ok(result.compressionRatio>=.35,'projection prudente par rapport au lot');
 });

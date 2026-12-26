@@ -133,6 +133,15 @@
   function save() {
     state.updated = Date.now();
     try {
+      // Sessions are append-only. A stale tab must not discard sessions saved
+      // by another tab while changing an unrelated preference or favourite.
+      const raw = localStorage.getItem(KEY);
+      if (raw) {
+        try {
+          const stored = C.sanitize(JSON.parse(raw), true);
+          state.history = [...new Map([...stored.history, ...state.history].map(h => [h.id, h])).values()];
+        } catch { /* Corrupt storage already has its recovery copy. */ }
+      }
       localStorage.setItem(KEY, JSON.stringify(state));
       storageOK = true;
     } catch {
