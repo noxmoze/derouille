@@ -11,6 +11,8 @@ const {build}=require('esbuild'),{chromium}=require('playwright');
   html=html.replace('/*MASCOTTE_DATA*/',()=>old.match(/<script type="application\/json" id="mascotte-data">([\s\S]*?)<\/script>/)[1]).replace('/*MASCOTTE*/',()=>bundle.replace(/<\/script/gi,'<\\/script'));
   fs.mkdirSync('.build',{recursive:true});target='.build/ux-corrections.html';fs.writeFileSync(target,html);
  }
+ const digest=require('node:crypto').createHash('sha256').update(fs.readFileSync(target)).digest('hex');
+ console.log('HTML vérifié :',path.resolve(target),'SHA256',digest,'viewport 375x812 offline file://');
  const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']});let failures=0;
  const check=(name,fn)=>{try{fn();console.log('PASS',name);}catch(e){failures++;console.error('FAIL',name,e.message);}};
  try{

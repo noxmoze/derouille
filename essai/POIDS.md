@@ -2,21 +2,21 @@
 
 Commande : `node tests/estimate-size.cjs essai/index.html`.
 
-HTML autonome : **11 471 877 octets**. Marge réelle sous le plafond de 15 000 000 octets : **3 528 123 octets**.
+HTML autonome : **11 886 850 octets**. Marge réelle sous le plafond de 15 000 000 octets : **3 113 150 octets**.
 Le build refuse un HTML de 15 000 000 octets ou plus.
 
-SHA-256 HTML : `b1a8ea64894960f6eec4df6241a617471985e6f2ff40ba1d4d5c09b0e7e271e6`.
+SHA-256 HTML : `f495a743ee71b9ecf659cf70f686e8f3da3213d679f934dea192f3642feeb2b3`.
 
 | Partie embarquée | Octets |
 |---|---:|
 | GLB compressé zlib puis base64 | 1 629 312 |
-| Affiches centrales, deux thèmes | 4 127 492 |
-| Vues de repli, deux angles supplémentaires | 3 800 500 |
+| Affiches centrales, deux thèmes | 4 182 764 |
+| Vues de repli, deux angles supplémentaires | 4 158 972 |
 | Syntaxe JSON des affiches | 18 993 |
-| three.js, GLTFLoader, moteurs de scène et fflate | 649 844 |
+| three.js, GLTFLoader, moteurs de scène et fflate | 650 213 |
 | Catalogue JSON hors images et GLB | 725 171 |
-| Reste de l’application, CSS, données coach, licences et balises | 520 565 |
-| **Total** | **11 471 877** |
+| Reste de l’application, CSS, données coach, licences et balises | 521 425 |
+| **Total** | **11 886 850** |
 
 Le lot contient **134 exercices, 204 clips, 434 positions avec miroirs et 20 accessoires**.
 Le GLB original livré par cao fait **6 859 096 octets**. Il n’est pas retouché.
