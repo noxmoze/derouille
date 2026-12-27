@@ -73,7 +73,7 @@ function art(e,opts,index,controls) {
   const auto=opts.animate!==false&&opts.frame==null;
   const pref=preferences.get(opts.mode+':'+e.id)||{};
   const steps=stepsFor(data.metadata.clips[key],e);
-  controls=controls.replace(/<div class="figure-steps"[^>]*>.*?<\/div>/,`<div class="figure-steps" role="group" aria-label="Étapes"><button type="button" data-mascotte="auto" aria-pressed="${auto}">▶ Auto</button>${steps.map((s,i)=>`<button type="button" data-mascotte-step="${i}" data-frame="${i}" aria-current="${i===0?'step':'false'}">${i+1} · ${escape(s.nom)}</button>`).join('')}</div>`);
+  controls=controls.replace(/<div class="figure-steps"[^>]*>.*?<\/div>/,`<div class="figure-steps" role="group" aria-label="Étapes"><button type="button" data-mascotte="auto" aria-pressed="${auto}">▶ Auto</button>${steps.map((s,i)=>`<button type="button" data-mascotte-step="${i}" data-frame="${i}" aria-current="${i===0?'step':'false'}" aria-pressed="${i===0}">${i+1} · ${escape(s.nom)}</button>`).join('')}</div>`);
   return `<div class="figure-player mascotte-player" data-figure="${escape(e.id)}" data-mode="${opts.mode}" data-side="${opts.side||''}" data-key="${key}" data-frame="${index}" data-auto="${auto}" data-speed="${pref.speed||1}" data-cycle="${tempo(e,opts.level)}"><div class="mascotte-stage" tabindex="0" data-pose="${e.id}" data-mode="${opts.mode}" data-side="${opts.side||''}" role="group" aria-label="${escape(e.nom)} en 3D. Glisser horizontalement ou utiliser les flèches pour tourner."><img class="mascotte-poster" src="${still(key,t,index)}" alt="${escape(e.pose.positions[index].nom)}" width="360" height="360"><span class="figure-pose"><b>${index+1}</b> <span>${escape(e.pose.positions[index].nom)}</span></span></div><p class="mascotte-side">${/^Côté/.test(sideLabel(data.metadata.clips[key]))?sideLabel(data.metadata.clips[key]):'Côté qui travaille : '+sideLabel(data.metadata.clips[key])}</p><div class="mascotte-tools"><button type="button" data-mascotte="slow" aria-pressed="${pref.speed===0.5}">Ralenti ×0,5</button><button type="button" data-mascotte="other" aria-pressed="false">Autre vue</button><button type="button" data-mascotte="reset">Recentrer la vue</button></div>${controls}<p class="clarity-instruction">${escape(steps[0].consigne)}</p><p class="mascotte-fallback small muted" hidden>Positions fixes. Glisse pour changer de point de vue.</p></div>`;
 }
 const fitCache=new Map();
@@ -246,7 +246,16 @@ async function createScene(host,key,{width=360,pixelRatio=1,selectedTheme=theme(
 function syncSteps(p){
   const el=p.renderer.domElement.closest('.mascotte-player');if(!el)return;
   const steps=stepsFor(p.meta,data.exercises[p.meta.exercice]),i=stepAt(steps,p.time/p.meta.duree_s);
-  for(const btn of el.querySelectorAll('[data-mascotte-step]'))btn.setAttribute('aria-current',+btn.dataset.mascotteStep===i?'step':'false');
+  updateStep(el,steps,i);
+}
+function updateStep(el,steps,i){
+  for(const btn of el.querySelectorAll('[data-mascotte-step]')){
+    const active=+btn.dataset.mascotteStep===i;
+    btn.setAttribute('aria-current',active?'step':'false');
+    btn.setAttribute('aria-pressed',String(active));
+  }
+  const badge=el.querySelector('.figure-pose');
+  if(badge){badge.querySelector('b').textContent=String(i+1);badge.querySelector('span').textContent=steps[i].nom;}
   const line=el.querySelector('.clarity-instruction');if(line)line.textContent=steps[i].consigne;
 }
 function preferenceKey(el){return el.dataset.mode+':'+el.dataset.figure;}
@@ -327,7 +336,7 @@ document.addEventListener('keydown',event=>{
 });
 document.addEventListener('click',event=>{
   const step=event.target.closest('[data-mascotte-step]');
-  if(step){const el=step.closest('.mascotte-player'),s=stepsFor(data.metadata.clips[el.dataset.key],data.exercises[el.dataset.figure])[+step.dataset.mascotteStep];el.dataset.auto='false';el.querySelector('[data-mascotte="auto"]')?.setAttribute('aria-pressed','false');el.dataset.frame=String(posterFrameFor(stepsFor(data.metadata.clips[el.dataset.key],data.exercises[el.dataset.figure]),+step.dataset.mascotteStep,data.exercises[el.dataset.figure].pose.positions.length));for(const btn of el.querySelectorAll('[data-mascotte-step]'))btn.setAttribute('aria-current',btn===step?'step':'false');el.querySelector('.clarity-instruction').textContent=s.consigne;const p=players.get(el);if(p?.seek){p.seek(s.u0*p.meta.duree_s);p.render();}else showStill(el);return;}
+  if(step){const el=step.closest('.mascotte-player'),s=stepsFor(data.metadata.clips[el.dataset.key],data.exercises[el.dataset.figure])[+step.dataset.mascotteStep];el.dataset.auto='false';el.querySelector('[data-mascotte="auto"]')?.setAttribute('aria-pressed','false');el.dataset.frame=String(posterFrameFor(stepsFor(data.metadata.clips[el.dataset.key],data.exercises[el.dataset.figure]),+step.dataset.mascotteStep,data.exercises[el.dataset.figure].pose.positions.length));updateStep(el,stepsFor(data.metadata.clips[el.dataset.key],data.exercises[el.dataset.figure]),+step.dataset.mascotteStep);const p=players.get(el);if(p?.seek){p.seek(s.u0*p.meta.duree_s);p.render();}else showStill(el);return;}
   const button=event.target.closest('[data-mascotte]');if(!button)return;
   const el=button.closest('.mascotte-player');
   if(button.dataset.mascotte==='reset')rotate(el,0,true);

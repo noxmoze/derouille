@@ -468,6 +468,7 @@ function dumbbell(c,k){ // haltère vu de profil, tenu par la main c ; poignée 
         )
         .join("");
   }
+  let sessionControlsObserver;
   function render(focus = false) {
     const active = document.activeElement,
       identity = active?.dataset?.action ? { ...active.dataset } : null;
@@ -488,6 +489,12 @@ function dumbbell(c,k){ // haltère vu de profil, tenu par la main c ; poignée 
           settings: settingsView,
         }[page] || homeView
       )();
+    sessionControlsObserver?.disconnect();
+    const controls=main.querySelector('.session-controls');
+    if(controls){
+      const reserve=()=>controls.closest('.session-wrap').style.setProperty('--session-controls-height',controls.getBoundingClientRect().height+'px');
+      reserve();sessionControlsObserver=new ResizeObserver(reserve);sessionControlsObserver.observe(controls);
+    }
     animate();
     if (focus) {
       main.focus();

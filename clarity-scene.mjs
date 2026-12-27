@@ -85,7 +85,18 @@ export function addClarity(p,host,animation){
   for(const [src,dst] of xray)dst.matrix.copy(src.matrixWorld);
   if(halo){const b=model.getObjectByName(meta.zone.os);halo.visible=zoneRing.visible=!!b;if(b){halo.position.copy(b.localToWorld(new T.Vector3(...(meta.zone.decalage_m||[0,0,0]))));zoneRing.position.copy(halo.position);zoneRing.quaternion.copy(camera.quaternion);}}
   const w=p.renderer.domElement.width/p.renderer.getPixelRatio();
-  for(const {b,el,line} of badges){const v=b.getWorldPosition(new T.Vector3()).project(camera),x=(v.x+1)*w/2,y=(1-v.y)*w/2;let bx=T.MathUtils.clamp(x+30,6,w-34),by=T.MathUtils.clamp(y-30,6,w-34);if(bx<120&&by<40){bx=T.MathUtils.clamp(x+30,126,w-34);by=T.MathUtils.clamp(y+30,46,w-34);}el.style.left=bx+'px';el.style.top=by+'px';const dx=bx+14-x,dy=by+14-y;line.style.left=x+'px';line.style.top=y+'px';line.style.width=Math.hypot(dx,dy)+'px';line.style.transform=`rotate(${Math.atan2(dy,dx)}rad)`;}
+  const placed=[];
+  for(const {b,el,line} of badges){
+   const v=b.getWorldPosition(new T.Vector3()).project(camera),x=(v.x+1)*w/2,y=(1-v.y)*w/2;
+   const candidates=[[30,-30],[30,30],[-58,-30],[-58,30]];
+   for(let dy=-96;dy<=96;dy+=32)for(let dx=-96;dx<=96;dx+=32)candidates.push([dx,dy]);
+   const positions=candidates.map(([dx,dy])=>({x:T.MathUtils.clamp(x+dx,6,w-34),y:T.MathUtils.clamp(y+dy,6,w-34)}));
+   const free=q=>!(q.x<120&&q.y<40)&&placed.every(r=>q.x>=r.x+32||r.x>=q.x+32||q.y>=r.y+32||r.y>=q.y+32);
+   const pos=positions.find(free)||positions[0];placed.push(pos);
+   const bx=pos.x,by=pos.y;el.style.left=bx+'px';el.style.top=by+'px';
+   // Only the label moves. The leader always starts at the projected body bone.
+   const dx=bx+14-x,dy=by+14-y;line.style.left=x+'px';line.style.top=y+'px';line.style.width=Math.hypot(dx,dy)+'px';line.style.transform=`rotate(${Math.atan2(dy,dx)}rad)`;
+  }
   const boxes=props.map(o=>({name:o.name,box:new T.Box3().setFromObject(o,true)}));if(wallEdges)wallEdges.box.copy(boxes.find(x=>x.name==='acc_mur').box);
   const states=contactStates(model,meta,u);
   for(const [i,c] of contacts.entries()){const {active,object,point}=states[i];

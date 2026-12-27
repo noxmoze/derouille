@@ -952,6 +952,15 @@ dialog::backdrop {
   max-width: 700px;
   margin: auto;
 }
+@media (max-width: 600px) {
+  .session-wrap {padding-bottom:calc(var(--session-controls-height, 90px) + 16px)}
+  .in-session .session-controls {
+    position:fixed;bottom:0;left:0;right:0;z-index:10;margin:0;
+    padding:12px max(16px, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    background:var(--bg);border-top:1px solid var(--line);
+  }
+  .session-controls button {min-width:44px;min-height:44px}
+}
 .session-head {
   display: flex;
   align-items: center;
@@ -1348,7 +1357,7 @@ input.sr-only {width:1px!important;min-width:0!important;height:1px!important;mi
   html[data-text="larger"] .session-art .figure-tile {max-height:min(36svh,215px)}
   /* Keep the mascot readable. Largest text may scroll, but pause/next/quit
      must stay reachable instead of being pushed below the viewport. */
-  html[data-text="larger"] .session-controls {position:sticky;bottom:12px;background:var(--bg);z-index:3}
+  html[data-text="larger"] .session-controls {background:var(--bg);z-index:3}
 }
 .dialog-content .art {height:auto;background:transparent}
 .exercise-card .mini-art {background:var(--fig-bg);overflow:hidden}
